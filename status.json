@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 00:01 KST",
-  "latest_commit": "4d34120",
-  "latest_commit_message": "Add files via upload",
+  "updated_at_kst": "2027-01-01 06:04 KST",
+  "latest_commit": "bce00e4",
+  "latest_commit_message": "[푸딩] 릴레이 테스트(TEST-RELAY-20261231-01) 종료 문서 3건 _기록/ 이동 및 회의실 해산",
   "recent_commits": [
+    {
+      "sha": "bce00e4",
+      "date": "2027-01-01T06:04:22+09:00",
+      "message": "[푸딩] 릴레이 테스트(TEST-RELAY-20261231-01) 종료 문서 3건 _기록/ 이동 및 회의실 해산"
+    },
     {
       "sha": "4d34120",
       "date": "2027-01-01T00:01:42+09:00",
@@ -22,11 +27,6 @@
       "sha": "6200a20",
       "date": "2026-12-31T23:58:08+09:00",
       "message": "[ChatGPT] 릴레이테스트 독립 검수 결과 기록 (2026-12-31)"
-    },
-    {
-      "sha": "ead88b2",
-      "date": "2026-12-31T23:55:22+09:00",
-      "message": "[뮤즈] 릴레이 테스트 응답 기록 20261231"
     }
   ],
   "stations": {
@@ -38,17 +38,17 @@
     "pudding": {
       "state": "working",
       "label": "작업 중",
-      "note": "담당: [ChatGPT]_릴레이테스트_검수_20261231"
+      "note": "최근 커밋 bce00e4 (06:04 KST)"
     },
     "muse": {
-      "state": "working",
-      "label": "작업 중",
-      "note": "최근 커밋 ead88b2 (23:55 KST)"
+      "state": "sleeping",
+      "label": "자는 중",
+      "note": "15분 자동 훅 대기 중"
     },
     "codex": {
-      "state": "working",
-      "label": "작업 중",
-      "note": "담당: [뮤즈]_릴레이테스트_응답_20261231"
+      "state": "sleeping",
+      "label": "자는 중",
+      "note": "독립 검수·개발 대기"
     },
     "claude": {
       "state": "sleeping",
@@ -62,12 +62,8 @@
     }
   },
   "meeting": {
-    "active": true,
-    "topic": "[ChatGPT]_릴레이테스트_검수_20261231",
-    "members": [
-      "codex",
-      "muse",
-      "pudding"
-    ]
+    "active": false,
+    "topic": "다음 회의: 1/2 10:00 신년 회의",
+    "members": []
   }
 }
