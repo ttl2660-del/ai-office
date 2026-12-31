@@ -2411,6 +2411,9 @@ html[data-mode="day"] .sw-night{ display:none; }
     renderMeeting();
     if(o.animate !== false && (meetingBooted || o.animate === true)){
       planMeetWalk(prevMeet, { active: MEETING.active, members: MEETING.members.slice() });
+    } else if(o.animate === false){
+      /* instant jump: drop any walker still on the corridor so no seat stays hidden */
+      cancelAllWalkers();
     }
     meetingBooted = true;
     return { active: MEETING.active, topic: MEETING.topic, members: MEETING.members.slice() };
