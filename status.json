@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 06:04 KST",
-  "latest_commit": "bce00e4",
-  "latest_commit_message": "[푸딩] 릴레이 테스트(TEST-RELAY-20261231-01) 종료 문서 3건 _기록/ 이동 및 회의실 해산",
+  "updated_at_kst": "2027-01-01 06:18 KST",
+  "latest_commit": "fc7c97e",
+  "latest_commit_message": "[푸딩] 2027년 새해 인사 (GREETING-20270101-01)",
   "recent_commits": [
+    {
+      "sha": "fc7c97e",
+      "date": "2027-01-01T06:18:20+09:00",
+      "message": "[푸딩] 2027년 새해 인사 (GREETING-20270101-01)"
+    },
     {
       "sha": "bce00e4",
       "date": "2027-01-01T06:04:22+09:00",
@@ -22,11 +27,6 @@
       "sha": "7f76897",
       "date": "2026-12-31T23:58:16+09:00",
       "message": "[ChatGPT] 검수 보고서 완료 보고 4칸 확정"
-    },
-    {
-      "sha": "6200a20",
-      "date": "2026-12-31T23:58:08+09:00",
-      "message": "[ChatGPT] 릴레이테스트 독립 검수 결과 기록 (2026-12-31)"
     }
   ],
   "stations": {
