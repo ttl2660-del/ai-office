@@ -1059,6 +1059,61 @@ html[data-mode="day"] .sw-head{ background:#cbb9a8; }
 html[data-mode="night"] .sw-day{ display:none; }
 html[data-mode="day"] .sw-night{ display:none; }
 
+/* ---------- v2: hallway walking transition (room ↔ MEETING) ---------- */
+.walker-layer{
+  position:absolute; inset:0; z-index:7; pointer-events:none; overflow:hidden;
+  font-size: var(--u); display:none;
+}
+.walker{
+  position:absolute; left:0; top:0; width: 3.6em; height: 3.86em; margin:0; padding:0;
+  pointer-events:none; will-change: transform; font-style: normal;
+}
+.walker .wk-shadow{
+  position:absolute; left:50%; bottom:-0.08em; width: 2.3em; height: 0.5em; margin-left:-1.15em;
+  border-radius:50%; font-style: normal; transform-origin: 50% 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 70%);
+}
+.walker .wk-sprite{
+  position:absolute; inset:0; display:block; transform-origin: 50% 94%;
+  filter: drop-shadow(0 0.26em 0.28em rgba(0,0,0,.42));
+}
+.walker .wk-sprite svg{ width:100%; height:100%; display:block; }
+.wk-dust{
+  position:absolute; width: 0.42em; height: 0.42em; margin:0; border-radius:50%;
+  background: rgba(255,236,205,.5); pointer-events:none; font-style: normal;
+  animation: wkDust .55s ease-out forwards;
+}
+@keyframes wkDust{ 0%{ opacity:.65; transform: translate(-50%,-50%) scale(.5); } 100%{ opacity:0; transform: translate(-50%,-150%) scale(1.7); } }
+@keyframes wkSeatPop{ 0%{ transform: scale(.8) translateY(.24em); } 62%{ transform: scale(1.07) translateY(-.1em); } 100%{ transform: none; } }
+/* a seat whose walker has not arrived yet stays hidden */
+.mt-seat.wk-await .mt-sprite{ display:none !important; }
+.mt-seat.wk-await .mt-bub{ display:none !important; animation:none !important; }
+.mt-seat.wk-arrived .mt-sprite{ animation: wkSeatPop .42s cubic-bezier(.2,1.4,.4,1) both, mtBob 3.1s ease-in-out .42s infinite; }
+/* a room whose AI is still walking back shows the empty chair until arrival */
+.station[data-arriving] .sprite-bob,
+.station[data-arriving] .sprite-doze,
+.station[data-arriving] .sprite-gone{ opacity:0 !important; visibility:hidden !important; animation:none !important; }
+.station[data-arriving] .sprite-chair{ display:block; }
+.station[data-arriving] .zzz{ display:none; }
+.station.wk-arrived .sprite-bob{ animation: wkSeatPop .42s cubic-bezier(.2,1.4,.4,1) both, bob 3.4s ease-in-out .42s infinite; }
+.station.wk-arrived .sprite-doze{ animation: wkSeatPop .42s cubic-bezier(.2,1.4,.4,1) both, doze 5.4s ease-in-out .42s infinite; }
+/* mobile fallback: gentle hop on the room card + meeting banner (no walkers) */
+@keyframes wkHop{ 0%{ transform: none; } 32%{ transform: translateY(-4px) scale(1.03); } 66%{ transform: translateY(1px) scale(.997); } 100%{ transform: none; } }
+.station.wk-hop{ animation: wkHop .46s ease both; }
+@media (min-width: 960px){ .walker-layer{ display:block; } }
+/* meeting drawer: subtle demo trigger */
+.walk-demo-btn{
+  display:inline-flex; align-items:center; gap:6px; margin-top:2px;
+  font-size:11.5px; font-weight:800; color:#c9f2ff;
+  background: rgba(20,48,66,.6); border:1px solid rgba(127,227,255,.42); border-radius: 9px;
+  padding: 6px 10px; cursor:pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.walk-demo-btn:hover{ background: rgba(28,72,98,.8); transform: translateY(-1px); }
+.walk-demo-btn:active{ transform: scale(.98); }
+.walk-demo-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.walk-demo-hint{ margin: 0 0 6px; font-size: 11.5px; line-height: 1.5; color:#a99cc0; }
+
 /* ---------- footer ---------- */
 .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap: 8px 12px; padding: 4px 2px 0; }
 .snap{
@@ -1798,6 +1853,9 @@ html[data-mode="day"] .sw-night{ display:none; }
 
       </div>
 
+      <!-- v2: temporary pixel walkers crossing the FOYER hallway during meeting transitions -->
+      <div class="walker-layer" id="walkerLayer" aria-hidden="true"></div>
+
       <div class="tint-night" aria-hidden="true"></div>
       <div class="tint-day" aria-hidden="true"></div>
       <div class="vignette" aria-hidden="true"></div>
@@ -1893,6 +1951,7 @@ html[data-mode="day"] .sw-night{ display:none; }
   const MEETING_IDLE_CAPTION = '빈 회의실 · 다음 회의 1/2 10:00 신년 회의';
   const MEETING_NEXT = '2027-01-02 10:00 신년 트렌드 키워드 회의';
   const MEETING = { active: false, topic: '', members: [] };
+  let meetingBooted = false; /* first status.json meeting sync = baseline, no walk */
   const ONCALL_DEFAULT = [
     { id: 'puding', label: '푸딩 10분', detail: '푸딩 push 감시' },
     { id: 'muse', label: '뮤즈 15분', detail: '뮤즈 폴링 감지 훅' }
@@ -2148,8 +2207,9 @@ html[data-mode="day"] .sw-night{ display:none; }
   let seed = 20261231;
   function rand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
 
+  const SPRITE_ALIAS = { anti: 'antigravity' };
   function pixelSVG(name){
-    const sp = PIXELS[name];
+    const sp = PIXELS[SPRITE_ALIAS[name] || name];
     if(!sp) return '';
     const h = sp.rows.length, w = sp.rows[0].length;
     let out = '';
@@ -2334,8 +2394,10 @@ html[data-mode="day"] .sw-night{ display:none; }
     if(drawerId === 'meeting' && drawer.classList.contains('open')) renderDrawer('meeting');
   }
 
-  function setMeeting(cfg){
+  function setMeeting(cfg, opts){
     const c = (cfg && typeof cfg === 'object') ? cfg : {};
+    const o = (opts && typeof opts === 'object') ? opts : {};
+    const prevMeet = { active: !!MEETING.active, members: MEETING.members.slice() };
     const seen = {};
     const members = [];
     const rawMembers = Array.isArray(c.members) ? c.members : [];
@@ -2347,9 +2409,399 @@ html[data-mode="day"] .sw-night{ display:none; }
     MEETING.topic = c.topic == null ? '' : String(c.topic).slice(0, 120);
     MEETING.members = members;
     renderMeeting();
+    if(o.animate !== false && (meetingBooted || o.animate === true)){
+      planMeetWalk(prevMeet, { active: MEETING.active, members: MEETING.members.slice() });
+    }
+    meetingBooted = true;
     return { active: MEETING.active, topic: MEETING.topic, members: MEETING.members.slice() };
   }
   window.__aiOfficeSetMeeting = setMeeting;
+
+  /* ===== v2: hallway walking transition engine (room ↔ FOYER hallway ↔ MEETING seat) ===== */
+  const WALKERS = {};
+  let walkDemoBusy = false;
+
+  function walkReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function walkMobile(){ return !!(window.matchMedia && window.matchMedia('(max-width: 959px)').matches); }
+
+  function relRect(el, sr){
+    const r = el.getBoundingClientRect();
+    return {
+      l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top,
+      cx: (r.left + r.right) / 2 - sr.left, cy: (r.top + r.bottom) / 2 - sr.top, w: r.width, h: r.height
+    };
+  }
+
+  function roomFoot(id, sr){
+    const st = document.querySelector('.station[data-station="' + id + '"]');
+    if(!st) return null;
+    const sp = st.querySelector('.scene > .sprite-wrap:not(.sprite-chair)');
+    if(!sp) return null;
+    const r = relRect(sp, sr);
+    return { x: r.cx, y: r.b, w: r.w };
+  }
+
+  function seatSpot(i, sr){
+    const st = document.querySelector('.station[data-station="meeting"]');
+    if(!st) return null;
+    const seat = st.querySelectorAll('.mt-seat')[i];
+    if(!seat) return null;
+    const r = relRect(seat, sr);
+    const front = seat.classList.contains('front');
+    const drop = r.h * (front ? 0.95 / 4.7 : 0.42 / 4.7);
+    return { x: r.cx, y: r.b - drop, w: r.w * (3.3 / 3.4), el: seat };
+  }
+
+  /* foot-point polyline: own sprite → own door → FOYER lane → MEETING side door → seat */
+  function buildWalkPoints(id, seatIdx, sr){
+    const room = document.querySelector('.station[data-station="' + id + '"]');
+    const meet = document.querySelector('.station[data-station="meeting"]');
+    if(!room || !meet) return null;
+    const foot = roomFoot(id, sr);
+    const seat = seatSpot(seatIdx, sr);
+    if(!foot || !seat) return null;
+    const mr = relRect(meet, sr);
+    const doorEl = room.querySelector('.room-door');
+    const door = relRect(doorEl || room, sr);
+    const u = sr.width / 100;
+    let pts;
+    if(foot.x < mr.l - 1){
+      /* left wing: puding / muse */
+      const hall = document.querySelector('.hallway.hl');
+      const sd = meet.querySelector('.room-door.sd.l');
+      const hr = hall ? relRect(hall, sr) : null;
+      const dr = sd ? relRect(sd, sr) : null;
+      const laneY = hr ? hr.cy : mr.t + u * 2;
+      const doorX = dr ? dr.cx : mr.l;
+      const doorY = dr ? dr.cy : laneY;
+      pts = [
+        { x: foot.x, y: foot.y },
+        { x: door.cx, y: door.cy },
+        { x: door.cx, y: laneY },
+        { x: doorX - u * 2.1, y: laneY },
+        { x: doorX - u * 1.1, y: doorY },
+        { x: doorX + u * 1.0, y: doorY },
+        { x: seat.x, y: seat.y }
+      ];
+    } else if(foot.x > mr.r + 1){
+      /* right wing: anti / claude */
+      const hall = document.querySelector('.hallway.hr');
+      const sd = meet.querySelector('.room-door.sd.r');
+      const hr = hall ? relRect(hall, sr) : null;
+      const dr = sd ? relRect(sd, sr) : null;
+      const laneY = hr ? hr.cy : mr.t + u * 2;
+      const doorX = dr ? dr.cx : mr.r;
+      const doorY = dr ? dr.cy : laneY;
+      pts = [
+        { x: foot.x, y: foot.y },
+        { x: door.cx, y: door.cy },
+        { x: door.cx, y: laneY },
+        { x: doorX + u * 2.1, y: laneY },
+        { x: doorX + u * 1.1, y: doorY },
+        { x: doorX - u * 1.0, y: doorY },
+        { x: seat.x, y: seat.y }
+      ];
+    } else if(foot.y < mr.t){
+      /* CEO penthouse above the meeting room */
+      const topDoor = meet.querySelector('.room-door:not(.sd)');
+      const tdr = topDoor ? relRect(topDoor, sr) : null;
+      const entryY = (tdr ? tdr.cy : mr.t) + u * 0.9;
+      pts = [
+        { x: foot.x, y: foot.y },
+        { x: door.cx, y: door.cy },
+        { x: mr.cx, y: entryY },
+        { x: seat.x, y: seat.y }
+      ];
+    } else {
+      /* codex room sits directly below the meeting room */
+      pts = [
+        { x: foot.x, y: foot.y },
+        { x: door.cx, y: door.cy },
+        { x: mr.cx, y: mr.b - u * 0.8 },
+        { x: seat.x, y: seat.y }
+      ];
+    }
+    return { pts: pts, startW: foot.w, endW: seat.w, seat: seat.el };
+  }
+
+  function roundPath(pts, radius){
+    if(pts.length < 3) return pts.slice();
+    const out = [pts[0]];
+    for(let i = 1; i < pts.length - 1; i++){
+      const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+      const v1 = { x: p0.x - p1.x, y: p0.y - p1.y };
+      const v2 = { x: p2.x - p1.x, y: p2.y - p1.y };
+      const l1 = Math.hypot(v1.x, v1.y), l2 = Math.hypot(v2.x, v2.y);
+      if(l1 < 1 || l2 < 1){ out.push(p1); continue; }
+      const r = Math.min(radius, l1 * 0.45, l2 * 0.45);
+      const a = { x: p1.x + (v1.x / l1) * r, y: p1.y + (v1.y / l1) * r };
+      const b = { x: p1.x + (v2.x / l2) * r, y: p1.y + (v2.y / l2) * r };
+      const steps = 10;
+      for(let s = 0; s <= steps; s++){
+        const t = s / steps, mt = 1 - t;
+        out.push({
+          x: mt * mt * a.x + 2 * mt * t * p1.x + t * t * b.x,
+          y: mt * mt * a.y + 2 * mt * t * p1.y + t * t * b.y
+        });
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  function pathMetrics(pts){
+    const seg = [];
+    let total = 0;
+    for(let i = 1; i < pts.length; i++){
+      const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      if(d < 0.0001) continue;
+      seg.push({ a: pts[i - 1], b: pts[i], d: d, s0: total });
+      total += d;
+    }
+    return { seg: seg, total: total };
+  }
+
+  function pointAt(pm, dist){
+    const segs = pm.seg;
+    if(!segs.length) return { x: 0, y: 0 };
+    if(dist <= 0) return segs[0].a;
+    if(dist >= pm.total) return segs[segs.length - 1].b;
+    for(let i = 0; i < segs.length; i++){
+      const s = segs[i];
+      if(dist <= s.s0 + s.d){
+        const t = (dist - s.s0) / s.d;
+        return { x: s.a.x + (s.b.x - s.a.x) * t, y: s.a.y + (s.b.y - s.a.y) * t };
+      }
+    }
+    return segs[segs.length - 1].b;
+  }
+
+  function cancelAllWalkers(){
+    Object.keys(WALKERS).forEach(function(id){
+      const w = WALKERS[id];
+      if(w && typeof w.cancel === 'function') w.cancel();
+    });
+  }
+
+  function startWalker(id, spec, delayMs, done){
+    const layer = document.getElementById('walkerLayer');
+    const stage = document.getElementById('stage');
+    if(!layer || !stage){ if(done) done(); return; }
+    const sr = stage.getBoundingClientRect();
+    if(!sr.width){ if(done) done(); return; }
+    const u = sr.width / 100;
+    const pts = roundPath(spec.pts, u * 0.95);
+    const pm = pathMetrics(pts);
+    if(pm.total < 6){ if(done) done(); return; }
+
+    if(WALKERS[id]){ WALKERS[id].cancel(); }
+
+    const el = document.createElement('div');
+    el.className = 'walker';
+    el.setAttribute('data-id', id);
+    el.innerHTML = '<i class="wk-shadow"></i><span class="wk-sprite">' + pixelSVG(id) + '</span>';
+    layer.appendChild(el);
+    const spr = el.querySelector('.wk-sprite');
+    const sh = el.querySelector('.wk-shadow');
+    const baseW = el.offsetWidth || (u * 3.6);
+    const h = el.offsetHeight || (u * 3.86);
+    const startScale = Math.max(0.25, spec.startW / baseW);
+    const endScale = Math.max(0.25, spec.endW / baseW);
+    const speed = Math.max(360, sr.width * 0.46);
+    const dur = Math.max(1150, Math.min(3000, (pm.total / speed) * 1000));
+    const stepLen = u * 1.15;
+    const dustEvery = u * 0.95;
+    let nextDust = dustEvery * 0.45;
+    let raf = 0;
+    let finished = false;
+    const t0 = performance.now() + (delayMs || 0);
+    const token = {};
+
+    function apply(dist, p){
+      const a = pointAt(pm, dist);
+      const ahead = pointAt(pm, Math.min(pm.total, dist + 6));
+      const facingLeft = (ahead.x - a.x) < -0.04;
+      const smooth = p * p * (3 - 2 * p);
+      const sc = startScale + (endScale - startScale) * smooth;
+      const moving = p < 1;
+      const ph = (dist / stepLen) * Math.PI;
+      const bob = moving ? Math.abs(Math.sin(ph)) * u * 0.24 : 0;
+      const tilt = moving ? Math.sin(ph) * 2.1 : 0;
+      el.style.transform = 'translate3d(' + (a.x - baseW / 2).toFixed(2) + 'px,' + (a.y - h).toFixed(2) + 'px,0)';
+      spr.style.transform = 'translateY(' + (-bob).toFixed(2) + 'px) rotate(' + tilt.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ') scaleX(' + (facingLeft ? -1 : 1) + ')';
+      sh.style.transform = 'scale(' + (sc * (1 - (bob / (u * 0.24)) * 0.22)).toFixed(3) + ')';
+      if(moving && p > 0.02 && p < 0.98 && dist > nextDust){
+        nextDust += dustEvery;
+        const d = document.createElement('i');
+        d.className = 'wk-dust';
+        d.style.left = a.x.toFixed(1) + 'px';
+        d.style.top = (a.y - 1).toFixed(1) + 'px';
+        layer.appendChild(d);
+        setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 620);
+      }
+    }
+
+    function finish(){
+      if(finished) return;
+      finished = true;
+      cancelAnimationFrame(raf);
+      if(el.parentNode) el.parentNode.removeChild(el);
+      if(WALKERS[id] && WALKERS[id].token === token) delete WALKERS[id];
+      if(done){ const fn = done; done = null; fn(); }
+    }
+
+    function tick(now){
+      if(finished) return;
+      const t = now - t0;
+      if(t < 0){
+        apply(0, 0);
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      const p = Math.min(1, t / dur);
+      const eased = p * p * (3 - 2 * p);
+      apply(eased * pm.total, p);
+      if(p >= 1){ finish(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+
+    WALKERS[id] = { token: token, cancel: finish };
+    apply(0, 0);
+    raf = requestAnimationFrame(tick);
+  }
+
+  function hopOnce(el, delay){
+    if(!el) return;
+    el.classList.remove('wk-hop');
+    void el.offsetWidth;
+    el.style.animationDelay = (delay || 0) + 'ms';
+    el.classList.add('wk-hop');
+    setTimeout(function(){
+      el.classList.remove('wk-hop');
+      el.style.animationDelay = '';
+    }, 520 + (delay || 0));
+  }
+
+  function planMeetWalk(prev, next){
+    cancelAllWalkers();
+    const prevActive = prev.active ? prev.members : [];
+    const nextActive = next.active ? next.members : [];
+    const joiners = nextActive.filter(function(id){ return prevActive.indexOf(id) < 0; });
+    const leavers = prevActive.filter(function(id){ return nextActive.indexOf(id) < 0; });
+    const movers = nextActive.filter(function(id){
+      const oi = prevActive.indexOf(id), ni = nextActive.indexOf(id);
+      return oi >= 0 && ni >= 0 && oi !== ni;
+    });
+    if(!joiners.length && !leavers.length && !movers.length) return;
+    if(walkReduced()) return;
+
+    const mtStation = document.querySelector('.station[data-station="meeting"]');
+    if(walkMobile()){
+      /* mobile: clean hop instead of a hallway walker (keeps the 390×844 layout fixed) */
+      joiners.concat(leavers, movers).forEach(function(id){
+        hopOnce(document.querySelector('.station[data-station="' + id + '"]'), 0);
+      });
+      if(mtStation) hopOnce(mtStation, 150);
+      return;
+    }
+
+    const stage = document.getElementById('stage');
+    if(!stage) return;
+    const sr = stage.getBoundingClientRect();
+    if(!sr.width) return;
+    let order = 0;
+
+    /* joining: room → hallway → seat */
+    joiners.forEach(function(id){
+      const idx = nextActive.indexOf(id);
+      const spec = buildWalkPoints(id, idx, sr);
+      if(!spec) return;
+      const seat = spec.seat;
+      seat.classList.remove('wk-arrived');
+      seat.classList.add('wk-await');
+      startWalker(id, { pts: spec.pts, startW: spec.startW, endW: spec.endW }, order * 130, function(){
+        seat.classList.remove('wk-await');
+        if(seat.classList.contains('on')){
+          seat.classList.add('wk-arrived');
+          setTimeout(function(){ seat.classList.remove('wk-arrived'); }, 560);
+        }
+      });
+      order++;
+    });
+
+    /* leaving: seat → hallway → own room */
+    leavers.forEach(function(id){
+      const idx = prevActive.indexOf(id);
+      const spec = buildWalkPoints(id, idx, sr);
+      if(!spec) return;
+      const room = document.querySelector('.station[data-station="' + id + '"]');
+      if(room){
+        room.classList.remove('wk-arrived');
+        room.setAttribute('data-arriving', '');
+      }
+      startWalker(id, {
+        pts: spec.pts.slice().reverse(),
+        startW: spec.endW,
+        endW: spec.startW
+      }, order * 130, function(){
+        if(!room) return;
+        room.removeAttribute('data-arriving');
+        if(!room.hasAttribute('data-meet')){
+          room.classList.add('wk-arrived');
+          setTimeout(function(){ room.classList.remove('wk-arrived'); }, 560);
+        }
+      });
+      order++;
+    });
+
+    /* seat reshuffle inside the meeting room: old seat → new seat */
+    movers.forEach(function(id){
+      const oi = prevActive.indexOf(id), ni = nextActive.indexOf(id);
+      const from = seatSpot(oi, sr), to = seatSpot(ni, sr);
+      if(!from || !to) return;
+      const seat = to.el;
+      seat.classList.remove('wk-arrived');
+      seat.classList.add('wk-await');
+      const mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - (sr.width / 100) * 0.9 };
+      startWalker(id, {
+        pts: [{ x: from.x, y: from.y }, mid, { x: to.x, y: to.y }],
+        startW: from.w,
+        endW: to.w
+      }, order * 130, function(){
+        seat.classList.remove('wk-await');
+        if(seat.classList.contains('on')){
+          seat.classList.add('wk-arrived');
+          setTimeout(function(){ seat.classList.remove('wk-arrived'); }, 560);
+        }
+      });
+      order++;
+    });
+  }
+
+  /* console / drawer demo: play the walk both ways, then restore the real meeting state */
+  function walkDemo(opts){
+    if(walkDemoBusy) return { ok: false, reason: 'running' };
+    if(walkReduced()) return { ok: false, reason: 'reduced-motion' };
+    walkDemoBusy = true;
+    const hold = (opts && typeof opts === 'object' && opts.hold >= 0) ? opts.hold : 900;
+    const orig = { active: !!MEETING.active, topic: MEETING.topic || '', members: MEETING.members.slice() };
+    const demoMembers = ['puding', 'muse', 'codex'];
+    if(orig.active){
+      setMeeting({ active: false, topic: '' }, { animate: true });
+      setTimeout(function(){
+        setMeeting({ active: true, topic: orig.topic || '회의 중', members: orig.members }, { animate: true });
+        setTimeout(function(){ walkDemoBusy = false; }, 3400 + hold);
+      }, 3200 + hold);
+    } else {
+      setMeeting({ active: true, topic: '🚶 회의 이동 데모', members: demoMembers }, { animate: true });
+      setTimeout(function(){
+        setMeeting({ active: false, topic: '' }, { animate: true });
+        setTimeout(function(){ walkDemoBusy = false; }, 3500);
+      }, 3300 + hold);
+    }
+    return { ok: true, restored: orig };
+  }
+  window.__aiOfficeWalkDemo = walkDemo;
 
   /* ===== SUPPORT WING · BREAK / ON-CALL / DORM ===== */
   function overworkedList(){
@@ -2512,9 +2964,14 @@ html[data-mode="day"] .sw-night{ display:none; }
         '</ul></section>' +
         '<section class="sec"><h3>회의실 운용 규칙</h3><ul class="dr-list quota">' +
           '<li>회의가 열리면 참석 AI는 자기 방을 비우고(빈 의자 + <b>회의실 참석 중</b> 표시) 대회의실 테이블에 착석합니다</li>' +
+          '<li>회의를 드나들 때 각 방 문 → <b>FOYER 중앙 복도</b> → 대회의실 문 → 좌석까지 픽셀 캐릭터가 걸어갑니다 (모바일은 살짝 hop)</li>' +
           '<li>착석한 참석자 위로 💬 말풍선이 떠오르고, 배지가 <b>회의 중 · N명</b>으로 바뀝니다</li>' +
           '<li>status.json의 <b>meeting</b> ({active, topic, members})으로 자동 전환됩니다</li>' +
         '</ul></section>' +
+        '<section class="sec"><h3>복도 보행 데모</h3>' +
+          '<p class="walk-demo-hint">지금 화면에서 회의 참석 AI가 복도를 걸어가는 모습을 잠깐 재생한 뒤 원래 상태로 되돌립니다. 콘솔에서 <code>window.__aiOfficeWalkDemo()</code> 로도 실행됩니다.</p>' +
+          '<button class="walk-demo-btn" type="button" data-walk-demo>🚶 회의 이동 데모 보기</button>' +
+        '</section>' +
         '<p class="dr-stamp">' + SNAPSHOT + '</p>';
       body.scrollTop = 0;
       return;
@@ -2726,6 +3183,8 @@ html[data-mode="day"] .sw-night{ display:none; }
       if(w) stage.style.setProperty('--u', (w / 100) + 'px');
     };
     setU();
+    /* after the initial status.json meeting sync has settled, later changes animate */
+    setTimeout(function(){ meetingBooted = true; }, 1500);
     if('ResizeObserver' in window){
       new ResizeObserver(setU).observe(stage);
     } else {
@@ -2736,6 +3195,11 @@ html[data-mode="day"] .sw-night{ display:none; }
       const t = e.target instanceof Element ? e.target : null;
       if(!t) return;
 
+      if(t.closest('[data-walk-demo]')){
+        closeDrawer();
+        setTimeout(function(){ walkDemo(); }, 200);
+        return;
+      }
       const station = t.closest('.station, .chip');
       if(station && station.getAttribute('data-station')){
         openStation(station.getAttribute('data-station'));
