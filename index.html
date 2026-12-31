@@ -2474,11 +2474,13 @@ html[data-mode="day"] .sw-night{ display:none; }
       const laneY = hr ? hr.cy : mr.t + u * 2;
       const doorX = dr ? dr.cx : mr.l;
       const doorY = dr ? dr.cy : laneY;
+      const alleyX = doorX - u * 2.1;
+      const lower = Math.abs(door.cy - laneY) > u * 5; /* muse (row 4): exit along the wall gap, not across puding's room */
       pts = [
         { x: foot.x, y: foot.y },
         { x: door.cx, y: door.cy },
-        { x: door.cx, y: laneY },
-        { x: doorX - u * 2.1, y: laneY },
+        lower ? { x: alleyX, y: door.cy } : { x: door.cx, y: laneY },
+        { x: alleyX, y: laneY },
         { x: doorX - u * 1.1, y: doorY },
         { x: doorX + u * 1.0, y: doorY },
         { x: seat.x, y: seat.y }
@@ -2492,11 +2494,13 @@ html[data-mode="day"] .sw-night{ display:none; }
       const laneY = hr ? hr.cy : mr.t + u * 2;
       const doorX = dr ? dr.cx : mr.r;
       const doorY = dr ? dr.cy : laneY;
+      const alleyX = doorX + u * 2.1;
+      const lower = Math.abs(door.cy - laneY) > u * 5; /* claude (row 4): along the wall gap beside anti's room */
       pts = [
         { x: foot.x, y: foot.y },
         { x: door.cx, y: door.cy },
-        { x: door.cx, y: laneY },
-        { x: doorX + u * 2.1, y: laneY },
+        lower ? { x: alleyX, y: door.cy } : { x: door.cx, y: laneY },
+        { x: alleyX, y: laneY },
         { x: doorX + u * 1.1, y: doorY },
         { x: doorX - u * 1.0, y: doorY },
         { x: seat.x, y: seat.y }
