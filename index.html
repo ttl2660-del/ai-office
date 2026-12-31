@@ -1014,6 +1014,8 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .sw-chip.hot{ color:#ffd08a; border-color: rgba(255,196,107,.6); }
 .sw-note{ font-size: 0.62em; line-height: 1.38; color:#e7dcef; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sw-note.mob{ display: none; }
+/* mobile-only mini vignettes (meeting table + support wing sprites) — hidden on desktop */
+.sw-mob, .mt-mob{ display: none; }
 
 /* BREAK art: sofa + steaming coffee machine + cookie */
 .sw-sofa{ left:0.1em; bottom:0.18em; width:4.5em; height:2.2em; border-radius:0.4em 0.4em 0.25em 0.25em; background: linear-gradient(180deg,#b4576c 0%,#8d3f56 60%,#6d2c42 100%); border:0.14em solid #2b1120; box-shadow: inset 0 0.25em 0 rgba(255,215,225,.25), inset 0 -0.25em 0 rgba(0,0,0,.28); }
@@ -1100,7 +1102,8 @@ html[data-mode="day"] .sw-night{ display:none; }
 /* mobile fallback: gentle hop on the room card + meeting banner (no walkers) */
 @keyframes wkHop{ 0%{ transform: none; } 32%{ transform: translateY(-4px) scale(1.03); } 66%{ transform: translateY(1px) scale(.997); } 100%{ transform: none; } }
 .station.wk-hop{ animation: wkHop .46s ease both; }
-@media (min-width: 960px){ .walker-layer{ display:block; } }
+/* v3: walkers run on mobile too — smaller scaled pixel sprites along the vertical center hallway */
+.walker-layer{ display:block; }
 /* meeting drawer: subtle demo trigger */
 .walk-demo-btn{
   display:inline-flex; align-items:center; gap:6px; margin-top:2px;
@@ -1399,10 +1402,10 @@ html[data-mode="day"] .sw-night{ display:none; }
   .st-info{ gap: 2px; padding: 0; margin-top: 1px; }
   .st-role{ display: none; }
   .st-caption{ display: none; }
-  /* meeting banner: compact, full-width, right under the wall */
+  /* meeting banner: compact, full-width, right under the wall + mini conference table */
   .station[data-station="meeting"]{
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
-    column-gap: 6px; padding: 0 8px; min-height: 46px; border-radius: 10px;
+    column-gap: 6px; row-gap: 4px; padding: 4px 7px 5px; min-height: 0; border-radius: 10px;
     box-shadow:
       inset 0 0 0 2px #08202c,
       inset 0 0 0 3px rgba(120,225,255,.42),
@@ -1421,14 +1424,57 @@ html[data-mode="day"] .sw-night{ display:none; }
   .station[data-station="meeting"] .mt-screen::before{ display: none; }
   .station[data-station="meeting"] .mt-screen-text{ font-size: 1em; }
   .station[data-station="meeting"] .st-info{ display: contents; }
-  .station[data-station="meeting"] .st-badge{ position: static; margin: 0; font-size: 9.6px; padding: 0.28em 0.58em 0.3em; }
+  .station[data-station="meeting"] .st-badge{ position: static; margin: 0; font-size: 9.4px; padding: 0.28em 0.58em 0.3em; }
+  /* compact mini conference table: 3 seats behind + table + 3 seats in front */
+  .mt-mob{ display: block; grid-column: 1 / -1; min-width: 0; font-style: normal; font-size: 11px; }
+  .mt-mob-in{
+    display: block; padding: 2px 6px 3px; border-radius: 8px;
+    background: linear-gradient(180deg, rgba(10,26,38,.8), rgba(8,17,28,.62));
+    border: 1px solid rgba(120,225,255,.24);
+  }
+  .station[data-station="meeting"][data-meeting="active"] .mt-mob-in{
+    border-color: rgba(120,225,255,.6);
+    box-shadow: 0 0 0.7em rgba(120,225,255,.3), inset 0 0 0.5em rgba(120,225,255,.1);
+  }
+  .mt-mob-row{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; align-items: end; }
+  .mt-mob-row.front{ align-items: start; }
+  .mms{ display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 1.4em; height: 1.58em; font-style: normal; }
+  .mms .mms-sp{ width: 1.3em; height: 1.5em; display: block; }
+  .mms .mms-sp svg{ width: 100%; height: 100%; display: block; filter: drop-shadow(0 0.1em 0.12em rgba(0,0,0,.45)); }
+  .mms.on{ animation: mtBob 3.1s ease-in-out infinite; }
+  .mms.on:nth-child(2){ animation-delay: .5s; }
+  .mms.on:nth-child(3){ animation-delay: 1.1s; }
+  .mt-mob-row.front .mms.on{ animation-delay: .7s; }
+  .mt-mob-row.front .mms.on:nth-child(3){ animation-delay: 1.4s; }
+  .mms.empty{ height: 1.12em; }
+  .mms.wk-await .mms-sp{ display: none !important; }
+  .mms.wk-arrived .mms-sp{ animation: wkSeatPop .42s cubic-bezier(.2,1.4,.4,1) both, mtBob 3.1s ease-in-out .42s infinite; }
+  .mms.empty::before{
+    content: ""; display: block; width: 1.14em; height: 0.78em; border-radius: 0.24em 0.24em 0.16em 0.16em;
+    background: linear-gradient(180deg, #4c4574, #2c2548); border: 1px solid #191330;
+    box-shadow: inset 0 0.14em 0 rgba(255,255,255,.14);
+  }
+  .mt-mob-table{
+    display: block; position: relative; height: 0.62em; margin: 1px 9%; border-radius: 0.32em;
+    background: linear-gradient(180deg, #b98250, #8f6038 55%, #6f4826);
+    border: 1px solid #2a170c;
+    box-shadow: 0 0.14em 0.22em rgba(0,0,0,.5), inset 0 0.1em 0 rgba(255,235,210,.32);
+  }
+  .mt-mob-phone{
+    position: absolute; left: 50%; top: 50%; width: 1.1em; height: 0.34em; margin: -0.17em 0 0 -0.55em;
+    border-radius: 0.17em; background: linear-gradient(180deg, #3d4658, #1d2330); border: 1px solid #0b1018; font-style: normal;
+  }
+  .mt-mob-phone::after{
+    content: ""; position: absolute; left: 50%; top: 50%; width: 0.2em; height: 0.2em; margin: -0.1em 0 0 -0.1em;
+    border-radius: 50%; background: #5ef0c0; box-shadow: 0 0 0.35em #5ef0c0;
+  }
   .meet-pill{ left: auto; right: 5px; top: 4px; font-size: 8.6px; padding: 2px 6px 2.5px; border-width: 1px; }
   .station[data-meet="in"] .room-tag{ max-width: 46%; }
   /* support wing: 3 compact tiny rooms in one row */
   .wing{ display: flex; gap: 5px; grid-column: 1 / -1; min-width: 0; }
   .station.sw{
     flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
-    padding: 4px 5px; min-height: 38px; border-radius: 9px; text-align: left;
+    padding: 4px 5px 5px; min-height: 54px; border-radius: 9px; text-align: left;
     box-shadow:
       inset 0 0 0 1.5px #120d1d,
       inset 0 0 0 2.5px rgba(255,255,255,.14),
@@ -1438,7 +1484,20 @@ html[data-mode="day"] .sw-night{ display:none; }
   .station.sw .room-tag{ position: static; max-width: none; margin: 0; font-size: 8.6px; padding: 1.5px 4px 2px; border-width: 1px; background: rgba(12,9,22,.5); }
   .station.sw .st-badge{ display: none; }
   .station.sw .sw-stage{ display: none; }
-  .station.sw .sw-txt{ position: static; display: block; margin: 0; padding: 0 1px; min-width: 0; width: 100%; }
+  .station.sw .sw-txt{ position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; padding: 0 1px; min-width: 0; width: 100%; }
+  /* mobile mini vignette: compact sprites (or empty sofa/bunk/beacon glyph) + short names */
+  .station.sw .sw-mob{ display: flex; align-items: center; gap: 1px; width: 100%; min-width: 0; height: 17px; overflow: hidden; }
+  .station.sw .swm{ display: inline-flex; align-items: center; gap: 1px; flex: none; }
+  .station.sw .swm-sp{ width: 15px; height: 16px; flex: none; display: block; }
+  .station.sw .swm-sp svg{ width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+  .station.sw .swm-sp.zz{ animation: mtBob 3.4s ease-in-out infinite; }
+  .station.sw[data-arriving] .swm-sp{ visibility: hidden; }
+  .station.sw .swm-tx{ font-size: 8.6px; font-weight: 800; color: #ffe6ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+  .station.sw .swm-tx.dim{ color: #b9aed6; font-weight: 700; }
+  .station.sw .swm-glyph{ flex: none; display: block; }
+  .station.sw .swm-sofa{ width: 16px; height: 10px; border-radius: 3px 3px 2px 2px; background: linear-gradient(180deg, #c76880, #8d3f56); border: 1px solid #2b1120; box-shadow: inset 0 2px 0 rgba(255,220,230,.32); }
+  .station.sw .swm-bunk{ width: 16px; height: 12px; border-radius: 2px; background: linear-gradient(180deg, #f4ecdc 0 42%, #ff96ae 42% 58%, #6a4529 58% 100%); border: 1px solid #22130a; }
+  .station.sw .swm-beacon{ width: 12px; height: 13px; border-radius: 6px 6px 2px 2px; border: 1px solid #1a1210; background: #8f3f31; box-shadow: 0 0 4px #ff9a76; }
   .station.sw .sw-chips{ display: none; }
   .station.sw .sw-note{ font-size: 7.6px; line-height: 1.25; -webkit-line-clamp: 1; display: none; }
   .station.sw .sw-note.mob{ display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1472,8 +1531,10 @@ html[data-mode="day"] .sw-night{ display:none; }
   .stations{ row-gap: 5px; padding: 5px 5px 6px; }
   .station{ padding-top: 1.5em; }
   .scene{ font-size: clamp(7.4px, calc((100vw - 62px) / 39), 10px); }
-  .station[data-station="meeting"]{ min-height: 40px; }
-  .station.sw{ min-height: 32px; padding: 3px 5px; }
+  .station[data-station="meeting"]{ min-height: 0; }
+  .station.sw{ min-height: 0; padding: 3px 5px; }
+  .station.sw .sw-mob{ height: 15px; }
+  .station.sw .swm-sp{ width: 13px; height: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1523,7 +1584,7 @@ html[data-mode="day"] .sw-night{ display:none; }
       </div>
     </div>
     <div class="hud-pills">
-      <span class="pill mono">기준 2026-12-31 22:10 KST · 3092251</span>
+      <span class="pill mono" id="hudBasis">기준 2026-12-31 22:10 KST · 3092251</span>
       <span class="pill ok"><i class="dot"></i>결재 0 · 마감 0 · 지연 0</span>
     </div>
     <div class="hud-actions">
@@ -1570,23 +1631,25 @@ html[data-mode="day"] .sw-night{ display:none; }
         <div class="clock" aria-hidden="true"><i class="hand hour"></i><i class="hand min"></i><i class="pin"></i></div>
 
         <button class="wb" id="wbMini" type="button" aria-label="화이트보드 크게 보기 — 신년 회의 상정 TOP 5">
-          <span class="wb-head"><span class="wb-ico">📋</span>신년 회의 상정 TOP 5</span>
+          <span class="wb-head"><span class="wb-ico">📋</span><span id="wbHead">신년 회의 상정 TOP 5</span></span>
+          <span id="wbRows" style="display:contents">
           <span class="wb-row"><b>1</b>방한 외국인 지방 로컬 매장 운영 지원</span>
           <span class="wb-row"><b>2</b>소상공인 메뉴별 실수익·배달 수수료 계산</span>
           <span class="wb-row"><b>3</b>K-뷰티 인디 브랜드 해외진출 B2B</span>
           <span class="wb-row"><b>4</b>시니어펫 건강기록·영수증 정리</span>
           <span class="wb-row"><b>5</b>저당·고단백/헬시플레저 큐레이션</span>
-          <span class="wb-note">2027-01-02 10:00 신년 회의 · 91fe786</span>
+          </span>
+          <span class="wb-note" id="wbNote">2027-01-02 10:00 신년 회의 · 91fe786</span>
         </button>
 
         <button class="chart" id="chartMini" type="button" aria-label="3앱 숫자판 크게 보기">
           <span class="chart-head">📊 3앱 숫자판</span>
-          <span class="chart-bars">
+          <span class="chart-bars" id="chartBars">
             <span class="cb"><b>16</b><i style="--h:2.35em; --bc1:#ffd166; --bc2:#c98f1e"></i><em>감각</em></span>
             <span class="cb"><b>7</b><i style="--h:1.02em; --bc1:#5ef0c0; --bc2:#1e9e8a"></i><em>밥상</em></span>
             <span class="cb"><b>4</b><i style="--h:.58em; --bc1:#6fc7ff; --bc2:#3a78b8"></i><em>제철</em></span>
           </span>
-          <span class="chart-foot">DAU 10 · 1 · – (12/31 오후)</span>
+          <span class="chart-foot" id="chartFoot">DAU 10 · 1 · – (12/31 오후)</span>
         </button>
 
         <div class="window win-r" aria-hidden="true">
@@ -1662,6 +1725,13 @@ html[data-mode="day"] .sw-night{ display:none; }
             <span class="badge st-badge tone-away" id="mtBadge"><i class="dot"></i>빈 회의실</span>
             <span class="st-role">대회의실 · 합동 회의</span>
             <span class="st-caption" id="mtCaption">빈 회의실 · 다음 회의 1/2 10:00 신년 회의</span>
+          </span>
+          <span class="mt-mob" aria-hidden="true">
+            <span class="mt-mob-in">
+              <span class="mt-mob-row back" id="mtMobBack"></span>
+              <span class="mt-mob-table"><i class="mt-mob-phone"></i></span>
+              <span class="mt-mob-row front" id="mtMobFront"></span>
+            </span>
           </span>
         </button>
 
@@ -1807,9 +1877,10 @@ html[data-mode="day"] .sw-night{ display:none; }
             <i class="sw-plate"></i><i class="sw-cookie">🍪</i>
           </span>
           <span class="sw-txt">
+            <span class="sw-mob" id="breakMobStage" aria-hidden="true"></span>
             <span class="sw-chips" id="breakChips"></span>
             <span class="sw-note dsk" id="breakNote">여유 · 지금 쿨다운 중인 AI 없음</span>
-            <span class="sw-note mob" id="breakMob">여유 · 쿨다운 없음</span>
+            <span class="sw-note mob" id="breakMob">여유 · 빈 소파</span>
           </span>
         </button>
 
@@ -1825,6 +1896,7 @@ html[data-mode="day"] .sw-night{ display:none; }
             <i class="sw-led"></i><i class="sw-led l2"></i>
           </span>
           <span class="sw-txt">
+            <span class="sw-mob" id="oncallMobStage" aria-hidden="true"></span>
             <span class="sw-chips" id="oncallChips"></span>
             <span class="sw-note dsk" id="oncallNote">자동 감시 당직 — 푸딩 push 감시 · 뮤즈 폴링 감지 훅</span>
             <span class="sw-note mob" id="oncallMob">푸딩 10분 · 뮤즈 15분</span>
@@ -1844,6 +1916,7 @@ html[data-mode="day"] .sw-night{ display:none; }
             <i class="sw-zzz z1">z</i><i class="sw-zzz z2">z</i>
           </span>
           <span class="sw-txt">
+            <span class="sw-mob" id="dormMobStage" aria-hidden="true"></span>
             <span class="sw-chips" id="dormChips"></span>
             <span class="sw-note dsk" id="dormNote">밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz</span>
             <span class="sw-note mob" id="dormMob">숙직실 휴식 💤 · 3명</span>
@@ -1952,6 +2025,7 @@ html[data-mode="day"] .sw-night{ display:none; }
   const MEETING_NEXT = '2027-01-02 10:00 신년 트렌드 키워드 회의';
   const MEETING = { active: false, topic: '', members: [] };
   let meetingBooted = false; /* first status.json meeting sync = baseline, no walk */
+  let statusBooted = false; /* first status.json station sync = baseline, no state-change walk */
   const ONCALL_DEFAULT = [
     { id: 'puding', label: '푸딩 10분', detail: '푸딩 push 감시' },
     { id: 'muse', label: '뮤즈 15분', detail: '뮤즈 폴링 감지 훅' }
@@ -2200,6 +2274,21 @@ html[data-mode="day"] .sw-night{ display:none; }
     { name: '오늘제철 레시피', short: '오늘제철', total: 4, dau: null, time: '16:03', sha: '482e459', col1: '#6fc7ff', col2: '#3a78b8' }
   ];
 
+  /* ===== live data (status.json) — everything below falls back to the static snapshot above when a key is missing ===== */
+  const LIVE = { updated: null, sha: null, metrics: null, whiteboard: null };
+  const APP_COLORS = [
+    ['#ffd166', '#c98f1e'], ['#5ef0c0', '#1e9e8a'], ['#6fc7ff', '#3a78b8'],
+    ['#ff8fb4', '#c95a7c'], ['#b794ff', '#7a5cc4']
+  ];
+  const MOBILE_NAMES = { ceo: '대표', puding: '푸딩', muse: '뮤즈', codex: 'Codex', claude: 'Claude', anti: '안티' };
+  function mname(id){ return MOBILE_NAMES[id] || (STATIONS[id] ? STATIONS[id].short : String(id || '')); }
+  function liveTimestamp(){
+    if(LIVE.updated){
+      return '자동 갱신 · ' + LIVE.updated + (LIVE.sha ? (' (' + LIVE.sha + ' 기준)') : '');
+    }
+    return SNAPSHOT;
+  }
+
   /* ===== helpers ===== */
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -2376,6 +2465,15 @@ html[data-mode="day"] .sw-night{ display:none; }
       el.classList.toggle('on', !!id);
       if(sp) sp.innerHTML = id ? pixelSVG(id) : '';
     });
+    /* mobile mini conference table: 3 back seats + 3 front seats (empty chairs stay visible when idle) */
+    const mobSeat = function(i){
+      const id = active ? MEETING.members[i] : '';
+      if(id) return '<span class="mms on"><span class="mms-sp">' + pixelSVG(id) + '</span></span>';
+      return '<span class="mms empty"></span>';
+    };
+    const mobBack = $('#mtMobBack'), mobFront = $('#mtMobFront');
+    if(mobBack) mobBack.innerHTML = mobSeat(0) + mobSeat(1) + mobSeat(2);
+    if(mobFront) mobFront.innerHTML = mobSeat(3) + mobSeat(4) + mobSeat(5);
     /* members vacate their own room: empty chair + "회의실 참석 중" pill */
     $$('.station[data-meet="in"]').forEach(function(el){ el.removeAttribute('data-meet'); });
     if(active){
@@ -2391,6 +2489,8 @@ html[data-mode="day"] .sw-night{ display:none; }
     }
     STATIONS.meeting.status = active ? ('회의 중 · ' + n + '명') : '빈 회의실';
     STATIONS.meeting.tone = active ? 'meet' : 'away';
+    /* meeting members vacate / return → ON-CALL desk roster also depends on who is in the meeting */
+    if(typeof renderSupport === 'function') renderSupport();
     if(drawerId === 'meeting' && drawer.classList.contains('open')) renderDrawer('meeting');
   }
 
@@ -2460,6 +2560,7 @@ html[data-mode="day"] .sw-night{ display:none; }
     const room = document.querySelector('.station[data-station="' + id + '"]');
     const meet = document.querySelector('.station[data-station="meeting"]');
     if(!room || !meet) return null;
+    if(walkMobile()) return buildWalkPointsMobile(id, seatIdx, sr);
     const foot = roomFoot(id, sr);
     const seat = seatSpot(seatIdx, sr);
     if(!foot || !seat) return null;
@@ -2529,6 +2630,87 @@ html[data-mode="day"] .sw-night{ display:none; }
       ];
     }
     return { pts: pts, startW: foot.w, endW: seat.w, seat: seat.el };
+  }
+
+  /* ===== mobile (<=959px): walkers travel along the vertical center hallway (hall) ===== */
+  function seatSpotMobile(i, sr){
+    const cells = document.querySelectorAll('.mt-mob .mms');
+    const cell = cells[i];
+    if(!cell) return null;
+    const r = relRect(cell, sr);
+    return { x: r.cx, y: r.cy + r.h * 0.28, w: Math.max(r.w, sr.width * 0.038), el: cell };
+  }
+  function seatSpotFor(i, sr){ return walkMobile() ? seatSpotMobile(i, sr) : seatSpot(i, sr); }
+
+  function buildWalkPointsMobile(id, seatIdx, sr){
+    const seat = seatSpotMobile(seatIdx, sr);
+    if(!seat) return null;
+    const from = walkAnchor('room', id, sr);
+    if(!from) return null;
+    const path = mobileHallPath(from, seat, 'room', 'meeting', id, sr);
+    if(!path) return null;
+    path.seat = seat.el;
+    return path;
+  }
+
+  function clampNum(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function mobileHallPath(from, to, srcLoc, dstLoc, id, sr){
+    const u = sr.width / 100;
+    const hall = document.querySelector('.hallway.hl');
+    const hr = hall ? relRect(hall, sr) : null;
+    const laneX = hr ? hr.cx : sr.width / 2;
+    const laneTop = hr ? hr.t : 0;
+    const laneBot = hr ? hr.b : sr.height;
+    const meet = document.querySelector('.station[data-station="meeting"]');
+    const mr = meet ? relRect(meet, sr) : null;
+    const pts = [{ x: from.x, y: from.y }];
+    let y0 = from.y;
+    if(srcLoc === 'room'){
+      const door = document.querySelector('.station[data-station="' + id + '"] .room-door');
+      if(door){ const dr = relRect(door, sr); pts.push({ x: dr.cx, y: dr.cy }); y0 = dr.cy; }
+    } else if(srcLoc === 'meeting' && mr){
+      pts.push({ x: mr.cx, y: mr.b - u * 1.0 });
+      y0 = mr.b - u * 1.0;
+    }
+    pts.push({ x: laneX, y: clampNum(y0, laneTop, laneBot) });
+    let y1 = to.y;
+    if(dstLoc === 'room'){
+      const door = document.querySelector('.station[data-station="' + id + '"] .room-door');
+      if(door){ const dr = relRect(door, sr); y1 = dr.cy; }
+    } else if(dstLoc === 'meeting'){
+      y1 = laneTop;
+    } else if(dstLoc === 'break' || dstLoc === 'dorm' || dstLoc === 'oncall'){
+      y1 = laneBot;
+    }
+    pts.push({ x: laneX, y: clampNum(y1, laneTop, laneBot) });
+    if(dstLoc === 'room'){
+      const door = document.querySelector('.station[data-station="' + id + '"] .room-door');
+      if(door){ const dr = relRect(door, sr); pts.push({ x: dr.cx, y: dr.cy }); }
+    } else if(dstLoc === 'meeting' && mr){
+      pts.push({ x: mr.cx, y: mr.b - u * 1.0 });
+    }
+    pts.push({ x: to.x, y: to.y });
+    return { pts: pts, startW: from.w, endW: to.w };
+  }
+
+  /* anchor point (foot) for a member's location: own room / meeting seat / support room */
+  function walkAnchor(loc, id, sr){
+    if(loc === 'room'){
+      const f = roomFoot(id, sr);
+      return f ? { x: f.x, y: f.y, w: f.w } : null;
+    }
+    if(loc === 'meeting'){
+      const idx = MEETING.members.indexOf(id);
+      if(idx < 0) return null;
+      const s = seatSpotFor(idx, sr);
+      if(!s) return null;
+      return { x: s.x, y: s.y, w: s.w, el: s.el };
+    }
+    const el = document.querySelector('.station[data-station="' + loc + '"]');
+    if(!el) return null;
+    const r = relRect(el, sr);
+    return { x: r.cx, y: r.b - Math.min(r.h * 0.3, sr.width * 0.04), w: Math.max(sr.width * 0.045, 14) };
   }
 
   function roundPath(pts, radius){
@@ -2703,16 +2885,6 @@ html[data-mode="day"] .sw-night{ display:none; }
     if(!joiners.length && !leavers.length && !movers.length) return;
     if(walkReduced()) return;
 
-    const mtStation = document.querySelector('.station[data-station="meeting"]');
-    if(walkMobile()){
-      /* mobile: clean hop instead of a hallway walker (keeps the 390×844 layout fixed) */
-      joiners.concat(leavers, movers).forEach(function(id){
-        hopOnce(document.querySelector('.station[data-station="' + id + '"]'), 0);
-      });
-      if(mtStation) hopOnce(mtStation, 150);
-      return;
-    }
-
     const stage = document.getElementById('stage');
     if(!stage) return;
     const sr = stage.getBoundingClientRect();
@@ -2765,7 +2937,7 @@ html[data-mode="day"] .sw-night{ display:none; }
     /* seat reshuffle inside the meeting room: old seat → new seat */
     movers.forEach(function(id){
       const oi = prevActive.indexOf(id), ni = nextActive.indexOf(id);
-      const from = seatSpot(oi, sr), to = seatSpot(ni, sr);
+      const from = seatSpotFor(oi, sr), to = seatSpotFor(ni, sr);
       if(!from || !to) return;
       const seat = to.el;
       seat.classList.remove('wk-arrived');
@@ -2780,10 +2952,54 @@ html[data-mode="day"] .sw-night{ display:none; }
         if(seat.classList.contains('on')){
           seat.classList.add('wk-arrived');
           setTimeout(function(){ seat.classList.remove('wk-arrived'); }, 560);
+        } else if(seat.classList.contains('mms') && seat.firstChild && seat.firstChild.classList.contains('mms-sp')){
+          seat.classList.add('wk-arrived');
+          setTimeout(function(){ seat.classList.remove('wk-arrived'); }, 560);
         }
       });
       order++;
     });
+  }
+
+  /* ===== mobile state-change walks: room ↔ BREAK / DORM / ON-CALL / MEETING ===== */
+  function memberLocation(id){
+    const s = STATIONS[id];
+    if(!s) return 'room';
+    if(MEETING.active && MEETING.members.indexOf(id) >= 0) return 'meeting';
+    if(s.state === 'overworked') return 'break';
+    const watcher = (ROOMS.oncall || []).some(function(m){ return m.id === id; });
+    if(watcher && (s.state === 'sleep' || s.state === 'rest')) return 'oncall';
+    if(isNight() && s.state === 'sleep' && ['muse', 'codex', 'claude'].indexOf(id) >= 0) return 'dorm';
+    return 'room';
+  }
+
+  function planStateWalk(id, fromLoc, toLoc){
+    if(!walkMobile() || walkReduced()) return false;
+    if(fromLoc === toLoc) return false;
+    const stage = document.getElementById('stage');
+    if(!stage) return false;
+    const sr = stage.getBoundingClientRect();
+    if(!sr.width) return false;
+    const from = walkAnchor(fromLoc, id, sr);
+    const to = walkAnchor(toLoc, id, sr);
+    if(!from || !to) return false;
+    const spec = mobileHallPath(from, to, fromLoc, toLoc, id, sr);
+    if(!spec) return false;
+    const destRoom = toLoc === 'room' ? document.querySelector('.station[data-station="' + id + '"]') : null;
+    const destSupport = (toLoc === 'break' || toLoc === 'dorm' || toLoc === 'oncall') ? document.querySelector('.station[data-station="' + toLoc + '"]') : null;
+    if(destRoom) destRoom.setAttribute('data-arriving', '');
+    if(destSupport) destSupport.setAttribute('data-arriving', '');
+    startWalker(id, { pts: spec.pts, startW: spec.startW, endW: spec.endW }, 0, function(){
+      if(destRoom){
+        destRoom.removeAttribute('data-arriving');
+        destRoom.classList.add('wk-arrived');
+        setTimeout(function(){ destRoom.classList.remove('wk-arrived'); }, 560);
+      }
+      if(destSupport){
+        destSupport.removeAttribute('data-arriving');
+      }
+    });
+    return true;
   }
 
   /* console / drawer demo: play the walk both ways, then restore the real meeting state */
@@ -2819,9 +3035,26 @@ html[data-mode="day"] .sw-night{ display:none; }
     return out;
   }
   function sleepersList(){
-    return ['muse', 'codex', 'claude'].filter(function(id){ return STATIONS[id] && STATIONS[id].state === 'sleep'; });
+    /* DORM sleepers: sleeping members that are NOT hook-waiting in ON-CALL (뮤즈는 후크 대기 시 당직실) */
+    const wait = oncallWaiting();
+    return ['muse', 'codex', 'claude'].filter(function(id){
+      if(!STATIONS[id] || STATIONS[id].state !== 'sleep') return false;
+      return !wait.some(function(m){ return m.id === id; });
+    });
   }
   function isNight(){ return document.documentElement.getAttribute('data-mode') !== 'day'; }
+  /* ON-CALL: only hook-waiting watch members (푸딩 10분 · 뮤즈 15분).
+     working (recent hook/commit) · overworked · away · 회의실 참석 → not in ON-CALL (back at own desk = 업무 복귀). */
+  function oncallWaiting(){
+    const list = ROOMS.oncall || [];
+    return list.filter(function(m){
+      const s = STATIONS[m.id];
+      if(!s) return false;
+      if(s.state !== 'sleep' && s.state !== 'rest') return false;
+      if(MEETING.active && MEETING.members.indexOf(m.id) >= 0) return false;
+      return true;
+    });
+  }
 
   function renderSupport(){
     /* ---- BREAK · 휴게실: 과로(80%+) AI 쿨다운. "당 떨어짐" 문구는 푸딩 전용 ---- */
@@ -2838,36 +3071,78 @@ html[data-mode="day"] .sw-night{ display:none; }
       if(chips) chips.innerHTML = ow.map(function(id){ return '<span class="sw-chip hot">' + pixelSVG(id) + esc(STATIONS[id].short) + '</span>'; }).join('');
       let dsk, mob;
       if(ROOMS.breakNote){ dsk = ROOMS.breakNote; mob = ROOMS.breakNote; }
-      else if(!has){ dsk = '여유 · 지금 쿨다운 중인 AI 없음'; mob = '여유 · 쿨다운 없음'; }
+      else if(!has){ dsk = '여유 · 지금 쿨다운 중인 AI 없음'; mob = '여유 · 빈 소파'; }
       else if(ow.length === 1 && ow[0] === 'puding'){ dsk = '푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!'; mob = '푸딩 🍪☕ 당 떨어짐'; }
       else {
         dsk = ow.map(function(id){
           return id === 'puding' ? '푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!' : (STATIONS[id].short + ' 💦 과로 주의 · 80%+ 쿨다운');
         }).join(' / ');
-        mob = ow.map(function(id){ return id === 'puding' ? '푸딩 🍪☕' : (STATIONS[id].short + ' 💦'); }).join(' · ');
+        mob = ow.map(function(id){ return id === 'puding' ? '푸딩 🍪☕' : (mname(id) + ' 💦'); }).join(' · ');
       }
       const note = $('#breakNote'); if(note) note.textContent = dsk;
       const mnote = $('#breakMob'); if(mnote) mnote.textContent = mob;
+      /* mobile mini vignette: sprites + short names (pudding keeps the 🍪☕ snack boost) or the empty sofa */
+      const bStage = $('#breakMobStage');
+      if(bStage){
+        if(!has){
+          bStage.innerHTML = '<span class="swm"><i class="swm-glyph swm-sofa"></i><span class="swm-tx dim">빈 소파 · 여유</span></span>';
+        } else if(ow.length === 1){
+          const id0 = ow[0];
+          const tx = id0 === 'puding' ? '푸딩 🍪☕' : (mname(id0) + ' 💦');
+          bStage.innerHTML = '<span class="swm"><span class="swm-sp">' + pixelSVG(id0) + '</span><span class="swm-tx">' + esc(tx) + '</span></span>';
+        } else {
+          bStage.innerHTML = ow.slice(0, 2).map(function(id0){ return '<span class="swm"><span class="swm-sp">' + pixelSVG(id0) + '</span></span>'; }).join('') +
+            '<span class="swm"><span class="swm-tx">' + esc(ow.indexOf('puding') >= 0 ? '푸딩 🍪☕' : (mname(ow[0]) + ' 외 ' + (ow.length - 1))) + '</span></span>';
+        }
+      }
       breakEl.setAttribute('title', dsk);
       breakEl.setAttribute('aria-label', '휴게실 — BREAK — ' + dsk);
       STATIONS.break.status = has ? ('쿨다운 · ' + ow.length + '명') : '여유';
       STATIONS.break.tone = has ? 'warn' : 'amber';
     }
-    /* ---- ON-CALL · 당직실 ---- */
+    /* ---- ON-CALL · 당직실: 후크 대기 중인 AI만 착석, 최근 커밋으로 업무 중이면 자기 책상 복귀 ---- */
     const onEl = document.querySelector('.station[data-station="oncall"]');
     if(onEl){
       const list = ROOMS.oncall || [];
+      const wait = oncallWaiting();
+      const back = list.filter(function(m){ return wait.indexOf(m) < 0; });
+      const backTxt = back.map(function(m){
+        const s = STATIONS[m.id];
+        return mname(m.id) + (s && s.state === 'overworked' ? '💦' : '');
+      });
       const chips = $('#oncallChips');
-      if(chips) chips.innerHTML = list.map(function(m){ return '<span class="sw-chip">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + esc(m.label) + '</span>'; }).join('');
+      if(chips) chips.innerHTML = wait.map(function(m){ return '<span class="sw-chip">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + esc(m.label) + '</span>'; }).join('');
       const badge = $('#oncallBadge');
-      if(badge) badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc('당직 ' + list.length);
-      const dsk = list.length ? ('자동 감시 당직 — ' + list.map(function(m){ return m.detail || m.label; }).join(' · ')) : '당직 중인 AI 없음';
-      const mob = list.length ? list.map(function(m){ return m.label; }).join(' · ') : '당직 없음';
+      if(badge){
+        badge.className = 'badge st-badge ' + (wait.length ? 'tone-blue' : 'tone-mint');
+        badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중');
+      }
+      let dsk, mob;
+      if(wait.length){
+        dsk = '후크 대기 — ' + wait.map(function(m){ return m.detail || m.label; }).join(' · ') + (backTxt.length ? (' · 업무 복귀: ' + backTxt.join('·')) : '');
+        mob = wait.map(function(m){ return m.label; }).join(' · ') + (backTxt.length ? (' · ' + backTxt.join('·') + ' 복귀') : '');
+      } else {
+        dsk = (backTxt.length ? (backTxt.join(' · ') + ' 업무 복귀 — ') : '') + '새 커밋(후크)이 없을 때만 당직실로 들어옵니다';
+        mob = '당직 0 · 전원 업무 복귀';
+      }
       const note = $('#oncallNote'); if(note) note.textContent = dsk;
       const mnote = $('#oncallMob'); if(mnote) mnote.textContent = mob;
       onEl.setAttribute('title', dsk);
       onEl.setAttribute('aria-label', '당직실 — ON-CALL — ' + dsk);
-      STATIONS.oncall.status = '당직 ' + list.length;
+      STATIONS.oncall.status = wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중';
+      STATIONS.oncall.tone = wait.length ? 'blue' : 'mint';
+      const oStage = $('#oncallMobStage');
+      if(oStage){
+        if(wait.length === 1){
+          const m = wait[0];
+          oStage.innerHTML = '<span class="swm"><span class="swm-sp">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + '</span><span class="swm-tx">' + esc(m.label) + '</span></span>';
+        } else if(wait.length > 1){
+          oStage.innerHTML = wait.slice(0, 2).map(function(m){ return '<span class="swm"><span class="swm-sp">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + '</span></span>'; }).join('') +
+            '<span class="swm"><span class="swm-tx">' + esc('당직 ' + wait.length) + '</span></span>';
+        } else {
+          oStage.innerHTML = '<span class="swm"><i class="swm-glyph swm-beacon"></i><span class="swm-tx dim">전원 업무 복귀</span></span>';
+        }
+      }
     }
     /* ---- DORM · 숙직실: 밤 모드일 때 잠든 AI가 숙직실 휴식 ---- */
     const dormEl = document.querySelector('.station[data-station="dorm"]');
@@ -2882,7 +3157,8 @@ html[data-mode="day"] .sw-night{ display:none; }
       const chips = $('#dormChips');
       if(chips) chips.innerHTML = night ? sleepers.map(function(id){ return '<span class="sw-chip">' + pixelSVG(id) + esc(STATIONS[id].short) + ' 💤</span>'; }).join('') : '';
       const dsk = night ? '밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz' : '낮엔 책상에서 zzz · 숙직실은 비움';
-      const mob = night ? ('숙직실 휴식 💤 · ' + sleepers.length + '명') : '낮엔 책상 zzz';
+      const names = sleepers.map(function(id){ return mname(id); }).join('·');
+      const mob = night ? (sleepers.length ? (names + ' 숙직') : '밤 · 빈 침대') : '낮 · 빈 침대';
       const note = $('#dormNote'); if(note) note.textContent = dsk;
       const mnote = $('#dormMob'); if(mnote) mnote.textContent = mob;
       dormEl.setAttribute('title', dsk);
@@ -2890,6 +3166,16 @@ html[data-mode="day"] .sw-night{ display:none; }
       STATIONS.dorm.status = night ? ('밤 숙직 · ' + sleepers.length + '명') : '낮 · 빈 침대';
       STATIONS.dorm.tone = night ? 'drowse' : 'away';
       STATIONS.dorm.state = night ? 'sleep' : 'rest';
+      /* mobile mini vignette: sleeping sprites + names, or the empty bunk bed */
+      const dStage = $('#dormMobStage');
+      if(dStage){
+        if(night && sleepers.length){
+          dStage.innerHTML = sleepers.slice(0, 3).map(function(id){ return '<span class="swm"><span class="swm-sp zz">' + pixelSVG(id) + '</span></span>'; }).join('') +
+            '<span class="swm"><span class="swm-tx">💤 숙직</span></span>';
+        } else {
+          dStage.innerHTML = '<span class="swm"><i class="swm-glyph swm-bunk"></i><span class="swm-tx dim">' + esc(night ? '빈 침대' : '낮 · 빈 침대') + '</span></span>';
+        }
+      }
     }
     if(drawerId && (drawerId === 'break' || drawerId === 'oncall' || drawerId === 'dorm') && drawer.classList.contains('open')) renderDrawer(drawerId);
   }
@@ -2972,7 +3258,7 @@ html[data-mode="day"] .sw-night{ display:none; }
         '</ul></section>' +
         '<section class="sec"><h3>회의실 운용 규칙</h3><ul class="dr-list quota">' +
           '<li>회의가 열리면 참석 AI는 자기 방을 비우고(빈 의자 + <b>회의실 참석 중</b> 표시) 대회의실 테이블에 착석합니다</li>' +
-          '<li>회의를 드나들 때 각 방 문 → <b>FOYER 중앙 복도</b> → 대회의실 문 → 좌석까지 픽셀 캐릭터가 걸어갑니다 (모바일은 살짝 hop)</li>' +
+          '<li>회의를 드나들 때 각 방 문 → <b>FOYER 중앙 복도</b> → 대회의실 문 → 좌석까지 픽셀 캐릭터가 걸어갑니다 (모바일도 중앙 복도로 미니 픽셀 워커가 걸어갑니다)</li>' +
           '<li>착석한 참석자 위로 💬 말풍선이 떠오르고, 배지가 <b>회의 중 · N명</b>으로 바뀝니다</li>' +
           '<li>status.json의 <b>meeting</b> ({active, topic, members})으로 자동 전환됩니다</li>' +
         '</ul></section>' +
@@ -2980,7 +3266,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           '<p class="walk-demo-hint">지금 화면에서 회의 참석 AI가 복도를 걸어가는 모습을 잠깐 재생한 뒤 원래 상태로 되돌립니다. 콘솔에서 <code>window.__aiOfficeWalkDemo()</code> 로도 실행됩니다.</p>' +
           '<button class="walk-demo-btn" type="button" data-walk-demo>🚶 회의 이동 데모 보기</button>' +
         '</section>' +
-        '<p class="dr-stamp">' + SNAPSHOT + '</p>';
+        '<p class="dr-stamp">' + esc(liveTimestamp()) + '</p>';
       body.scrollTop = 0;
       return;
     }
@@ -2991,16 +3277,40 @@ html[data-mode="day"] .sw-night{ display:none; }
     $('#drName').textContent = s.name;
 
     const quota = (s.quota || []).map(q => '<li>' + q + '</li>').join('');
-    const recent = (s.recent || []).map(r => {
+    const recentSrc = (Array.isArray(s.recent_items) && s.recent_items.length) ? s.recent_items : (s.recent || []);
+    const recent = recentSrc.map(r => {
       const sha = r.sha
-        ? '<a class="sha" href="' + LINKS.github + '/commit/' + r.sha + '" target="_blank" rel="noopener noreferrer" title="GitHub 커밋 보기">' + r.sha + '</a>'
+        ? '<a class="sha" href="' + LINKS.github + '/commit/' + esc(r.sha) + '" target="_blank" rel="noopener noreferrer" title="GitHub 커밋 보기">' + esc(r.sha) + '</a>'
         : '';
-      return '<li>' + sha + '<span class="rt">' + r.text + '</span>' + (r.date ? '<span class="rd">' + r.date + '</span>' : '') + '</li>';
+      return '<li>' + sha + '<span class="rt">' + esc(r.text) + '</span>' + (r.date ? '<span class="rd">' + esc(r.date) + '</span>' : '') + '</li>';
     }).join('');
-    const next = (s.next || []).map(n => '<li>' + n + '</li>').join('');
+    const nextSrc = (Array.isArray(s.milestones) && s.milestones.length)
+      ? s.milestones.map(function(m){ return '<b>' + esc(m.short || ((m.date || '') + ' ' + (m.time || ''))) + '</b> — ' + esc(m.label || ''); })
+      : (s.next || []);
+    const next = nextSrc.map(n => '<li>' + n + '</li>').join('');
+
+    /* live member detail from status.json: current task + last commit (falls back to snapshot when absent) */
+    let liveTask = '';
+    if(s.current_task){
+      liveTask = '<section class="sec"><h3>지금 하는 일</h3><ul class="dr-list quota">' +
+        '<li><b>' + esc(s.current_task) + '</b>' + (s.current_task_status ? (' — ' + esc(s.current_task_status)) : '') + (s.current_task_time ? (' <span class="rd">(' + esc(s.current_task_time) + ')</span>') : '') + '</li>' +
+        (s.current_task_file ? '<li><span class="rd">' + esc(s.current_task_file) + '</span></li>' : '') +
+        '</ul></section>';
+    }
+    let liveCommit = '';
+    if(s.last_commit_sha){
+      liveCommit = '<section class="sec"><h3>마지막 커밋</h3><ul class="dr-list recent"><li>' +
+        '<a class="sha" href="' + LINKS.github + '/commit/' + esc(s.last_commit_sha) + '" target="_blank" rel="noopener noreferrer" title="GitHub 커밋 보기">' + esc(s.last_commit_sha) + '</a>' +
+        '<span class="rt">' + esc(s.last_commit_msg || '') + '</span>' + (s.last_commit_time ? '<span class="rd">' + esc(s.last_commit_time) + '</span>' : '') + '</li></ul></section>';
+    }
 
     let extra = '';
-    if(id === 'break'){
+    if(id === 'ceo'){
+      const ap = (typeof s.approvals_pending === 'number') ? s.approvals_pending : 0;
+      extra = '<section class="sec"><h3>결재 대기</h3>' + (ap > 0
+        ? '<ul class="dr-list quota">' + (s.approval_items || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+        : '<p class="dr-empty">결재 대기 ' + esc(ap) + '건 — 지금 올라온 결재 없음</p>') + '</section>';
+    } else if(id === 'break'){
       const ow = overworkedList();
       extra = '<section class="sec"><h3>지금 휴게실</h3>' + (ow.length
         ? memberRowsHtml(ow, function(mid){
@@ -3009,11 +3319,16 @@ html[data-mode="day"] .sw-night{ display:none; }
         : '<p class="dr-empty">지금 쿨다운 중인 AI 없음 — 커피☕와 쿠키🍪는 그대로</p>') + '</section>';
     } else if(id === 'oncall'){
       const list = ROOMS.oncall || [];
-      extra = '<section class="sec"><h3>지금 당직 중</h3>' + (list.length
-        ? '<ul class="dr-list meet-list">' + list.map(function(m){
+      const wait = oncallWaiting();
+      const back = list.filter(function(m){ return wait.indexOf(m) < 0; });
+      extra = '<section class="sec"><h3>지금 당직 중 (후크 대기)</h3>' + (wait.length
+        ? '<ul class="dr-list meet-list">' + wait.map(function(m){
             return '<li><span class="ml-av" aria-hidden="true">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + '</span><span class="ml-txt"><b>' + esc(m.label) + '</b><span>' + esc(m.detail || '') + '</span></span></li>';
           }).join('') + '</ul>'
-        : '<p class="dr-empty">당직 중인 AI 없음</p>') + '</section>';
+        : '<p class="dr-empty">당직 중인 AI 없음 — 전원 업무 복귀 (새 커밋·후크가 없을 때만 당직실로 들어옵니다)</p>') + '</section>' +
+        (back.length ? '<section class="sec"><h3>업무 복귀 (자기 책상)</h3><ul class="dr-list quota">' + back.map(function(m){
+            return '<li><b>' + esc(mname(m.id)) + '</b> — 최근 커밋으로 업무 중 · 당직실 비움</li>';
+          }).join('') + '</ul></section>' : '');
     } else if(id === 'dorm'){
       const night = isNight();
       const sleepers = sleepersList();
@@ -3026,11 +3341,12 @@ html[data-mode="day"] .sw-night{ display:none; }
 
     body.innerHTML =
       '<p class="dr-note">' + esc(s.note) + '</p>' +
+      liveTask + liveCommit +
       extra +
       (s.quota && s.quota.length ? '<section class="sec"><h3>' + s.quotaTitle + '</h3><ul class="dr-list quota">' + quota + '</ul></section>' : '') +
-      (s.recent && s.recent.length ? '<section class="sec"><h3>최근 완료</h3><ul class="dr-list recent">' + recent + '</ul></section>' : '') +
-      (s.next && s.next.length ? '<section class="sec"><h3>다음 예정</h3><ul class="dr-list next">' + next + '</ul></section>' : '') +
-      '<p class="dr-stamp">' + SNAPSHOT + '</p>';
+      (recentSrc.length ? '<section class="sec"><h3>' + (s.live && Array.isArray(s.recent_items) && s.recent_items.length ? '최근 커밋' : '최근 완료') + '</h3><ul class="dr-list recent">' + recent + '</ul></section>' : '') +
+      (nextSrc.length ? '<section class="sec"><h3>다음 예정</h3><ul class="dr-list next">' + next + '</ul></section>' : '') +
+      '<p class="dr-stamp">' + esc(liveTimestamp()) + '</p>';
     body.scrollTop = 0;
   }
 
@@ -3045,10 +3361,31 @@ html[data-mode="day"] .sw-night{ display:none; }
     const key = STATE_ALIASES[rk] || STATE_ALIASES[rawKey] || (STATE_STYLE[rk] ? rk : null);
     if(!key) return false;
     const st = STATE_STYLE[key];
+    const prevState = s.state;
+    const prevLoc = memberLocation(sid);
     s.state = st.state;
     s.tone = st.tone;
     s.status = (extra && extra.label) ? String(extra.label) : st.label;
     if(extra && extra.note) s.note = String(extra.note);
+    /* optional live member-detail fields from status.json (zero PII: task titles + commit metadata only) */
+    if(extra && typeof extra === 'object'){
+      if('current_task' in extra) s.current_task = String(extra.current_task || '');
+      if('current_task_file' in extra) s.current_task_file = String(extra.current_task_file || '');
+      if('current_task_status' in extra) s.current_task_status = String(extra.current_task_status || '');
+      if('current_task_time' in extra) s.current_task_time = String(extra.current_task_time || '');
+      if('last_commit_sha' in extra) s.last_commit_sha = String(extra.last_commit_sha || '');
+      if('last_commit_msg' in extra) s.last_commit_msg = String(extra.last_commit_msg || '');
+      if('last_commit_time' in extra) s.last_commit_time = String(extra.last_commit_time || '');
+      if(Array.isArray(extra.recent_items)){
+        s.recent_items = extra.recent_items.slice(0, 3).map(function(r){
+          return { sha: (r && r.sha) || '', date: (r && r.time) || '', text: (r && r.message) || '' };
+        });
+      }
+      if(typeof extra.approvals_pending === 'number') s.approvals_pending = extra.approvals_pending;
+      if(Array.isArray(extra.approval_items)) s.approval_items = extra.approval_items.slice(0, 5);
+      if(Array.isArray(extra.milestones)) s.milestones = extra.milestones.slice(0, 4);
+      s.live = true;
+    }
     const el = document.querySelector('.station[data-station="' + sid + '"]');
     if(el){
       el.setAttribute('data-state', st.state);
@@ -3057,6 +3394,8 @@ html[data-mode="day"] .sw-night{ display:none; }
         b.className = 'badge st-badge tone-' + st.tone;
         b.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(s.status);
       }
+      const cap = el.querySelector('.st-caption');
+      if(cap && s.note) cap.textContent = s.note;
       el.setAttribute('aria-label', s.name + ' — ' + s.role + ' — 상태 ' + s.status);
     }
     const chip = document.querySelector('.chip[data-station="' + sid + '"]');
@@ -3066,6 +3405,11 @@ html[data-mode="day"] .sw-night{ display:none; }
     }
     renderSupport();
     if(drawerId === sid && drawer.classList.contains('open')) renderDrawer(sid);
+    /* mobile: state changes animate a mini walker along the center hallway (room ↔ BREAK / DORM / ON-CALL) */
+    if(statusBooted && walkMobile() && s.state !== prevState && sid !== 'ceo'){
+      const nextLoc = memberLocation(sid);
+      if(nextLoc !== prevLoc && typeof planStateWalk === 'function') planStateWalk(sid, prevLoc, nextLoc);
+    }
     return true;
   }
   window.__aiOfficeSetState = setStationState;
@@ -3096,8 +3440,84 @@ html[data-mode="day"] .sw-night{ display:none; }
     }
   }
 
-  /* ===== modal (whiteboard TOP 5 / 3-app numbers) ===== */
+  /* ===== modal (whiteboard TOP 5 / 3-app numbers) + live status.json binding ===== */
   const modalScrim = $('#modalScrim');
+
+  function metricsApps(){
+    const m = LIVE.metrics;
+    if(m && Array.isArray(m.apps) && m.apps.length){
+      return m.apps.map(function(a, i){
+        const def = APPS.filter(function(d){ return d.name === a.name; })[0] || {};
+        const col = APP_COLORS[i % APP_COLORS.length];
+        return {
+          name: a.name || def.name || '',
+          short: a.short || def.short || String(a.name || '').slice(0, 3),
+          total: (typeof a.total === 'number') ? a.total : 0,
+          dau: (typeof a.dau === 'number') ? a.dau : null,
+          delta: (typeof a.delta === 'number') ? a.delta : null,
+          deltaText: (typeof a.delta === 'number') ? ((a.delta >= 0 ? '+' : '') + a.delta) : '',
+          col1: def.col1 || col[0], col2: def.col2 || col[1]
+        };
+      });
+    }
+    return APPS.map(function(a){ return { name: a.name, short: a.short, total: a.total, dau: a.dau, delta: null, deltaText: '', col1: a.col1, col2: a.col2 }; });
+  }
+
+  function applyMetrics(m){
+    if(!m || typeof m !== 'object' || !Array.isArray(m.apps) || !m.apps.length) return false;
+    LIVE.metrics = m;
+    const apps = metricsApps();
+    const max = Math.max.apply(null, apps.map(function(a){ return a.total; }).concat([1]));
+    const bars = $('#chartBars');
+    if(bars){
+      bars.innerHTML = apps.map(function(a){
+        const h = Math.max(0.34, (a.total / max) * 2.35).toFixed(2);
+        return '<span class="cb"><b>' + esc(a.total) + '</b><i style="--h:' + h + 'em; --bc1:' + a.col1 + '; --bc2:' + a.col2 + '"></i><em>' + esc(a.short) + '</em></span>';
+      }).join('');
+    }
+    const foot = $('#chartFoot');
+    if(foot){
+      foot.textContent = 'DAU ' + apps.map(function(a){ return a.dau !== null ? a.dau : '–'; }).join(' · ') + (m.measured_short ? (' (' + m.measured_short + ')') : '');
+    }
+    const mini = $('#chartMini');
+    if(mini){
+      const total = (typeof m.total === 'number') ? m.total : apps.reduce(function(s, a){ return s + a.total; }, 0);
+      mini.setAttribute('aria-label', '3앱 숫자판 크게 보기 — 3앱 합계 ' + total + '명 (' + (m.measured_at || m.measured_short || '') + ')');
+    }
+    return true;
+  }
+  window.__aiOfficeSetMetrics = applyMetrics;
+
+  function applyWhiteboard(wb){
+    if(!wb || typeof wb !== 'object' || !Array.isArray(wb.items) || !wb.items.length) return false;
+    LIVE.whiteboard = wb;
+    const head = $('#wbHead');
+    if(head) head.textContent = wb.title || '신년 회의 상정 TOP 5';
+    const rows = $('#wbRows');
+    if(rows){
+      rows.innerHTML = wb.items.slice(0, 5).map(function(t, i){
+        return '<span class="wb-row"><b>' + esc(t.rank != null ? t.rank : (i + 1)) + '</b>' + esc(String(t.title || '').slice(0, 30)) + '</span>';
+      }).join('');
+    }
+    const note = $('#wbNote');
+    if(note) note.textContent = wb.note || ('2027-01-02 10:00 신년 회의' + (wb.sha ? ' · ' + wb.sha : ''));
+    const mini = $('#wbMini');
+    if(mini) mini.setAttribute('aria-label', '화이트보드 크게 보기 — ' + (wb.title || '신년 회의 상정 TOP 5'));
+    return true;
+  }
+  window.__aiOfficeSetWhiteboard = applyWhiteboard;
+
+  function applyMeta(meta){
+    if(!meta || typeof meta !== 'object') return false;
+    if(meta.updated_at_kst) LIVE.updated = String(meta.updated_at_kst);
+    if(meta.latest_commit) LIVE.sha = String(meta.latest_commit);
+    const snap = document.querySelector('footer.foot .snap');
+    if(snap && LIVE.updated) snap.textContent = liveTimestamp();
+    const basis = $('#hudBasis');
+    if(basis && LIVE.updated) basis.textContent = '기준 ' + LIVE.updated + (LIVE.sha ? (' · ' + LIVE.sha) : '');
+    return true;
+  }
+  window.__aiOfficeSetMeta = applyMeta;
 
   function openBoard(kind){
     lastFocus = document.activeElement;
@@ -3105,39 +3525,66 @@ html[data-mode="day"] .sw-night{ display:none; }
     const body = $('#modalBody');
 
     if(kind === 'wb'){
-      title.textContent = '📋 화이트보드 — 신년 회의 상정 TOP 5';
+      const wb = LIVE.whiteboard;
+      const useLive = !!(wb && Array.isArray(wb.items) && wb.items.length);
+      const items = useLive ? wb.items : TOP5;
+      title.textContent = '📋 화이트보드 — ' + (useLive && wb.title ? wb.title : '신년 회의 상정 TOP 5');
+      const sub = useLive
+        ? (esc(wb.meta || '') + (wb.sha ? (' · <span class="sha-static">' + esc(wb.sha) + '</span>') : ''))
+        : '2027-01-02 10:00 신년 회의 상정 · <span class="sha-static">91fe786</span> · 연말 사업화 키워드 5회차 누적 (12/27~12/31, 비AI 중심) · 모든 사업화 가설은 미검증';
       body.innerHTML =
-        '<p class="modal-sub">2027-01-02 10:00 신년 회의 상정 · <span class="sha-static">91fe786</span> · 연말 사업화 키워드 5회차 누적 (12/27~12/31, 비AI 중심) · 모든 사업화 가설은 미검증</p>' +
-        '<ol class="top5">' + TOP5.map(t =>
-          '<li class="top5-item"><span class="rank">' + t.rank + '</span><div>' +
-          '<div class="t-title">' + t.title + '<em>' + t.tag + '</em></div>' +
-          '<p class="t-line">' + t.line + '</p>' +
-          '<p class="t-note">' + t.note + '</p></div></li>'
-        ).join('') + '</ol>' +
-        '<p class="modal-foot">TOP 5는 신년 심의에 올릴 검증 순서이지 투자·사업 착수 승인안이 아닙니다. · ' + SNAPSHOT + '</p>';
+        '<p class="modal-sub">' + sub + '</p>' +
+        '<ol class="top5">' + items.map(function(t, i){
+          return '<li class="top5-item"><span class="rank">' + esc(t.rank != null ? t.rank : (i + 1)) + '</span><div>' +
+            '<div class="t-title">' + esc(t.title) + (t.tag ? ('<em>' + esc(t.tag) + '</em>') : '') + '</div>' +
+            (t.line ? ('<p class="t-line">' + esc(t.line) + '</p>') : '') +
+            (t.note ? ('<p class="t-note">' + esc(t.note) + '</p>') : '') + '</div></li>';
+        }).join('') + '</ol>' +
+        '<p class="modal-foot">TOP 5는 신년 심의에 올릴 검증 순서이지 투자·사업 착수 승인안이 아닙니다. · ' + esc(liveTimestamp()) + '</p>';
     } else {
       title.textContent = '📊 3앱 숫자판 — 앱인토스 콘솔 실측';
-      const maxTotal = 16;
-      const bars = APPS.map(a =>
-        '<div class="appbar"><span class="ab-val">' + a.total + '</span>' +
-        '<div class="ab-track"><i style="height:' + Math.round((a.total / maxTotal) * 100) + '%; background: linear-gradient(180deg,' + a.col1 + ',' + a.col2 + ')"></i></div>' +
-        '<span class="ab-lab">' + a.short + '</span></div>'
-      ).join('');
+      const m = LIVE.metrics;
+      const useLive = !!(m && Array.isArray(m.apps) && m.apps.length);
+      const apps = metricsApps();
+      const maxTotal = Math.max.apply(null, apps.map(function(a){ return a.total; }).concat([1]));
+      const bars = apps.map(function(a){
+        return '<div class="appbar"><span class="ab-val">' + esc(a.total) + '</span>' +
+          '<div class="ab-track"><i style="height:' + Math.max(4, Math.round((a.total / maxTotal) * 100)) + '%; background: linear-gradient(180deg,' + a.col1 + ',' + a.col2 + ')"></i></div>' +
+          '<span class="ab-lab">' + esc(a.short) + '</span></div>';
+      }).join('');
+      const aria = '3앱 누적 사용자 막대 그래프: ' + apps.map(function(a){ return a.name + ' ' + a.total + '명'; }).join(', ');
+      let sub, notes;
+      if(useLive){
+        sub = '3앱 콘솔 실측 · ' + esc(m.measured_at || m.measured_short || '') + ' · 출시현황판' + (m.source_sha ? (' <span class="sha-static">' + esc(m.source_sha) + '</span>') : '') + (m.board_updated ? (' · 현황판 갱신 ' + esc(m.board_updated)) : '');
+        notes = [];
+        const total = (typeof m.total === 'number') ? m.total : apps.reduce(function(s, a){ return s + a.total; }, 0);
+        const hist = (Array.isArray(m.history) && m.history.length) ? m.history.map(function(h){ return esc(h.label) + ' ' + esc(h.total) + '명'; }).join(' → ') : '';
+        notes.push('3앱 합계 <b>' + esc(total) + '명</b>' + (typeof m.total_delta === 'number' ? (' (<b>' + (m.total_delta >= 0 ? '+' : '') + esc(m.total_delta) + '</b>)') : '') + (hist ? (' — ' + hist) : ''));
+        notes.push('DAU — ' + apps.map(function(a){ return esc(a.short) + ' ' + (a.dau !== null ? (a.dau + '명') : '–'); }).join(' · '));
+        (Array.isArray(m.notes) ? m.notes : []).forEach(function(n){ notes.push(esc(n)); });
+        if(m.next_check) notes.push('다음 콘솔 대조: <b>' + esc(m.next_check) + '</b>');
+      } else {
+        sub = '3앱 콘솔 실측 · 12/31 16:03~16:07 KST · 뮤즈 전체 보드 (<span class="sha-static">053df6c</span> · <span class="sha-static">6ce223c</span> · <span class="sha-static">482e459</span>)';
+        notes = [
+          '3앱 합계 <b>27명</b> — 12/30 13명 → 12/31 10:15 17명 → 오후 27명 (<b>+14</b>)',
+          '증가분 대부분은 감각 나이 테스트 <b>5 → 7 → 16명 (+11)</b>',
+          '밥상 룰렛 1안 17:00 게시 · 토스 공식글 댓글 17:53 / 18:04 이후 유입은 <b>1/1 콘솔 대조</b> 예정 — 단독 인과 아님',
+          'DAU — 감각 나이 10명 · 밥상 룰렛 1명 · 오늘제철 – (미확인)'
+        ];
+      }
       body.innerHTML =
-        '<p class="modal-sub">3앱 콘솔 실측 · 12/31 16:03~16:07 KST · 뮤즈 전체 보드 (<span class="sha-static">053df6c</span> · <span class="sha-static">6ce223c</span> · <span class="sha-static">482e459</span>)</p>' +
-        '<div class="appgrid">' + APPS.map(a =>
-          '<div class="appcard"><div class="aname">' + a.name + '</div>' +
-          '<div class="abig">' + a.total + '<span>명</span></div>' +
-          '<div class="aeta">' + (a.dau !== null ? 'DAU ' + a.dau + '명' : 'DAU –') + ' · ' + a.time + ' · ' + a.sha + '</div></div>'
-        ).join('') + '</div>' +
-        '<div class="appbars" role="img" aria-label="3앱 누적 사용자 막대 그래프: 감각 나이 테스트 16명, 밥상 룰렛 7명, 오늘제철 레시피 4명">' + bars + '</div>' +
-        '<ul class="appnotes">' +
-          '<li>3앱 합계 <b>27명</b> — 12/30 13명 → 12/31 10:15 17명 → 오후 27명 (<b>+14</b>)</li>' +
-          '<li>증가분 대부분은 감각 나이 테스트 <b>5 → 7 → 16명 (+11)</b></li>' +
-          '<li>밥상 룰렛 1안 17:00 게시 · 토스 공식글 댓글 17:53 / 18:04 이후 유입은 <b>1/1 콘솔 대조</b> 예정 — 단독 인과 아님</li>' +
-          '<li>DAU — 감각 나이 10명 · 밥상 룰렛 1명 · 오늘제철 – (미확인)</li>' +
-        '</ul>' +
-        '<p class="modal-foot">' + SNAPSHOT + ' · 원본: GitHub ttl2660-del/brain</p>';
+        '<p class="modal-sub">' + sub + '</p>' +
+        '<div class="appgrid">' + apps.map(function(a){
+          const eta = [];
+          eta.push(a.dau !== null ? ('DAU ' + a.dau + '명') : 'DAU –');
+          if(a.deltaText) eta.push(a.deltaText);
+          return '<div class="appcard"><div class="aname">' + esc(a.name) + '</div>' +
+            '<div class="abig">' + esc(a.total) + '<span>명</span></div>' +
+            '<div class="aeta">' + esc(eta.join(' · ')) + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="appbars" role="img" aria-label="' + esc(aria) + '">' + bars + '</div>' +
+        '<ul class="appnotes">' + notes.map(function(n){ return '<li>' + n + '</li>'; }).join('') + '</ul>' +
+        '<p class="modal-foot">' + esc(liveTimestamp()) + ' · 원본: GitHub ttl2660-del/brain</p>';
     }
 
     modalScrim.hidden = false;
@@ -3192,7 +3639,7 @@ html[data-mode="day"] .sw-night{ display:none; }
     };
     setU();
     /* after the initial status.json meeting sync has settled, later changes animate */
-    setTimeout(function(){ meetingBooted = true; }, 1500);
+    setTimeout(function(){ meetingBooted = true; statusBooted = true; }, 1500);
     if('ResizeObserver' in window){
       new ResizeObserver(setU).observe(stage);
     } else {
@@ -3247,11 +3694,9 @@ html[data-mode="day"] .sw-night{ display:none; }
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(s){
         if(!s || typeof s !== 'object'){ return; }
-        if(s.updated_at_kst){
-          var el = document.querySelector('footer.foot .snap');
-          if(el){ el.textContent = '자동 갱신 · ' + s.updated_at_kst + ' (' + (s.latest_commit || '') + ' 기준)'; }
-        }
-        /* optional: status.json stations[id].state (working | sleeping | overworked | away) */
+        /* live meta (updated_at_kst / latest_commit) → footer + HUD basis */
+        if(typeof window.__aiOfficeSetMeta === 'function'){ window.__aiOfficeSetMeta(s); }
+        /* optional: status.json stations[id] — state/label/note + live member detail (current_task, last commit, recent_items, milestones) */
         var stations = s.stations;
         if(stations && typeof stations === 'object' && typeof window.__aiOfficeSetState === 'function'){
           Object.keys(stations).forEach(function(id){
@@ -3268,6 +3713,14 @@ html[data-mode="day"] .sw-night{ display:none; }
         /* optional: status.json rooms { break: { members, note }, oncall: [{id,label}] } */
         if(s.rooms && typeof s.rooms === 'object' && typeof window.__aiOfficeSetRooms === 'function'){
           window.__aiOfficeSetRooms(s.rooms);
+        }
+        /* optional: status.json metrics — 3-app console numbers (board + chart + modal) */
+        if(s.metrics && typeof s.metrics === 'object' && typeof window.__aiOfficeSetMetrics === 'function'){
+          window.__aiOfficeSetMetrics(s.metrics);
+        }
+        /* optional: status.json whiteboard — TOP 5 agenda (whiteboard mini + modal) */
+        if(s.whiteboard && typeof s.whiteboard === 'object' && typeof window.__aiOfficeSetWhiteboard === 'function'){
+          window.__aiOfficeSetWhiteboard(s.whiteboard);
         }
       })
       .catch(function(){});
