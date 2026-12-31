@@ -1,8 +1,23 @@
 {
-  "updated_at_kst": "2027-01-01 07:18 KST",
-  "latest_commit": "a8c36f2",
-  "latest_commit_message": "[뮤즈] 신년 회의 사업화 아이디어 제출 20270102",
+  "updated_at_kst": "2027-01-01 07:31 KST",
+  "latest_commit": "e4d5270",
+  "latest_commit_message": "[푸딩] 신년회의 리스크·회피 방향·대체후보 업무지시 및 푸딩 제출안 (BIZ-RISK-20270102-01)",
   "recent_commits": [
+    {
+      "sha": "e4d5270",
+      "date": "2027-01-01T07:30:59+09:00",
+      "message": "[푸딩] 신년회의 리스크·회피 방향·대체후보 업무지시 및 푸딩 제출안 (BIZ-RISK-20270102-01)"
+    },
+    {
+      "sha": "c097a27",
+      "date": "2027-01-01T07:20:34+09:00",
+      "message": "Merge branch 'origin/main' into master"
+    },
+    {
+      "sha": "231ab2f",
+      "date": "2027-01-01T07:20:33+09:00",
+      "message": "vault backup: 2027-01-01 07:20:33"
+    },
     {
       "sha": "a8c36f2",
       "date": "2027-01-01T07:18:35+09:00",
@@ -12,21 +27,6 @@
       "sha": "aec6345",
       "date": "2027-01-01T07:18:12+09:00",
       "message": "[뮤즈] 2027년 새해 인사 20270101"
-    },
-    {
-      "sha": "108ed6b",
-      "date": "2027-01-01T06:45:23+09:00",
-      "message": "[ChatGPT] 신년회의 1·2순위 사업화 아이디어 제출 (BIZ-IDEA-20270102-01)"
-    },
-    {
-      "sha": "09a95bd",
-      "date": "2027-01-01T06:44:15+09:00",
-      "message": "[푸딩] 신년 회의 사업화 아이디어 업무지시 및 푸딩 제출안 (BIZ-IDEA-20270102-01)"
-    },
-    {
-      "sha": "e51994f",
-      "date": "2027-01-01T06:27:59+09:00",
-      "message": "[푸딩] 뮤즈 2027년 새해 인사 요청 (GREETING-MUSE-20270101-01)"
     }
   ],
   "stations": {
@@ -37,8 +37,8 @@
     },
     "pudding": {
       "state": "working",
-      "label": "운영중",
-      "note": "상시 감시(10분) · 노션/Actions 관리"
+      "label": "작업 중",
+      "note": "최근 커밋 e4d5270 (07:30 KST)"
     },
     "muse": {
       "state": "working",
