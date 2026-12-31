@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 08:27 KST",
-  "latest_commit": "2274dac",
-  "latest_commit_message": "[푸딩] 구버전 update-office-2.yml 제거 (update-office-2-2.yml 단일화)",
+  "updated_at_kst": "2027-01-01 08:49 KST",
+  "latest_commit": "69a7c0c",
+  "latest_commit_message": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가",
   "recent_commits": [
+    {
+      "sha": "69a7c0c",
+      "date": "2027-01-01T08:49:15+09:00",
+      "message": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가"
+    },
     {
       "sha": "2274dac",
       "date": "2027-01-01T08:27:43+09:00",
@@ -22,11 +27,6 @@
       "sha": "4bdb991",
       "date": "2027-01-01T07:47:40+09:00",
       "message": "[푸딩] 2027-01-01 업무현황 갱신 (스레드 홍보 외 마감·신년회의 준비 완료)"
-    },
-    {
-      "sha": "7a46c0f",
-      "date": "2027-01-01T07:36:56+09:00",
-      "message": "Merge branch 'origin/main' into master"
     }
   ],
   "stations": {
@@ -60,11 +60,16 @@
     "pudding": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 2274dac (08:27 KST)",
-      "last_commit_sha": "2274dac",
-      "last_commit_msg": "[푸딩] 구버전 update-office-2.yml 제거 (update-office-2-2.yml 단일화)",
-      "last_commit_time": "01-01 08:27",
+      "note": "최근 커밋 69a7c0c (08:49 KST)",
+      "last_commit_sha": "69a7c0c",
+      "last_commit_msg": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가",
+      "last_commit_time": "01-01 08:49",
       "recent_items": [
+        {
+          "sha": "69a7c0c",
+          "time": "01-01 08:49",
+          "message": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가"
+        },
         {
           "sha": "2274dac",
           "time": "01-01 08:27",
@@ -74,17 +79,12 @@
           "sha": "ac2f023",
           "time": "01-01 07:52",
           "message": "[푸딩] 출시현황판 12/31 오후 콘솔 실측(27명) 및 오늘제철 출시완료 동기화"
-        },
-        {
-          "sha": "4bdb991",
-          "time": "01-01 07:47",
-          "message": "[푸딩] 2027-01-01 업무현황 갱신 (스레드 홍보 외 마감·신년회의 준비 완료)"
         }
       ],
       "current_task": "출시현황판",
       "current_task_file": "[푸딩]_출시현황판.md",
       "current_task_status": "",
-      "current_task_time": "01-01 07:52"
+      "current_task_time": "01-01 08:49"
     },
     "muse": {
       "state": "sleeping",
@@ -194,7 +194,7 @@
   },
   "metrics": {
     "source": "진행중/앱인토스/[푸딩]_출시현황판.md",
-    "source_sha": "ac2f023",
+    "source_sha": "69a7c0c",
     "board_updated": "2027-01-01 07:53 (KST)",
     "measured_at": "2026-12-31 오후 (KST, 27명)",
     "measured_short": "12/31 오후",
