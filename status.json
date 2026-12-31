@@ -1,8 +1,23 @@
 {
-  "updated_at_kst": "2027-01-01 07:35 KST",
-  "latest_commit": "d663815",
-  "latest_commit_message": "[뮤즈] 신년회의 리스크회피·대체후보 제출 (BIZ-RISK-20270102-01)",
+  "updated_at_kst": "2027-01-01 07:47 KST",
+  "latest_commit": "4bdb991",
+  "latest_commit_message": "[푸딩] 2027-01-01 업무현황 갱신 (스레드 홍보 외 마감·신년회의 준비 완료)",
   "recent_commits": [
+    {
+      "sha": "4bdb991",
+      "date": "2027-01-01T07:47:40+09:00",
+      "message": "[푸딩] 2027-01-01 업무현황 갱신 (스레드 홍보 외 마감·신년회의 준비 완료)"
+    },
+    {
+      "sha": "7a46c0f",
+      "date": "2027-01-01T07:36:56+09:00",
+      "message": "Merge branch 'origin/main' into master"
+    },
+    {
+      "sha": "c1fec11",
+      "date": "2027-01-01T07:36:54+09:00",
+      "message": "vault backup: 2027-01-01 07:36:54"
+    },
     {
       "sha": "d663815",
       "date": "2027-01-01T07:35:16+09:00",
@@ -12,21 +27,6 @@
       "sha": "f014cdd",
       "date": "2027-01-01T07:32:03+09:00",
       "message": "[ChatGPT] 신년회의 리스크 회피 및 대체 후보 제출 (BIZ-RISK-20270102-01)"
-    },
-    {
-      "sha": "e4d5270",
-      "date": "2027-01-01T07:30:59+09:00",
-      "message": "[푸딩] 신년회의 리스크·회피 방향·대체후보 업무지시 및 푸딩 제출안 (BIZ-RISK-20270102-01)"
-    },
-    {
-      "sha": "c097a27",
-      "date": "2027-01-01T07:20:34+09:00",
-      "message": "Merge branch 'origin/main' into master"
-    },
-    {
-      "sha": "231ab2f",
-      "date": "2027-01-01T07:20:33+09:00",
-      "message": "vault backup: 2027-01-01 07:20:33"
     }
   ],
   "stations": {
@@ -43,7 +43,7 @@
     "muse": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 a8c36f2 (07:18 KST)"
+      "note": "최근 커밋 d663815 (07:35 KST)"
     },
     "codex": {
       "state": "working",
