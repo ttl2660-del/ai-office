@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2026-12-31 23:16 KST",
-  "latest_commit": "998cd66",
-  "latest_commit_message": "[푸딩] 3AI 릴레이 실전 테스트 지시서 등록 (TEST-RELAY-20261231-01)",
+  "updated_at_kst": "2026-12-31 23:35 KST",
+  "latest_commit": "1f353b2",
+  "latest_commit_message": "Add files via upload",
   "recent_commits": [
+    {
+      "sha": "1f353b2",
+      "date": "2026-12-31T23:34:44+09:00",
+      "message": "Add files via upload"
+    },
     {
       "sha": "998cd66",
       "date": "2026-12-31T23:16:15+09:00",
@@ -22,11 +27,6 @@
       "sha": "e45703a",
       "date": "2026-12-31T22:54:08+09:00",
       "message": "Add files via upload"
-    },
-    {
-      "sha": "3092251",
-      "date": "2026-12-31T22:08:53+09:00",
-      "message": "[푸딩] 4AI 임시 역할배정표에 ChatGPT 독립 검수(4411b49) 수정 권고 4건 반영"
     }
   ],
   "source": "ttl2660-del/brain@main"
