@@ -120,7 +120,7 @@ html[data-mode="day"] .hbtn.mode .ico-moon{ display: none; }
   --u: 1vw;
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 12.8;
   border-radius: 20px;
   overflow: hidden;
   background: #3e2a1c;
@@ -165,7 +165,7 @@ html[data-mode="day"] .floor{ filter: brightness(1.16) saturate(1.05); }
 
 /* ---------- wall ---------- */
 .wall{
-  position:absolute; left:0; right:0; top:0; height: 23.5%; z-index: 2;
+  position:absolute; left:0; right:0; top:0; height: 19.9%; z-index: 2;
   font-size: var(--u); /* 1em = 1% of stage width */
   background: linear-gradient(180deg, #3d2f57 0%, #33264b 52%, #2c2142 100%);
   box-shadow: 0 0.8em 1.8em rgba(0,0,0,.55);
@@ -411,17 +411,18 @@ html[data-mode="day"] .vignette{ opacity:.42; }
 
 /* ---------- stations: architectural 6-room floorplan ---------- */
 .stations{
-  position:absolute; left:2.2%; right:2.2%; top:24.4%; bottom:1.8%;
+  position:absolute; left:2.2%; right:2.2%; top:20.8%; bottom:1.8%;
   z-index: 6; pointer-events: none; font-size: var(--u);
   display:grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: 1.07fr 0.15fr 1fr 1fr;
+  grid-template-rows: 1.07fr 0.15fr 1fr 1fr 0.46fr;
   grid-template-areas:
-    "ceo ceo ceo ceo ceo ceo"
-    "hall hall hall hall hall hall"
-    "puding puding muse muse anti anti"
-    "codex codex codex claude claude claude";
-  column-gap: 1.0em; row-gap: 0;
+    "ceo      ceo      ceo      ceo      ceo      ceo"
+    "hallL    hallL    meeting  meeting  hallR    hallR"
+    "puding   puding   meeting  meeting  anti     anti"
+    "muse     muse     codex    codex    claude   claude"
+    "break    break    oncall   oncall   dorm     dorm";
+  column-gap: 1.0em; row-gap: 0.5em;
 }
 .station[data-station="ceo"]{ grid-area: ceo; }
 .station[data-station="puding"]{ grid-area: puding; }
@@ -429,6 +430,10 @@ html[data-mode="day"] .vignette{ opacity:.42; }
 .station[data-station="anti"]{ grid-area: anti; }
 .station[data-station="codex"]{ grid-area: codex; }
 .station[data-station="claude"]{ grid-area: claude; }
+.station[data-station="meeting"]{ grid-area: meeting; }
+.station[data-station="break"]{ grid-area: break; }
+.station[data-station="oncall"]{ grid-area: oncall; }
+.station[data-station="dorm"]{ grid-area: dorm; }
 .station{
   position:relative; left:auto; top:auto; width:auto; min-width:0;
   transform:none; isolation: isolate;
@@ -504,22 +509,22 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 }
 .station[data-station="ceo"] .room-door{ top: auto; bottom: 0; border-radius: 0.3em 0.3em 0 0; box-shadow: 0 -0.1em 0.5em rgba(255,215,140,.5), inset 0 0.08em 0 rgba(0,0,0,.35); }
 
-/* central foyer hallway with runner rug + door light pools */
+/* foyer hallway wings (left / right of the conference room) with runner rug + door light pools */
 .hallway{
-  grid-area: hall; position:relative; z-index: 0; pointer-events: none;
+  position:relative; z-index: 0; pointer-events: none;
   display:flex; align-items:center; justify-content:center;
   margin: 0.18em 0.1em; border-radius: 0.3em;
   border: 0.14em solid #c9a678;
   background:
-    radial-gradient(ellipse 5% 130% at 16.7% 50%, rgba(255,220,150,.3), transparent 72%),
-    radial-gradient(ellipse 5% 130% at 50% 50%, rgba(255,220,150,.34), transparent 72%),
-    radial-gradient(ellipse 5% 130% at 83.3% 50%, rgba(255,220,150,.3), transparent 72%),
-    radial-gradient(ellipse 5% 130% at 25% 50%, rgba(255,220,150,.24), transparent 72%),
-    radial-gradient(ellipse 5% 130% at 75% 50%, rgba(255,220,150,.24), transparent 72%),
+    radial-gradient(ellipse 8% 130% at 50% 50%, rgba(255,220,150,.34), transparent 72%),
+    radial-gradient(ellipse 7% 130% at 16% 50%, rgba(255,220,150,.24), transparent 72%),
+    radial-gradient(ellipse 7% 130% at 84% 50%, rgba(255,220,150,.24), transparent 72%),
     repeating-linear-gradient(90deg, rgba(255,255,255,.055) 0 0.5em, transparent 0.5em 1.0em),
     linear-gradient(180deg, #315e69 0%, #264a55 55%, #1d3a44 100%);
   box-shadow: inset 0 0 0 0.12em #16303a, inset 0 0.25em 0.4em rgba(0,0,0,.35), 0 0.28em 0.6em rgba(0,0,0,.42);
 }
+.hallway.hl{ grid-area: hallL; }
+.hallway.hr{ grid-area: hallR; }
 .hallway span{
   font-size: 0.5em; font-weight: 800; letter-spacing: 0.32em; text-indent: 0.32em;
   color: rgba(230,220,190,.5); white-space: nowrap;
@@ -824,6 +829,227 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .tone-drowse{ --tf:#b4c0ff; --tb: rgba(160,176,255,.14); --tl: rgba(160,176,255,.5); }
 .tone-away{ --tf:#bcc4d6; --tb: rgba(184,194,214,.1); --tl: rgba(184,194,214,.42); }
 .tone-warn{ --tf:#ffcf5c; --tb: rgba(255,190,80,.16); --tl: rgba(255,190,80,.62); }
+.tone-meet{ --tf:#8fe9ff; --tb: rgba(111,199,255,.18); --tl: rgba(127,227,255,.68); }
+
+/* ---------- meeting attendance: a member temporarily vacates their own room ---------- */
+.station[data-meet="in"] .sprite-bob,
+.station[data-meet="in"] .sprite-doze,
+.station[data-meet="in"] .sprite-gone{ opacity: 0 !important; visibility: hidden !important; animation: none !important; }
+.station[data-meet="in"] .sprite-chair{ display: block; }
+.station[data-meet="in"] .zzz{ display: none; }
+.station[data-meet="in"] .aura{ opacity: .32; }
+.meet-pill{
+  position: absolute; left: 0.55em; top: 2.06em; z-index: 8;
+  display: none; align-items: center; gap: 0.34em;
+  font-style: normal; font-size: 0.62em; font-weight: 900; letter-spacing: 0.01em; line-height: 1.2;
+  color: #bff2ff; padding: 0.22em 0.62em 0.24em; border-radius: 99em;
+  background: rgba(9,30,44,.9); border: 0.08em solid rgba(127,227,255,.62);
+  box-shadow: 0 0 0.7em rgba(90,200,255,.4);
+  white-space: nowrap; pointer-events: none;
+}
+.meet-pill i{ font-style: normal; flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: #7fe3ff; box-shadow: 0 0 0.5em #7fe3ff; animation: dotPulse 1.4s ease-in-out infinite; }
+.station[data-meet="in"] .meet-pill{ display: inline-flex; }
+
+/* ---------- MEETING · 대회의실 ---------- */
+.station[data-station="meeting"]{
+  padding-top: 2.3em;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 0.14em, transparent 0.14em 2.3em),
+    linear-gradient(180deg,
+      #3b5578 0, #2c4062 1.72em,
+      #0e1a26 1.72em, #0e1a26 2.0em,
+      #a97a4a 2.0em, #946a3e 44%, #7f5832 100%);
+  box-shadow:
+    inset 0 0 0 0.26em #08202c,
+    inset 0 0 0 0.36em rgba(120,225,255,.34),
+    inset 0 0 0 0.44em #12303c,
+    inset 0 -1.1em 1.3em rgba(0,0,0,.3),
+    0 0.5em 1.0em rgba(0,0,0,.48);
+}
+.station[data-station="meeting"]:hover, .station[data-station="meeting"]:focus-visible{
+  box-shadow:
+    inset 0 0 0 0.26em #08202c,
+    inset 0 0 0 0.36em rgba(120,225,255,.52),
+    inset 0 0 0 0.44em #12303c,
+    inset 0 -1.1em 1.3em rgba(0,0,0,.3),
+    0 0.85em 1.4em rgba(0,0,0,.55), 0 0 1.2em rgba(120,225,255,.24);
+}
+.station[data-station="meeting"] .room-tag b{ color:#8fe6ff; }
+.station[data-station="meeting"] .room-door.sd{
+  top: 50%; bottom: auto; left: auto; width: 0.3em; height: 2.4em; margin: -1.2em 0 0 0;
+  border-radius: 0.3em 0 0 0.3em; box-shadow: 0 0 0.5em rgba(140,230,255,.6);
+}
+.station[data-station="meeting"] .room-door.sd.l{ left: 0; }
+.station[data-station="meeting"] .room-door.sd.r{ right: 0; border-radius: 0 0.3em 0.3em 0; }
+
+/* projector screen hung on the back wall */
+.mt-screen{
+  position:absolute; left:50%; top:0.66em; width:13.2em; height:2.12em; margin-left:-6.6em;
+  z-index: 8; pointer-events:none; font-style: normal;
+  display:flex; align-items:center; justify-content:center; gap: 0.34em;
+  padding: 0.36em 0.5em 0.24em;
+  background: linear-gradient(180deg, #f7f3e6, #e3ebee 82%, #c9d6da);
+  border: 0.15em solid #0b1b25; border-radius: 0 0 0.2em 0.2em;
+  box-shadow: 0 0 0.75em rgba(130,225,255,.4), 0 0.3em 0.45em rgba(0,0,0,.45), inset 0 0 0 0.09em #b6c5ca;
+  color: #123242;
+}
+.mt-screen::before{
+  content:""; position:absolute; left:-0.34em; right:-0.34em; top:-0.46em; height:0.44em;
+  background: linear-gradient(180deg, #4a5868, #18232e); border-radius: 0.18em 0.18em 0.06em 0.06em;
+  border: 0.09em solid #09131a; box-shadow: 0 0.12em 0.2em rgba(0,0,0,.55);
+}
+.mt-cam{ flex:none; width:0.42em; height:0.42em; border-radius:50%; background:#ff7a86; box-shadow: 0 0 0.5em #ff7a86; opacity:.5; font-style:normal; }
+.mt-screen-text{
+  flex: 1 1 auto; min-width:0; text-align:center;
+  font-size: 0.63em; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.station[data-station="meeting"][data-meeting="active"] .mt-screen{
+  background: linear-gradient(180deg, #e9fcff, #c4ecff 82%, #9fd9f2);
+  box-shadow: 0 0 1.25em rgba(120,225,255,.85), 0 0.3em 0.45em rgba(0,0,0,.45), inset 0 0 0 0.09em #8cc8de;
+  color: #0c2c3c;
+}
+.station[data-station="meeting"][data-meeting="active"] .mt-cam{ background:#39f0a0; box-shadow: 0 0 0.55em #39f0a0; opacity: 1; animation: dotPulse 1.2s ease-in-out infinite; }
+.station[data-station="meeting"][data-meeting="active"] .st-badge{ animation: meetPulse 1.9s ease-in-out infinite; }
+.station[data-station="meeting"][data-meeting="active"]::after{ background: radial-gradient(110% 95% at 50% 55%, rgba(110,220,255,.24), transparent 68%); animation: meetGlow 2.6s ease-in-out infinite; }
+
+/* conference scene */
+.station[data-station="meeting"] .scene{ width: 27em; height: 11.2em; }
+.mt-rug{
+  position:absolute; left:50%; bottom: 0.15em; width: 24.4em; height: 5.4em; margin-left: -12.2em;
+  z-index: 0; font-style: normal; border-radius: 1.1em;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 0.4em, transparent 0.4em 0.8em),
+    radial-gradient(ellipse at 50% 50%, #2a6172 0%, #1f4b5a 60%, #183b47 100%);
+  border: 0.18em solid #c9a678;
+  box-shadow: inset 0 0 0 0.12em #12303c, 0 0.2em 0.45em rgba(0,0,0,.4);
+}
+.mt-beam{
+  position:absolute; left:50%; top:-1.2em; width: 15em; height: 8.4em; margin-left: -7.5em; z-index: 2;
+  background: linear-gradient(180deg, rgba(150,230,255,.26), rgba(150,230,255,0) 88%);
+  clip-path: polygon(26% 0, 74% 0, 100% 100%, 0 100%);
+  opacity: 0; pointer-events:none; transition: opacity .4s ease; font-style:normal;
+}
+.station[data-station="meeting"][data-meeting="active"] .mt-beam{ opacity: 1; animation: beamFlicker 3.4s ease-in-out infinite; }
+
+.mt-seat{ position:absolute; width: 3.4em; height: 4.7em; margin-left: -1.7em; z-index: 3; font-style: normal; }
+.mt-seat .mt-chair{
+  position:absolute; left:50%; width: 2.5em; height: 1.8em; margin-left: -1.25em;
+  border-radius: 0.5em 0.5em 0.22em 0.22em;
+  background: linear-gradient(180deg, #544b78, #322c4e 68%, #221d38);
+  border: 0.16em solid #110d1b;
+  box-shadow: inset 0 0.22em 0 rgba(255,255,255,.16);
+  z-index: 1;
+}
+.mt-seat.back{ bottom: 4.0em; }
+.mt-seat.back .mt-chair{ top: 1.9em; }
+.mt-seat.front{ bottom: 0.9em; }
+.mt-seat.front .mt-chair{ top: 2.62em; height: 1.95em; width: 2.75em; margin-left: -1.38em; border-radius: 0.6em 0.6em 0.3em 0.3em; z-index: 3; box-shadow: inset 0 0.24em 0 rgba(255,255,255,.18), 0 0.18em 0.3em rgba(0,0,0,.4); }
+.mt-sprite{ position:absolute; left:50%; width: 3.3em; height: 3.54em; margin-left: -1.65em; z-index: 2; display:none; filter: drop-shadow(0 0.22em 0.22em rgba(0,0,0,.42)); }
+.mt-sprite svg{ width:100%; height:100%; display:block; }
+.mt-seat.back .mt-sprite{ bottom: 0.42em; }
+.mt-seat.front .mt-sprite{ bottom: 0.95em; }
+.mt-seat.on .mt-sprite{ display: block; animation: mtBob 3.1s ease-in-out infinite; }
+.mt-seat.on .mt-chair{ background: linear-gradient(180deg, #6a5f9a, #3d3560 68%, #2a2445); }
+.mt-bub{
+  position:absolute; left: 50%; top: 0.18em; margin-left: 0.72em; z-index: 5; font-style: normal;
+  font-size: 0.92em; line-height: 1; opacity: 0; pointer-events:none;
+  filter: drop-shadow(0 0.15em 0.2em rgba(0,0,0,.5));
+}
+.mt-seat.front .mt-bub{ top: 2.15em; margin-left: 0.5em; }
+.mt-seat.on .mt-bub{ animation: mtBub 2.4s ease-in-out infinite; }
+.mt-seat.b2 .mt-sprite, .mt-seat.b2 .mt-bub{ animation-delay: .5s; }
+.mt-seat.b3 .mt-sprite, .mt-seat.b3 .mt-bub{ animation-delay: 1.1s; }
+.mt-seat.f2 .mt-sprite, .mt-seat.f2 .mt-bub{ animation-delay: .7s; }
+.mt-seat.f3 .mt-sprite, .mt-seat.f3 .mt-bub{ animation-delay: 1.5s; }
+
+.mt-table{
+  position:absolute; left:50%; bottom: 2.1em; width: 17em; height: 3.1em; margin-left: -8.5em; z-index: 4;
+  font-style: normal; border-radius: 50% / 46%;
+  background: linear-gradient(180deg, #d69d6a 0%, #b97f4b 34%, #915f34 72%, #6e4524 100%);
+  border: 0.22em solid #3a2113;
+  box-shadow: inset 0 0.3em 0 rgba(255,236,205,.34), inset 0 -0.34em 0 rgba(0,0,0,.28), 0 0.55em 0.55em rgba(0,0,0,.45);
+}
+.mt-table::before{ content:""; position:absolute; left:1.2em; right:1.2em; top:0.28em; height:0.12em; border-radius:1em; background: rgba(255,240,215,.4); }
+.mt-phone{ position:absolute; left:50%; top:50%; width: 2.1em; height: 0.72em; margin: -0.36em 0 0 -1.05em; border-radius: 0.36em; background: linear-gradient(180deg, #3d4658, #1d2330); border: 0.1em solid #0b1018; box-shadow: inset 0 0.1em 0 rgba(255,255,255,.18); font-style: normal; }
+.mt-phone::after{ content:""; position:absolute; left:50%; top:50%; width: 0.3em; height: 0.3em; margin: -0.15em 0 0 -0.15em; border-radius: 50%; background: #5ef0c0; box-shadow: 0 0 0.4em #5ef0c0; }
+.mt-paper{ position:absolute; left: 2.9em; top: 1.15em; width: 1.35em; height: 0.95em; background: #f7f2e4; border-radius: 0.08em; transform: rotate(-6deg); box-shadow: 0 0.1em 0.15em rgba(0,0,0,.3); font-style: normal; }
+.mt-paper.two{ left: 10.9em; top: 0.95em; transform: rotate(5deg); background:#e8f3f8; }
+.mt-mug{ position:absolute; left: 14.1em; top: 1.3em; width: 0.75em; height: 0.72em; background:#f8efe0; border: 0.12em solid #3a2115; border-radius: 0.1em 0.1em 0.24em 0.24em; font-style: normal; }
+
+/* ---------- SUPPORT WING: BREAK · ON-CALL · DORM (compact pixel rooms) ---------- */
+.wing{ display: contents; }
+.station.sw{
+  display:block; text-align:left; padding: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 0.12em, transparent 0.12em 2.1em),
+    linear-gradient(180deg,
+      #453764 0, #362b52 1.25em,
+      #191326 1.25em, #191326 1.46em,
+      #8f5f38 1.46em, #7d5230 100%);
+  box-shadow:
+    inset 0 0 0 0.2em #120d1d,
+    inset 0 0 0 0.28em rgba(255,255,255,.13),
+    inset 0 0 0 0.34em #1b1428,
+    inset 0 -0.7em 0.9em rgba(0,0,0,.3),
+    0 0.4em 0.8em rgba(0,0,0,.45);
+}
+.station.sw::after{ background: radial-gradient(115% 95% at 28% 108%, rgba(255,222,170,.14), transparent 62%); }
+.station.sw .room-tag{ top: 0.3em; left: 0.5em; font-size: 0.62em; }
+.station.sw .st-badge{ top: 0.3em; right: 0.42em; font-size: 0.56em; padding: 0.18em 0.5em 0.2em; }
+.sw-stage{ position:absolute; left: 0.9em; bottom: 0.45em; width: 8.8em; height: 4.2em; z-index: 2; font-style: normal; }
+.sw-stage > *{ position:absolute; font-style: normal; }
+.sw-txt{ position:absolute; left: 10.3em; right: 0.55em; top: 1.6em; bottom: 0.4em; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:0.24em; z-index: 3; }
+.sw-chips{ display:flex; flex-wrap:wrap; gap:0.22em; }
+.sw-chips:empty{ display:none; }
+.sw-chip{ display:inline-flex; align-items:center; gap:0.2em; padding: 0.1em 0.52em 0.12em 0.16em; border-radius: 99em; background: rgba(9,8,20,.74); border: 0.08em solid rgba(255,255,255,.18); font-size: 0.56em; font-weight: 800; color:#ffe6ad; white-space: nowrap; }
+.sw-chip svg{ width: 1.55em; height: 1.65em; display:block; }
+.sw-chip.hot{ color:#ffd08a; border-color: rgba(255,196,107,.6); }
+.sw-note{ font-size: 0.62em; line-height: 1.38; color:#e7dcef; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* BREAK art: sofa + steaming coffee machine + cookie */
+.sw-sofa{ left:0.1em; bottom:0.18em; width:4.5em; height:2.2em; border-radius:0.4em 0.4em 0.25em 0.25em; background: linear-gradient(180deg,#b4576c 0%,#8d3f56 60%,#6d2c42 100%); border:0.14em solid #2b1120; box-shadow: inset 0 0.25em 0 rgba(255,215,225,.25), inset 0 -0.25em 0 rgba(0,0,0,.28); }
+.sw-sofa::before{ content:""; position:absolute; left:0.3em; right:0.3em; top:0.55em; bottom:0.45em; border-radius:0.25em; background: linear-gradient(90deg, #c76880 0 46%, #3a1626 46% 54%, #c76880 54% 100%); box-shadow: inset 0 0.2em 0 rgba(255,225,235,.28); }
+.sw-sofa::after{ content:""; position:absolute; left:-0.22em; right:-0.22em; bottom:-0.16em; height:0.52em; border-radius:0.16em; background:#7d3350; border:0.1em solid #2b1120; }
+.sw-coffee{ left:5.3em; bottom:0.28em; width:2.0em; height:2.9em; border-radius:0.25em 0.25em 0.15em 0.15em; background: linear-gradient(180deg,#d9dde6 0%,#9aa3b5 48%,#5d6579 100%); border:0.14em solid #141a26; box-shadow: inset 0 0.2em 0 rgba(255,255,255,.4), 0 0.2em 0.3em rgba(0,0,0,.4); }
+.sw-coffee::before{ content:""; position:absolute; left:0.25em; right:0.25em; top:0.28em; height:0.72em; border-radius:0.1em; background:#1c2433; box-shadow: inset 0 0 0 0.08em #3d4a63, 0.44em 0.66em 0 -0.14em #5ef0c0; }
+.sw-coffee::after{ content:""; position:absolute; right:0.22em; top:0.42em; width:0.24em; height:0.24em; border-radius:50%; background:#ff7a86; box-shadow: 0 0 0.35em #ff7a86; }
+.sw-cup{ left:0.82em; bottom:0.4em; width:0.85em; height:0.8em; background:#fff7ea; border:0.12em solid #222b3a; border-radius:0.1em 0.1em 0.28em 0.28em; }
+.sw-cup::after{ content:""; position:absolute; right:-0.34em; top:0.16em; width:0.28em; height:0.32em; border:0.1em solid #222b3a; border-left:none; border-radius:0 0.2em 0.2em 0; }
+.sw-steam{ left:5.9em; bottom:1.7em; width:0.2em; height:0.62em; border-radius:0.1em; background: rgba(255,255,255,.62); animation: steam 2.6s ease-in-out infinite; }
+.sw-steam.s2{ left:6.5em; animation-delay: 1.25s; }
+.sw-cookie{ left:7.35em; bottom:0.3em; font-size:0.95em; line-height:1; filter: drop-shadow(0 0.12em 0.15em rgba(0,0,0,.45)); animation: cookieNudge 3.6s ease-in-out infinite; }
+.sw-plate{ left:7.1em; bottom:0.36em; width:1.5em; height:0.34em; border-radius:50%; background:#e8e2d4; box-shadow: inset 0 0.08em 0 #fff, 0 0.1em 0.15em rgba(0,0,0,.4); }
+
+/* ON-CALL art: duty desk + glowing monitor + beacon */
+.sw-desk{ left:0.2em; bottom:0.15em; width:7.0em; height:1.15em; border-radius:0.25em; background: linear-gradient(180deg,#4d5f7d 0%,#33415b 40%,#232e44 100%); border:0.14em solid #0d1420; box-shadow: inset 0 0.16em 0 rgba(255,255,255,.18), 0 0.2em 0.3em rgba(0,0,0,.42); }
+.sw-mon{ left:2.1em; bottom:1.28em; width:2.9em; height:2.05em; background:#101827; border:0.16em solid #060b14; border-radius:0.2em; box-shadow: inset 0 0 0 0.08em #2c3f5c, 0 0.18em 0 rgba(0,0,0,.4); }
+.sw-mon::after{ content:""; position:absolute; left:50%; bottom:-0.3em; width:0.9em; height:0.3em; margin-left:-0.45em; background:#080d16; border-radius:0 0 0.1em 0.1em; }
+.sw-scr{ position:absolute; inset:0.2em; border-radius:0.08em; overflow:hidden; background:#0a2740; box-shadow: inset 0 0 0.5em rgba(0,0,0,.5), 0 0 0.55em rgba(111,199,255,.45); }
+.sw-scr::before{ content:""; position:absolute; inset:0.14em 0.2em; background: repeating-linear-gradient(180deg, #7fe3ff 0 0.12em, transparent 0.12em 0.42em); -webkit-mask-image: linear-gradient(90deg,#000 0 72%, transparent 72%); mask-image: linear-gradient(90deg,#000 0 72%, transparent 72%); animation: codeScroll 3.2s linear infinite; }
+.sw-scr::after{ content:""; position:absolute; left:0.2em; right:0.2em; top:0.26em; bottom:0.14em; background: repeating-linear-gradient(180deg, transparent 0 0.3em, #5ef0c0 0.3em 0.42em, transparent 0.42em 0.72em); opacity:.8; -webkit-mask-image: linear-gradient(90deg, transparent 0 36%, #000 36% 84%, transparent 84%); mask-image: linear-gradient(90deg, transparent 0 36%, #000 36% 84%, transparent 84%); animation: codeScroll2 4.4s linear infinite; }
+.sw-beacon{ left:0.5em; bottom:1.3em; width:0.95em; height:1.05em; border-radius:0.5em 0.5em 0.18em 0.18em; border:0.12em solid #1a1210; animation: beacon 1.8s ease-in-out infinite; }
+.sw-handset{ left:5.5em; bottom:1.35em; font-size:0.85em; line-height:1; filter: drop-shadow(0 0.1em 0.15em rgba(0,0,0,.5)); }
+.sw-led{ left:6.1em; bottom:0.55em; width:0.3em; height:0.3em; border-radius:50%; background:#5ef0c0; box-shadow: 0 0 0.4em #5ef0c0; animation: dotPulse 1.3s ease-in-out infinite; }
+.sw-led.l2{ left:6.6em; background:#ffd166; box-shadow: 0 0 0.4em #ffd166; animation-delay:.6s; }
+
+/* DORM art: bunk bed + cot with little blankets (sleepers only at night) */
+.sw-bunk{ left:0.25em; bottom:0.15em; width:4.5em; height:3.55em; border-radius:0.2em; background: linear-gradient(180deg,#6a4529,#4a2c18); border:0.14em solid #22130a; box-shadow: inset 0 0.14em 0 rgba(255,220,180,.18), 0 0.2em 0.3em rgba(0,0,0,.42); }
+.sw-bunk::before{ content:""; position:absolute; left:0.28em; right:0.28em; top:0.34em; height:1.2em; border-radius:0.16em; background: linear-gradient(90deg, #f4ecdc 0 22%, #ff96ae 22% 100%); box-shadow: inset 0 0.16em 0 rgba(255,255,255,.4); }
+.sw-bunk::after{ content:""; position:absolute; left:0.28em; right:0.28em; top:1.95em; height:1.2em; border-radius:0.16em; background: linear-gradient(90deg, #f4ecdc 0 22%, #7fe3ff 22% 100%); box-shadow: inset 0 0.16em 0 rgba(255,255,255,.4); }
+.sw-head{ width:0.66em; height:0.66em; border-radius:50%; background:#ffd9b8; border:0.1em solid #2a1a12; box-shadow: 0 0.05em 0 rgba(0,0,0,.2); z-index:2; }
+.sw-cot{ left:5.15em; bottom:0.15em; width:3.3em; height:1.55em; border-radius:0.2em; background: linear-gradient(180deg,#7a5233,#4a2c18); border:0.14em solid #22130a; box-shadow: 0 0.2em 0.3em rgba(0,0,0,.42); }
+.sw-cot::before{ content:""; position:absolute; left:0.26em; right:0.26em; top:0.3em; height:0.95em; border-radius:0.14em; background: linear-gradient(90deg, #f4ecdc 0 22%, #c3a6ff 22% 100%); box-shadow: inset 0 0.14em 0 rgba(255,255,255,.4); }
+.sw-zzz{ font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 900; color:#b9c4ff; text-shadow: 0 0 0.45em rgba(150,160,255,.85); opacity:0; animation: zfloat 3.4s ease-in-out infinite; font-size:0.7em; }
+.sw-zzz.z1{ left:4.0em; top:0.1em; }
+.sw-zzz.z2{ left:7.9em; top:1.6em; font-size:0.6em; animation-delay:1.3s; }
+html[data-mode="day"] .sw-zzz{ display:none; }
+html[data-mode="day"] .sw-bunk::after{ background: linear-gradient(90deg, #f4ecdc 0 100%); }
+html[data-mode="day"] .sw-bunk::before{ background: linear-gradient(90deg, #f4ecdc 0 100%); }
+html[data-mode="day"] .sw-cot::before{ background: linear-gradient(90deg, #f4ecdc 0 100%); }
+html[data-mode="day"] .sw-head{ background:#cbb9a8; }
+html[data-mode="night"] .sw-day{ display:none; }
+html[data-mode="day"] .sw-night{ display:none; }
 
 /* ---------- footer ---------- */
 .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap: 8px 12px; padding: 4px 2px 0; }
@@ -900,6 +1126,15 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .dr-list.next li{ padding: 7px 9px 7px 24px; border-radius: 9px; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.1); }
 .dr-list.next li::before{ content: "▸"; position: absolute; left: 9px; top: 6px; color: var(--tf, var(--gold)); font-weight: 900; }
 .dr-stamp{ margin: 16px 0 0; font-size: 10.5px; color: #8377a0; text-align: center; }
+.dr-note b{ color: #ffe6ad; }
+.dr-empty{ margin: 0; font-size: 12px; line-height: 1.5; color: #a99cc0; padding: 8px 10px; border-radius: 9px; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.12); }
+.meet-topic{ margin: 0; font-size: 14px; font-weight: 800; line-height: 1.45; color: #d8f6ff; padding: 8px 10px; border-radius: 10px; background: rgba(111,199,255,.1); border: 1px solid rgba(127,227,255,.35); }
+.dr-list.meet-list li{ display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+.ml-av{ flex: none; width: 26px; height: 28px; }
+.ml-av svg{ width: 100%; height: 100%; display: block; }
+.ml-txt{ display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.ml-txt b{ font-size: 12.5px; color: #f6efe2; }
+.ml-txt span{ font-size: 11px; color: #a99cc0; }
 .dr-foot{
   flex: none; display: flex; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255,255,255,.08); background: rgba(10,8,20,.55);
@@ -1003,10 +1238,17 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 @keyframes zfloat{ 0%{ transform: translate(0, 0) scale(.6); opacity:0; } 22%{ opacity:1; } 100%{ transform: translate(1.15em, -1.9em) scale(1.08); opacity:0; } }
 @keyframes dotPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
 @keyframes badgeFloat{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-0.22em); } }
+@keyframes meetPulse{ 0%,100%{ box-shadow: 0 0.25em 0.8em rgba(0,0,0,.35), inset 0 0 0 1px var(--tb), 0 0 0.35em rgba(111,199,255,.25); background: rgba(10,24,38,.86); } 50%{ box-shadow: 0 0 1.0em rgba(120,225,255,.8), inset 0 0 0 1px var(--tb), 0 0 0.8em rgba(120,225,255,.5); background: rgba(14,48,68,.94); } }
+@keyframes meetGlow{ 0%,100%{ opacity:.5; } 50%{ opacity:1; } }
+@keyframes beamFlicker{ 0%,100%{ opacity:.7; } 50%{ opacity:1; } }
+@keyframes mtBob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-0.26em); } }
+@keyframes mtBub{ 0%,100%{ opacity:0; transform: translateY(0.25em) scale(.7); } 22%{ opacity:1; transform: translateY(0) scale(1.06); } 70%{ opacity:1; transform: translateY(-0.28em) scale(1); } 100%{ opacity:0; transform: translateY(-0.5em) scale(.9); } }
+@keyframes cookieNudge{ 0%,100%{ transform: rotate(-4deg) translateY(0); } 50%{ transform: rotate(4deg) translateY(-0.1em); } }
+@keyframes beacon{ 0%,100%{ box-shadow: 0 0 0.25em #c9553f; background:#8f3f31; } 50%{ box-shadow: 0 0 0.85em #ff9a76, 0 0 0.3em #ffd166; background:#ff9d7a; } }
 
 /* ---------- responsive: stacked desk cards (mobile) ---------- */
 @media (max-width: 959px){
-  .wrap{ padding: 8px 10px calc(20px + env(safe-area-inset-bottom)); gap: 8px; }
+  .wrap{ padding: 8px 10px calc(18px + env(safe-area-inset-bottom)); gap: 8px; }
   .hud{ top: 4px; padding: 7px 9px; gap: 6px; border-radius: 14px; }
   .hud-brand{ gap: 8px; flex: 1 1 auto; }
   .hud-logo{ font-size: 19px; }
@@ -1025,35 +1267,45 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
   .floor{ filter: brightness(.7) saturate(.9); }
   html[data-mode="day"] .floor{ filter: brightness(1.02) saturate(1); }
   .wall{
-    position: relative; inset: auto; width: 100%; height: 8.8em;
+    position: relative; inset: auto; width: 100%; height: 5.05em;
     font-size: min(9px, calc((100vw - 26px) / 40));
     border-radius: 16px 16px 0 0;
     box-shadow: 0 0.6em 1.4em rgba(0,0,0,.55);
   }
+  .wall::after{ height: 18%; }
   .win-r, .wb, .chart{ display: none !important; }
-  .win-l{ left: 0.9em; top: 1.1em; width: 8.8em; height: 6.9em; }
-  .sign{ left: 10.6em; top: 1.35em; width: 13.4em; height: 4.4em; }
-  .sign-title{ font-size: 1em; }
-  .sign-sub{ font-size: 0.56em; }
-  .clock{ left: 29.6em; top: 1.5em; width: 3.1em; height: 3.1em; }
-  .lights{ height: 3.2em; }
-  /* crisp 2-col × 3-row floorplan: left/right rooms open onto a central vertical rug hallway */
+  .win-l{ left: 0.7em; top: 1.25em; width: 6.6em; height: 3.2em; }
+  .win-l .sill{ display: none; }
+  .sign{ left: 8.2em; top: 1.2em; width: 16.6em; height: 3.2em; gap: 0.05em; }
+  .sign::before{ display: none; }
+  .sign-title{ font-size: 0.88em; }
+  .sign-sub{ font-size: 0.46em; letter-spacing: 0.1em; }
+  .clock{ left: 26.4em; top: 1.35em; width: 2.7em; height: 2.7em; }
+  .lights{ height: 2.4em; }
+  .lights .wire{ height: 2.2em; }
+  .bulb{ width: 0.5em; height: 0.66em; }
+  /* mobile floorplan: meeting banner on top → 2 × 3 rooms with vertical hallway → support wing */
   .stations{
     position: relative; inset: auto; display: grid;
-    grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr); grid-template-rows: repeat(3, auto);
-    grid-template-areas: none; column-gap: 0; row-gap: 6px; padding: 6px; z-index: 6; font-size: 1em;
+    grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto; grid-auto-rows: auto;
+    grid-template-areas:
+      "meeting meeting meeting"
+      "ceo     hall    puding"
+      "muse    hall    anti"
+      "codex   hall    claude";
+    column-gap: 5px; row-gap: 5px; padding: 5px; z-index: 6; font-size: 1em;
   }
-  .stations > .station{ grid-area: auto; }
-  .hallway{
-    grid-area: auto; grid-column: 2; grid-row: 1 / -1; width: auto; height: auto; margin: 0 1px;
-    border-width: 1px; border-radius: 5px; box-shadow: inset 0 0 0 1px #16303a;
+  .hallway.hl{
+    margin: 0 1px; border-width: 1px; border-radius: 5px; box-shadow: inset 0 0 0 1px #16303a;
     background:
       repeating-linear-gradient(180deg, rgba(255,255,255,.06) 0 6px, transparent 6px 12px),
       linear-gradient(90deg, #315e69 0%, #264a55 55%, #1d3a44 100%);
   }
+  .hallway.hr{ display: none; }
   .hallway span{ display: none; }
   .station{
-    font-size: 13px; padding: 1.95em 0.28em 0.42em; border-radius: 10px;
+    font-size: 13px; padding: 1.7em 0.28em 0.38em; border-radius: 10px;
     justify-content: flex-start;
     box-shadow:
       inset 0 0 0 2px #120d1d,
@@ -1074,14 +1326,63 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     border-radius: 0.28em 0 0 0.28em;
     box-shadow: 0 0 0.4em rgba(255,215,140,.5);
   }
-  .station:nth-of-type(odd) .room-door{ right: 0; }
-  .station:nth-of-type(even) .room-door{ left: 0; border-radius: 0 0.28em 0.28em 0; }
-  .scene{ font-size: clamp(8.4px, calc((100vw - 62px) / 34), 12.5px); }
+  .station[data-station="ceo"] .room-door,
+  .station[data-station="muse"] .room-door,
+  .station[data-station="codex"] .room-door{ left: auto; right: 0; }
+  .station[data-station="puding"] .room-door,
+  .station[data-station="anti"] .room-door,
+  .station[data-station="claude"] .room-door{ left: 0; right: auto; border-radius: 0 0.28em 0.28em 0; }
+  .scene{ font-size: clamp(8px, calc((100vw - 62px) / 36), 11px); }
   .st-info{ gap: 2px; padding: 0; margin-top: 1px; }
   .st-role{ display: none; }
   .st-caption{ display: none; }
-  .foot{ padding-top: 6px; }
-  .foot .legend{ font-size: 10px; padding: 3px 8px; }
+  /* meeting banner: compact, full-width, right under the wall */
+  .station[data-station="meeting"]{
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+    column-gap: 6px; padding: 0 8px; min-height: 46px; border-radius: 10px;
+    box-shadow:
+      inset 0 0 0 2px #08202c,
+      inset 0 0 0 3px rgba(120,225,255,.42),
+      inset 0 0 0 4px #12303c,
+      0 0.45em 0.9em rgba(0,0,0,.45);
+  }
+  .station[data-station="meeting"] .room-tag{
+    position: static; max-width: none; margin: 0; font-size: 9.6px; padding: 2px 5px 2.5px; letter-spacing: 0;
+  }
+  .station[data-station="meeting"] .room-door,
+  .station[data-station="meeting"] .scene{ display: none; }
+  .station[data-station="meeting"] .mt-screen{
+    position: static; width: auto; height: 26px; margin: 0; padding: 0 6px; font-size: 10px; gap: 4px;
+    border-radius: 7px; border-width: 1px; box-shadow: 0 0 0.6em rgba(130,225,255,.3), inset 0 0 0 1px #b6c5ca;
+  }
+  .station[data-station="meeting"] .mt-screen::before{ display: none; }
+  .station[data-station="meeting"] .mt-screen-text{ font-size: 1em; }
+  .station[data-station="meeting"] .st-info{ display: contents; }
+  .station[data-station="meeting"] .st-badge{ position: static; margin: 0; font-size: 9.6px; padding: 0.28em 0.58em 0.3em; }
+  .meet-pill{ left: auto; right: 5px; top: 4px; font-size: 8.6px; padding: 2px 6px 2.5px; border-width: 1px; }
+  .station[data-meet="in"] .room-tag{ max-width: 46%; }
+  /* support wing: 3 compact tiny rooms in one row */
+  .wing{ display: flex; gap: 5px; grid-column: 1 / -1; min-width: 0; }
+  .station.sw{
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+    padding: 4px 5px; min-height: 38px; border-radius: 9px; text-align: left;
+    box-shadow:
+      inset 0 0 0 1.5px #120d1d,
+      inset 0 0 0 2.5px rgba(255,255,255,.14),
+      inset 0 0 0 3.5px #1b1428,
+      0 0.4em 0.8em rgba(0,0,0,.42);
+  }
+  .station.sw .room-tag{ position: static; max-width: none; margin: 0; font-size: 8.6px; padding: 1.5px 4px 2px; border-width: 1px; background: rgba(12,9,22,.5); }
+  .station.sw .st-badge{ display: none; }
+  .station.sw .sw-stage{ display: none; }
+  .station.sw .sw-txt{ position: static; display: block; margin: 0; padding: 0 1px; min-width: 0; width: 100%; }
+  .station.sw .sw-chips{ display: none; }
+  .station.sw .sw-note{ font-size: 7.6px; line-height: 1.25; -webkit-line-clamp: 1; display: none; }
+  .station.sw .sw-note.mob{ display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .station.sw .sw-note.dsk{ display: none; }
+  .foot{ padding-top: 4px; gap: 5px 8px; }
+  .foot .legend{ font-size: 9.2px; padding: 3px 8px; white-space: normal; text-align: center; line-height: 1.45; }
+  .foot .hint{ display: none; }
   .drawer{
     top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: auto; max-height: 88vh; max-height: 88dvh;
     border-left: none; border-top: 1px solid #54407e; border-radius: 20px 20px 0 0;
@@ -1100,13 +1401,16 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 }
 
 @media (max-width: 959px) and (max-height: 720px){
-  /* short phones: drop wall + chips so the 2 × 3 room grid stays on one screen */
+  /* short phones: drop wall + chips so the room grid + meeting + support wing stay on one screen */
   .stage .wall{ display: none; }
   .chips{ display: none; }
   .hud-pills{ display: none; }
   .foot .hint{ display: none; }
   .stations{ row-gap: 5px; padding: 5px 5px 6px; }
-  .station{ padding-top: 1.85em; }
+  .station{ padding-top: 1.5em; }
+  .scene{ font-size: clamp(7.4px, calc((100vw - 62px) / 39), 10px); }
+  .station[data-station="meeting"]{ min-height: 40px; }
+  .station.sw{ min-height: 32px; padding: 3px 5px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1152,7 +1456,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
       <span class="hud-logo" aria-hidden="true">🏢</span>
       <div>
         <h1>푸우링 1인 AI 회사</h1>
-        <p class="hud-sub">2D 픽셀 오피스 · 6개 스테이션</p>
+        <p class="hud-sub">2D 픽셀 오피스 · 6방 + 대회의실 + 지원동 3실</p>
       </div>
     </div>
     <div class="hud-pills">
@@ -1242,12 +1546,14 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 
       <!-- stations: architectural 6-room floorplan (CEO penthouse top → foyer hallway → AI wing) -->
       <div class="stations">
-        <div class="hallway" aria-hidden="true"><span>FOYER · 중앙 복도</span></div>
+        <div class="hallway hl" aria-hidden="true"><span>FOYER · 중앙 복도</span></div>
+        <div class="hallway hr" aria-hidden="true"><span>FOYER · 중앙 복도</span></div>
 
         <!-- 01. 대표 (푸우링) — CEO penthouse -->
         <button class="station" type="button" data-station="ceo" data-state="rest" aria-label="대표 푸우링 — 최종 결재 · 방향 — 상태 결재 0 · 휴식">
           <span class="room-tag" aria-hidden="true"><b>CEO</b> · 대표실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <i class="ceo-rug" aria-hidden="true"></i>
             <span class="ceo-plant l" data-sprite="plant" aria-hidden="true"></span>
@@ -1270,10 +1576,36 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
           </span>
         </button>
 
+        <!-- MEETING · 대회의실 (중앙 회의실 — CEO실 바로 아래 · 좌우 FOYER 복도 사이) -->
+        <button class="station meeting" type="button" data-station="meeting" data-state="rest" data-meeting="idle" aria-label="대회의실 — MEETING — 빈 회의실 · 다음 회의 1/2 10:00 신년 회의">
+          <span class="room-tag" aria-hidden="true"><b>MEETING</b> · 대회의실</span>
+          <span class="room-door" aria-hidden="true"></span>
+          <span class="room-door sd l" aria-hidden="true"></span>
+          <span class="room-door sd r" aria-hidden="true"></span>
+          <span class="mt-screen" aria-hidden="true"><i class="mt-cam"></i><span class="mt-screen-text" id="mtScreenText">다음 회의: 1/2 신년 회의</span></span>
+          <span class="scene" aria-hidden="true">
+            <i class="mt-rug"></i>
+            <i class="mt-beam"></i>
+            <i class="mt-seat back b1" style="left:30.7%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-seat back b2" style="left:50%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-seat back b3" style="left:69.3%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-seat front f1" style="left:30.7%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-seat front f2" style="left:50%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-seat front f3" style="left:69.3%"><i class="mt-chair"></i><span class="mt-sprite"></span><i class="mt-bub">💬</i></i>
+            <i class="mt-table"><i class="mt-phone"></i><i class="mt-paper"></i><i class="mt-paper two"></i><i class="mt-mug"></i></i>
+          </span>
+          <span class="st-info">
+            <span class="badge st-badge tone-away" id="mtBadge"><i class="dot"></i>빈 회의실</span>
+            <span class="st-role">대회의실 · 합동 회의</span>
+            <span class="st-caption" id="mtCaption">빈 회의실 · 다음 회의 1/2 10:00 신년 회의</span>
+          </span>
+        </button>
+
         <!-- 02. 푸딩 (임시 PM · 개인비서) -->
         <button class="station" type="button" data-station="puding" data-state="active" aria-label="푸딩 — 임시 PM · 개인비서 — 상태 운영중">
           <span class="room-tag" aria-hidden="true"><b>PM</b> · 푸딩실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="aura" aria-hidden="true"></span>
             <span class="sprite-wrap sprite-bob" data-sprite="puding" aria-hidden="true"></span>
@@ -1298,6 +1630,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
         <button class="station" type="button" data-station="muse" data-state="sleep" aria-label="뮤즈 — 기획 · 홍보 · 실측 — 상태 자는 중 (맡은 업무 없음 · 1/1 10:00 콘솔 대조)">
           <span class="room-tag" aria-hidden="true"><b>ART</b> · 뮤즈실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="muse" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
@@ -1321,6 +1654,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
         <button class="station" type="button" data-station="anti" data-state="away" aria-label="안티그래비티 — 분석 · 차트 · Remote — 상태 자리 비움, 1/7 복구 (주간 한도 소진)">
           <span class="room-tag" aria-hidden="true"><b>LAB</b> · 안티실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-gone" data-sprite="antigravity" aria-hidden="true"></span>
             <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
@@ -1345,6 +1679,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
         <button class="station" type="button" data-station="codex" data-state="sleep" aria-label="ChatGPT · Codex — 개발 · 검수 — 상태 자는 중 · 검수 완료 (91fe786 · 4411b49)">
           <span class="room-tag" aria-hidden="true"><b>DEV</b> · 코덱스실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="codex" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
@@ -1370,6 +1705,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
         <button class="station" type="button" data-station="claude" data-state="sleep" aria-label="Claude — 기획 보조 · 총괄 후보 — 상태 자는 중 · 1/5 대기">
           <span class="room-tag" aria-hidden="true"><b>PLAN</b> · 클로드실</span>
           <span class="room-door" aria-hidden="true"></span>
+          <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="claude" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
@@ -1390,6 +1726,63 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
           </span>
         </button>
 
+        <!-- SUPPORT WING: 3 compact tiny pixel rooms -->
+        <div class="wing" role="group" aria-label="지원동 — 휴게실 · 당직실 · 숙직실">
+        <!-- SUPPORT WING 01. BREAK · 휴게실 (탕비실 — 커피☕ · 쿠키🍪 · 과로 쿨다운) -->
+        <button class="station sw" type="button" data-station="break" data-state="rest" aria-label="휴게실 — BREAK — 여유 · 지금 쿨다운 중인 AI 없음">
+          <span class="room-tag" aria-hidden="true"><b>BREAK</b> · 휴게실</span>
+          <span class="badge st-badge tone-amber" id="breakBadge"><i class="dot"></i>여유</span>
+          <span class="sw-stage" aria-hidden="true">
+            <i class="sw-sofa"></i>
+            <i class="sw-coffee"><i class="sw-cup"></i></i>
+            <i class="sw-steam"></i><i class="sw-steam s2"></i>
+            <i class="sw-plate"></i><i class="sw-cookie">🍪</i>
+          </span>
+          <span class="sw-txt">
+            <span class="sw-chips" id="breakChips"></span>
+            <span class="sw-note dsk" id="breakNote">여유 · 지금 쿨다운 중인 AI 없음</span>
+            <span class="sw-note mob" id="breakMob">여유 · 쿨다운 없음</span>
+          </span>
+        </button>
+
+        <!-- SUPPORT WING 02. ON-CALL · 당직실 (자동 폴링·훅 당직) -->
+        <button class="station sw" type="button" data-station="oncall" data-state="rest" aria-label="당직실 — ON-CALL — 당직 중: 푸딩 10분 · 뮤즈 1시간">
+          <span class="room-tag" aria-hidden="true"><b>ON-CALL</b> · 당직실</span>
+          <span class="badge st-badge tone-blue" id="oncallBadge"><i class="dot"></i>당직 2</span>
+          <span class="sw-stage" aria-hidden="true">
+            <i class="sw-desk"></i>
+            <i class="sw-mon"><i class="sw-scr"></i></i>
+            <i class="sw-beacon"></i>
+            <i class="sw-handset">📞</i>
+            <i class="sw-led"></i><i class="sw-led l2"></i>
+          </span>
+          <span class="sw-txt">
+            <span class="sw-chips" id="oncallChips"></span>
+            <span class="sw-note dsk" id="oncallNote">자동 감시 당직 — 푸딩 push 감시 · 뮤즈 폴링 감지 훅</span>
+            <span class="sw-note mob" id="oncallMob">푸딩 10분 · 뮤즈 1시간</span>
+          </span>
+        </button>
+
+        <!-- SUPPORT WING 03. DORM · 숙직실 (밤 시간 숙직 침대) -->
+        <button class="station sw" type="button" data-station="dorm" data-state="rest" aria-label="숙직실 — DORM — 밤 시간엔 숙직실 휴식 · 낮엔 책상 zzz">
+          <span class="room-tag" aria-hidden="true"><b>DORM</b> · 숙직실</span>
+          <span class="badge st-badge tone-drowse" id="dormBadge"><i class="dot"></i>밤 숙직 · 3명</span>
+          <span class="sw-stage" aria-hidden="true">
+            <i class="sw-bunk"></i>
+            <i class="sw-head" style="left:0.62em; bottom:2.92em"></i>
+            <i class="sw-head" style="left:0.62em; bottom:1.32em"></i>
+            <i class="sw-cot"></i>
+            <i class="sw-head" style="left:5.5em; bottom:0.62em"></i>
+            <i class="sw-zzz z1">z</i><i class="sw-zzz z2">z</i>
+          </span>
+          <span class="sw-txt">
+            <span class="sw-chips" id="dormChips"></span>
+            <span class="sw-note dsk" id="dormNote">밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz</span>
+            <span class="sw-note mob" id="dormMob">숙직실 휴식 💤 · 3명</span>
+          </span>
+        </button>
+        </div>
+
       </div>
 
       <div class="tint-night" aria-hidden="true"></div>
@@ -1401,7 +1794,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
   <!-- ===== footer ===== -->
   <footer class="foot">
     <span class="snap">스냅샷 · 2026-12-31 22:10 KST (3092251 기준)</span>
-    <span class="pill legend">💻 작업 중 · 💤 자는 중 · 💦 과로(80%+) · 🚶 자리 비움</span>
+    <span class="pill legend">💻 작업 중 · 💤 자는 중 · 💦 과로(80%+) · 🚶 자리 비움 · 🎤 회의실 참석 중</span>
     <span class="hint">방을 누르면 상세 카드가 열립니다</span>
   </footer>
 </div>
@@ -1446,13 +1839,13 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
   'use strict';
 
   /* ===== pixel art maps (14px-wide sprites, rendered to crisp inline SVG) ===== */
-  const PIXELS = {"ceo": {"pal": {"k": "#1b1424", "h": "#3a2a3e", "s": "#ffd9b8", "e": "#1b1424", "b": "#2f3e6e", "w": "#f2f4fb", "g": "#ffcc4d", "m": "#c96b6b"}, "rows": ["..............", "....kkkkkk....", "...khhhhhhk...", "..khhhhhhhhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkbbwwwwbbkk.", ".kbbbwwggwwbbk", ".kbbbwwggwwbbk", ".kbbbwwggwwbbk", ".kbbbbwwbbbbk.", ".kbbbbbbbbbbk.", "..kkkkkkkkkk.."]}, "puding": {"pal": {"k": "#0f2f33", "d": "#1e9e8a", "m": "#45e0b0", "l": "#a6ffe2", "w": "#ffffff", "p": "#ff9bb0", "a": "#ffe066", "b": "#6fd0ff"}, "rows": ["......aa......", "......dd......", "....kkkkkk....", "..kkllllllkk..", ".kllmmmmmmmlk.", "klmmmmmmmmmmlk", "klmwwmmmmwwmlk", "klmkkmmmmkkmlk", "klmppmwwmppmlk", "klmppmmmmppmlk", ".klmmmmmmmmlk.", "..kllbbbbllk..", "...kkbbbbkk...", "....kkkkkk....", "..dd......dd.."]}, "muse": {"pal": {"k": "#241820", "r": "#e0526e", "R": "#ff7f96", "h": "#6b3f2a", "s": "#ffd9b8", "e": "#241820", "m": "#c96b6b", "o": "#ffb454", "O": "#ffd68a", "A": "#fff1d6", "p": "#ff7f96", "y": "#ffe066"}, "rows": ["....kkkkkk....", "...krrrrrrk...", "..krrRRrrrrk..", "..krrrrrrrrk..", "...khhhhhhk...", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkooOOOOookk.", ".koooAAAAoook.", ".koooApyAoook.", ".koooAAAAoook.", ".kkooooooookk.", "..kkkkkkkkkk.."]}, "antigravity": {"pal": {"k": "#15122a", "v": "#6a5ae0", "V": "#9a8cff", "n": "#2f3f7a", "N": "#4a5fb0", "p": "#ffe066"}, "rows": [".........pp...", "........kppk..", ".......kNNk...", "....kkknNNnk..", "..kkVVvvnnnk..", ".kVVVvvvvnnk..", "kVVvvvvvvvvvk.", "kVvvkkvvkkvvvk", "kVvvvvvvvvvvvk", "kVvvvvvvvvvvvk", "kVvvvvvvvvvvvk", ".kvVvvvvvvvvk.", "..kkvvvvvvkk..", "...kkkkkkkk...", ".............."]}, "codex": {"pal": {"k": "#161222", "H": "#3c4a6b", "h": "#2b3348", "s": "#f5cfa8", "e": "#161222", "c": "#5fe3ff", "w": "#dfe8ff", "m": "#c96b6b"}, "rows": ["..............", "....kkkkkk....", "...kHHHHHHk...", "..khHHHHHHhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkHHwwwwHHkk.", ".kHhhhcchhhhHk", ".kHhhhcchhhhHk", ".kHhhhhhhhhHhk", ".kHhhhhhhhhHhk", ".khhhhhhhhhhhk", "..kkkkkkkkkk.."]}, "claude": {"pal": {"k": "#211527", "h": "#7a4b34", "H": "#9c6446", "s": "#ffd9b8", "e": "#211527", "m": "#c96b6b", "u": "#a982ff", "U": "#cdb5ff", "c": "#ffedd0"}, "rows": ["....kkkkkk....", "...khhHHhhk...", "..khHhhhhHhk..", "..khhhhhhhhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkccuuuucckk.", ".kuuuuUUuuuuuk", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", "..kkkkkkkkkk.."]}, "chair": {"pal": {"k": "#120f22", "c": "#33304f", "C": "#4c4874", "h": "#6a6694", "w": "#17142a"}, "rows": ["..............", "...kkkkkkkk...", "..kCCCCCCCCk..", "..kcCCCCCCck..", "..kcChhhhCck..", "..kcChhhhCck..", "..kcCCCCCCck..", "..kcCCCCCCck..", "..kcccccccck..", ".kkCCCCCCCCkk.", ".kcCCCCCCCCck.", ".kcccccccccck.", "..kkkkkkkkkk..", ".....k..k.....", "....kw..wk...."]}, "plant": {"pal": {"k": "#1b3a2a", "d": "#2e7d4f", "m": "#49b06a", "l": "#8fe39a", "p": "#c96a45", "P": "#9e4e33", "s": "#3a271b"}, "rows": ["......ll......", "....llmmll....", "..lllmmmmlll..", ".lmmmlllmmmml.", ".lmmmmmmmmmml.", "..lmmmmmmml...", "...lmmmmml....", "..ldmmmdmml...", "..ldmmlmmml...", "...ldddddl....", "....lssss.....", "..kkkkkkkkkk..", "..kppppppppk..", "..kPPPPPPPPk..", "...kppppppk...", "...kppppppk...", "...kPPPPPPk...", "....kkkkkk....", ".............."]}};
+  const PIXELS = {"ceo": {"pal": {"k": "#1b1424", "h": "#3a2a3e", "s": "#ffd9b8", "e": "#1b1424", "b": "#2f3e6e", "w": "#f2f4fb", "g": "#ffcc4d", "m": "#c96b6b"}, "rows": ["..............", "....kkkkkk....", "...khhhhhhk...", "..khhhhhhhhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkbbwwwwbbkk.", ".kbbbwwggwwbbk", ".kbbbwwggwwbbk", ".kbbbwwggwwbbk", ".kbbbbwwbbbbk.", ".kbbbbbbbbbbk.", "..kkkkkkkkkk.."]}, "puding": {"pal": {"k": "#0f2f33", "d": "#1e9e8a", "m": "#45e0b0", "l": "#a6ffe2", "w": "#ffffff", "p": "#ff9bb0", "a": "#ffe066", "b": "#6fd0ff"}, "rows": ["......aa......", "......dd......", "....kkkkkk....", "..kkllllllkk..", ".kllmmmmmmmlk.", "klmmmmmmmmmmlk", "klmwwmmmmwwmlk", "klmkkmmmmkkmlk", "klmppmwwmppmlk", "klmppmmmmppmlk", ".klmmmmmmmmlk.", "..kllbbbbllk..", "...kkbbbbkk...", "....kkkkkk....", "..dd......dd.."]}, "muse": {"pal": {"k": "#241820", "r": "#e0526e", "R": "#ff7f96", "h": "#6b3f2a", "s": "#ffd9b8", "e": "#241820", "m": "#c96b6b", "o": "#ffb454", "O": "#ffd68a", "A": "#fff1d6", "p": "#ff7f96", "y": "#ffe066"}, "rows": ["....kkkkkk....", "...krrrrrrk...", "..krrRRrrrrk..", "..krrrrrrrrk..", "...khhhhhhk...", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkooOOOOookk.", ".koooAAAAoook.", ".koooApyAoook.", ".koooAAAAoook.", ".kkooooooookk.", "..kkkkkkkkkk.."]}, "antigravity": {"pal": {"k": "#15122a", "v": "#6a5ae0", "V": "#9a8cff", "n": "#2f3f7a", "N": "#4a5fb0", "p": "#ffe066"}, "rows": [".........pp...", "........kppk..", ".......kNNk...", "....kkknNNnk..", "..kkVVvvnnnk..", ".kVVVvvvvnnk..", "kVVvvvvvvvvvk.", "kVvvkkvvkkvvvk", "kVvvvvvvvvvvvk", "kVvvvvvvvvvvvk", "kVvvvvvvvvvvvk", ".kvVvvvvvvvvk.", "..kkvvvvvvkk..", "...kkkkkkkk...", ".............."]}, "codex": {"pal": {"k": "#161222", "H": "#3c4a6b", "h": "#2b3348", "s": "#f5cfa8", "e": "#161222", "c": "#5fe3ff", "w": "#dfe8ff", "m": "#c96b6b"}, "rows": ["..............", "....kkkkkk....", "...kHHHHHHk...", "..khHHHHHHhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkHHwwwwHHkk.", ".kHhhhcchhhhHk", ".kHhhhcchhhhHk", ".kHhhhhhhhhHhk", ".kHhhhhhhhhHhk", ".khhhhhhhhhhhk", "..kkkkkkkkkk.."]}, "claude": {"pal": {"k": "#211527", "h": "#7a4b34", "H": "#9c6446", "s": "#ffd9b8", "e": "#211527", "m": "#c96b6b", "u": "#a982ff", "U": "#cdb5ff", "c": "#ffedd0"}, "rows": ["....kkkkkk....", "...khhHHhhk...", "..khHhhhhHhk..", "..khhhhhhhhk..", "..khsssssshk..", "..khsesseshk..", "..khsssssshk..", "...kssmmssk...", ".kkccuuuucckk.", ".kuuuuUUuuuuuk", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", ".kuuuuuuuuuuk.", "..kkkkkkkkkk.."]}, "chair": {"pal": {"k": "#120f22", "c": "#33304f", "C": "#4c4874", "h": "#6a6694", "w": "#17142a"}, "rows": ["..............", "...kkkkkkkk...", "..kCCCCCCCCk..", "..kcCCCCCCck..", "..kcChhhhCck..", "..kcChhhhCck..", "..kcCCCCCCck..", "..kcCCCCCCck..", "..kcccccccck..", ".kkCCCCCCCCkk.", ".kcCCCCCCCCck.", ".kcccccccccck.", "..kkkkkkkkkk..", ".....k..k.....", "....kw..wk...."]}, "plant": {"pal": {"k": "#1b3a2a", "d": "#2e7d4f", "m": "#49b06a", "l": "#8fe39a", "p": "#c96a45", "P": "#9e4e33", "s": "#3a271b"}, "rows": ["......ll......", "....llmmll....", "..lllmmmmlll..", ".lmmmlllmmmml.", ".lmmmmmmmmmml.", "..lmmmmmmml...", "...lmmmmml....", "..ldmmmdmml...", "..ldmmlmmml...", "...ldddddl....", "....lssss.....", "..kkkkkkkkkk..", "..kppppppppk..", "..kPPPPPPPPk..", "...kppppppk...", "...kppppppk...", "...kPPPPPPk...", "....kkkkkk....", ".............."]}, "meeting": {"pal": {"k": "#0e1c28", "S": "#2c6f8d", "s": "#c8f1ff", "T": "#c08655", "t": "#8a5a34", "c": "#3b3560"}, "rows": ["..............", "..kkkkkkkkkk..", "..kSSSSSSSSk..", "..kSssssssSk..", "..kSssssssSk..", "..kSSSSSSSSk..", "...kkkkkkkk...", "..............", "..kkkkkkkkkk..", ".kTTTTTTTTTTk.", ".kttttttttttk.", "..kkkkkkkkkk..", ".kck......kck.", ".kck......kck.", ".............."]}, "break": {"pal": {"k": "#3a2014", "w": "#fff6e8", "r": "#c96b45", "c": "#e2a55e", "d": "#7a4526", "s": "#cfe4ff"}, "rows": [".....ss.ss....", "....ss..ss....", "..............", ".kkkkkkkk.....", ".kwwwwwwk.....", ".kwrrrrwk.....", ".kwwwwwwk.ccc.", ".kwwwwwwkcccc.", ".kkkkkkkkcdcd.", "..wwwwwwkcccc.", "........cdcdc.", "........cccc..", "..............", "..............", ".............."]}, "oncall": {"pal": {"k": "#0b1220", "L": "#3d5a7d", "g": "#7fe3ff", "w": "#ffffff", "d": "#33415b", "D": "#232e44", "r": "#ff7a86"}, "rows": [".....rr.......", "....kkkk......", "..kkkkkkkk....", ".kLLLLLLLLk...", ".kLggggggLk...", ".kLgwwgggLk...", ".kLggggggLk...", ".kLLLLLLLLk...", "..kkkkkkkk....", "....kkkk......", "kkkkkkkkkkkkk.", "kddddddddddddk", "kDdddddddddddk", "kkkkkkkkkkkkkk", ".............."]}, "dorm": {"pal": {"k": "#22130a", "b": "#6a4529", "w": "#f4ecdc", "p": "#ff96ae", "c": "#7fe3ff", "u": "#c3a6ff"}, "rows": ["..............", ".kkkkkkkkkkkk.", ".kbbbbbbbbbbk.", ".kwwppppppppk.", ".kkkkkkkkkkkk.", ".kbbbbbbbbbbk.", ".kwwcccccccck.", ".kkkkkkkkkkkk.", ".kbbbbbbbbbbk.", ".kwwuuuuuuuuk.", ".kkkkkkkkkkkk.", ".kbbbbbbbbbbk.", ".kbbbbbbbbbbk.", "..............", ".............."]}};
 
   const LINKS = {
     notion: 'https://app.notion.com/p/1-AI-4475d139adf48177bcc3cb7c086944a2',
     github: 'https://github.com/ttl2660-del/brain'
   };
-  const TONES = ['tone-gold', 'tone-mint', 'tone-amber', 'tone-red', 'tone-blue', 'tone-purple', 'tone-drowse', 'tone-away', 'tone-warn'];
+  const TONES = ['tone-gold', 'tone-mint', 'tone-amber', 'tone-red', 'tone-blue', 'tone-purple', 'tone-drowse', 'tone-away', 'tone-warn', 'tone-meet'];
   /* reusable status semantics — status.json may carry stations[id].state = working | sleeping | overworked | away */
   const STATE_STYLE = {
     active: { state: 'active', tone: 'mint', label: '운영중' },
@@ -1469,9 +1862,29 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     rest: 'rest', ceo: 'rest'
   };
   const ID_ALIASES = {
-    antigravity: 'anti', chatgpt: 'codex', codex: 'codex', pudding: 'puding',
+    antigravity: 'anti', anti: 'anti', chatgpt: 'codex', codex: 'codex', pudding: 'puding', puding: 'puding',
     muse: 'muse', claude: 'claude', ceo: 'ceo'
   };
+  /* meeting members: pudding | muse | anti/antigravity | codex/chatgpt | claude | ceo */
+  const MEMBER_IDS = ['ceo', 'puding', 'muse', 'anti', 'codex', 'claude'];
+  const MEMBER_ALIASES = {
+    pudding: 'puding', puding: 'puding', '푸딩': 'puding',
+    muse: 'muse', '뮤즈': 'muse',
+    anti: 'anti', antigravity: 'anti', '안티': 'anti', '안티그래비티': 'anti',
+    codex: 'codex', chatgpt: 'codex', '코덱스': 'codex',
+    claude: 'claude', '클로드': 'claude',
+    ceo: 'ceo', '대표': 'ceo', '푸우링': 'ceo'
+  };
+  const CHIP_IDS = ['ceo', 'meeting', 'puding', 'muse', 'anti', 'codex', 'claude', 'break', 'oncall', 'dorm'];
+  const MEETING_IDLE_SCREEN = '다음 회의: 1/2 신년 회의';
+  const MEETING_IDLE_CAPTION = '빈 회의실 · 다음 회의 1/2 10:00 신년 회의';
+  const MEETING_NEXT = '2027-01-02 10:00 신년 트렌드 키워드 회의';
+  const MEETING = { active: false, topic: '', members: [] };
+  const ONCALL_DEFAULT = [
+    { id: 'puding', label: '푸딩 10분', detail: '푸딩 push 감시' },
+    { id: 'muse', label: '뮤즈 1시간', detail: '뮤즈 폴링 감지 훅' }
+  ];
+  const ROOMS = { breakExtra: [], breakNote: '', oncall: ONCALL_DEFAULT.map(function(x){ return { id: x.id, label: x.label, detail: x.detail }; }) };
   function esc(t){
     return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -1624,6 +2037,70 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
         '1/5 — Claude Code /model sonnet + /status 확인',
         '1/5 — 총괄 PM(Claude vs 푸딩) 대표 확정'
       ]
+    },
+    meeting: {
+      name: 'MEETING · 대회의실', short: '대회의실', role: '합동 회의 · 검수 · 릴레이',
+      state: 'rest', status: '빈 회의실', tone: 'away',
+      note: '빈 회의실 · 다음 회의 1/2 10:00 신년 회의',
+      quotaTitle: '회의실 운용 규칙',
+      quota: [
+        '회의가 열리면 참석 AI는 자기 방에 빈 의자 + “회의실 참석 중” 표시를 남기고 대회의실로 이동',
+        '참석 AI는 테이블에 착석해 💬 말풍선이 떠오르고, 배지가 “회의 중 · N명”으로 바뀝니다',
+        'status.json의 meeting({active, topic, members})으로 자동 전환'
+      ],
+      recent: [],
+      next: [
+        '2027-01-02 10:00 — 신년 트렌드 키워드 회의 (신년 회의 상정 TOP 5 심의 · 5대 기준)',
+        '1/2 — 신년 회의 주재: 대표 · 전원 참석'
+      ]
+    },
+    break: {
+      name: 'BREAK · 휴게실', short: '휴게실', role: '탕비실 · 과로 쿨다운 · 커피☕ · 쿠키🍪',
+      state: 'rest', status: '여유', tone: 'amber',
+      note: '탕비실 — 과로(80%+) 상태가 된 AI가 잠깐 내려와 쿨다운하는 곳. 커피머신☕과 쿠키🍪가 늘 준비되어 있습니다.',
+      quotaTitle: '휴게실 규칙',
+      quota: [
+        '과로(80%+) 상태가 되면 휴게실에 쿨다운 표시가 붙습니다 — 지금은 쿨다운 중인 AI 없음',
+        '탕비실 간식은 푸딩 전용 — 푸딩이 과로면 “푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!” 문구가 나옵니다',
+        '다른 AI는 표준 “💦 과로 주의 · 80%+” 표시만 — 당 떨어짐 문구는 푸딩에게만 붙습니다',
+        '과로 표시는 status.json stations[id].state === "overworked"일 때만 붙습니다'
+      ],
+      recent: [
+        { text: '과로(80%+) 상태 연동 — overworked 표시 (910f215)' }
+      ],
+      next: [
+        '다음 쿨다운 — 과로(80%+) 진입 시 자동 표시'
+      ]
+    },
+    oncall: {
+      name: 'ON-CALL · 당직실', short: '당직실', role: '자동 감시 당직 · 폴링 · 훅',
+      state: 'rest', status: '당직 2', tone: 'blue',
+      note: '지금 자동 감시(폴링·훅)를 돌리는 AI가 앉아 있는 당직실 — 푸딩은 10분 주기로, 뮤즈는 1시간 주기로 깨어 있습니다.',
+      quotaTitle: '지금 당직 중',
+      quota: [
+        '푸딩 — 10분 주기 push 감시',
+        '뮤즈 — 1시간 주기 폴링 감지 훅',
+        '안티그래비티 — 주간 한도 소진으로 당직 아님 (1/7 복구)'
+      ],
+      recent: [],
+      next: [
+        '당직 교대 — 상태 변경 시 자동 반영'
+      ]
+    },
+    dorm: {
+      name: 'DORM · 숙직실', short: '숙직실', role: '야간 숙직 · 밤 시간 휴식',
+      state: 'sleep', status: '밤 숙직 · 3명', tone: 'drowse',
+      note: '밤(23:00~07:00 KST)이나 밤 모드일 때 잠든 AI(뮤즈·ChatGPT·Claude)가 이곳 숙직실 침대에서 쉽니다. 낮에는 각자 책상에서 zzz — 밤 시간엔 숙직실 휴식 · 낮엔 책상 zzz.',
+      quotaTitle: '숙직 규칙',
+      quota: [
+        '밤 모드 — 자는 중인 AI는 숙직실 침대에서 💤 (뮤즈 · ChatGPT · Claude)',
+        '낮 모드 — 각자 방 책상에서 zzz, 숙직실은 빈 침대',
+        '자는 중(sleeping)인 AI만 표시 — 자리 비움(한도 소진)은 제외'
+      ],
+      recent: [],
+      next: [
+        '07:00 — 기상 후 각자 책상 복귀'
+      ]
     }
   };
 
@@ -1773,8 +2250,9 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
   function buildChips(){
     const box = $('#chips');
     if(!box) return;
-    Object.keys(STATIONS).forEach(id => {
+    CHIP_IDS.forEach(id => {
       const s = STATIONS[id];
+      if(!s) return;
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip tone-' + s.tone;
@@ -1797,6 +2275,195 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     document.body.classList.toggle('lock', drawerOpen || modalOpen);
   }
 
+  /* ===== MEETING · 대회의실 — status.json meeting {active, topic, members} ===== */
+  function renderMeeting(){
+    const st = document.querySelector('.station[data-station="meeting"]');
+    if(!st) return;
+    const active = !!MEETING.active;
+    const n = MEETING.members.length;
+    const topic = MEETING.topic || (active ? '회의 중' : '');
+    st.setAttribute('data-meeting', active ? 'active' : 'idle');
+    const badge = $('#mtBadge');
+    if(badge){
+      badge.className = 'badge st-badge ' + (active ? 'tone-meet' : 'tone-away');
+      badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(active ? ('회의 중 · ' + n + '명') : '빈 회의실');
+    }
+    const scr = $('#mtScreenText');
+    if(scr) scr.textContent = active ? (MEETING.topic || '회의 중') : MEETING_IDLE_SCREEN;
+    const cap = $('#mtCaption');
+    if(cap) cap.textContent = active ? ((MEETING.topic ? MEETING.topic + ' · ' : '') + n + '명 참석') : MEETING_IDLE_CAPTION;
+    st.setAttribute('aria-label', active
+      ? ('대회의실 — MEETING — 회의 중 · ' + topic + ' · ' + n + '명 참석')
+      : '대회의실 — MEETING — 빈 회의실 · 다음 회의 1/2 10:00 신년 회의');
+    st.setAttribute('title', active ? (topic + ' · 회의 중 · ' + n + '명') : MEETING_IDLE_CAPTION);
+    /* seats around the conference table */
+    $$('.mt-seat', st).forEach(function(el, i){
+      const id = active ? MEETING.members[i] : '';
+      const sp = el.querySelector('.mt-sprite');
+      el.classList.toggle('on', !!id);
+      if(sp) sp.innerHTML = id ? pixelSVG(id) : '';
+    });
+    /* members vacate their own room: empty chair + "회의실 참석 중" pill */
+    $$('.station[data-meet="in"]').forEach(function(el){ el.removeAttribute('data-meet'); });
+    if(active){
+      MEETING.members.forEach(function(id){
+        const el = document.querySelector('.station[data-station="' + id + '"]');
+        if(el) el.setAttribute('data-meet', 'in');
+      });
+    }
+    const chip = document.querySelector('.chip[data-station="meeting"]');
+    if(chip){
+      chip.className = 'chip ' + (active ? 'tone-meet' : 'tone-away');
+      chip.setAttribute('data-state', active ? 'active' : 'sleep');
+    }
+    STATIONS.meeting.status = active ? ('회의 중 · ' + n + '명') : '빈 회의실';
+    STATIONS.meeting.tone = active ? 'meet' : 'away';
+    if(drawerId === 'meeting' && drawer.classList.contains('open')) renderDrawer('meeting');
+  }
+
+  function setMeeting(cfg){
+    const c = (cfg && typeof cfg === 'object') ? cfg : {};
+    const seen = {};
+    const members = [];
+    const rawMembers = Array.isArray(c.members) ? c.members : [];
+    rawMembers.forEach(function(m){
+      const id = MEMBER_ALIASES[String(m == null ? '' : m).trim().toLowerCase()];
+      if(id && !seen[id]){ seen[id] = true; members.push(id); }
+    });
+    MEETING.active = !!c.active;
+    MEETING.topic = c.topic == null ? '' : String(c.topic).slice(0, 120);
+    MEETING.members = members;
+    renderMeeting();
+    return { active: MEETING.active, topic: MEETING.topic, members: MEETING.members.slice() };
+  }
+  window.__aiOfficeSetMeeting = setMeeting;
+
+  /* ===== SUPPORT WING · BREAK / ON-CALL / DORM ===== */
+  function overworkedList(){
+    const out = [];
+    MEMBER_IDS.forEach(function(id){ if(STATIONS[id] && STATIONS[id].state === 'overworked' && out.indexOf(id) < 0) out.push(id); });
+    ROOMS.breakExtra.forEach(function(id){ if(MEMBER_IDS.indexOf(id) >= 0 && out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  function sleepersList(){
+    return ['muse', 'codex', 'claude'].filter(function(id){ return STATIONS[id] && STATIONS[id].state === 'sleep'; });
+  }
+  function isNight(){ return document.documentElement.getAttribute('data-mode') !== 'day'; }
+
+  function renderSupport(){
+    /* ---- BREAK · 휴게실: 과로(80%+) AI 쿨다운. "당 떨어짐" 문구는 푸딩 전용 ---- */
+    const ow = overworkedList();
+    const breakEl = document.querySelector('.station[data-station="break"]');
+    if(breakEl){
+      const has = ow.length > 0;
+      const badge = $('#breakBadge');
+      if(badge){
+        badge.className = 'badge st-badge ' + (has ? 'tone-warn' : 'tone-amber');
+        badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(has ? ('쿨다운 · ' + ow.length + '명') : '여유');
+      }
+      const chips = $('#breakChips');
+      if(chips) chips.innerHTML = ow.map(function(id){ return '<span class="sw-chip hot">' + pixelSVG(id) + esc(STATIONS[id].short) + '</span>'; }).join('');
+      let dsk, mob;
+      if(ROOMS.breakNote){ dsk = ROOMS.breakNote; mob = ROOMS.breakNote; }
+      else if(!has){ dsk = '여유 · 지금 쿨다운 중인 AI 없음'; mob = '여유 · 쿨다운 없음'; }
+      else if(ow.length === 1 && ow[0] === 'puding'){ dsk = '푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!'; mob = '푸딩 🍪☕ 당 떨어짐'; }
+      else {
+        dsk = ow.map(function(id){
+          return id === 'puding' ? '푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!' : (STATIONS[id].short + ' 💦 과로 주의 · 80%+ 쿨다운');
+        }).join(' / ');
+        mob = ow.map(function(id){ return id === 'puding' ? '푸딩 🍪☕' : (STATIONS[id].short + ' 💦'); }).join(' · ');
+      }
+      const note = $('#breakNote'); if(note) note.textContent = dsk;
+      const mnote = $('#breakMob'); if(mnote) mnote.textContent = mob;
+      breakEl.setAttribute('title', dsk);
+      breakEl.setAttribute('aria-label', '휴게실 — BREAK — ' + dsk);
+      STATIONS.break.status = has ? ('쿨다운 · ' + ow.length + '명') : '여유';
+      STATIONS.break.tone = has ? 'warn' : 'amber';
+    }
+    /* ---- ON-CALL · 당직실 ---- */
+    const onEl = document.querySelector('.station[data-station="oncall"]');
+    if(onEl){
+      const list = ROOMS.oncall || [];
+      const chips = $('#oncallChips');
+      if(chips) chips.innerHTML = list.map(function(m){ return '<span class="sw-chip">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + esc(m.label) + '</span>'; }).join('');
+      const badge = $('#oncallBadge');
+      if(badge) badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc('당직 ' + list.length);
+      const dsk = list.length ? ('자동 감시 당직 — ' + list.map(function(m){ return m.detail || m.label; }).join(' · ')) : '당직 중인 AI 없음';
+      const mob = list.length ? list.map(function(m){ return m.label; }).join(' · ') : '당직 없음';
+      const note = $('#oncallNote'); if(note) note.textContent = dsk;
+      const mnote = $('#oncallMob'); if(mnote) mnote.textContent = mob;
+      onEl.setAttribute('title', dsk);
+      onEl.setAttribute('aria-label', '당직실 — ON-CALL — ' + dsk);
+      STATIONS.oncall.status = '당직 ' + list.length;
+    }
+    /* ---- DORM · 숙직실: 밤 모드일 때 잠든 AI가 숙직실 휴식 ---- */
+    const dormEl = document.querySelector('.station[data-station="dorm"]');
+    if(dormEl){
+      const sleepers = sleepersList();
+      const night = isNight();
+      const badge = $('#dormBadge');
+      if(badge){
+        badge.className = 'badge st-badge ' + (night ? 'tone-drowse' : 'tone-away');
+        badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(night ? ('밤 숙직 · ' + sleepers.length + '명') : '낮 · 빈 침대');
+      }
+      const chips = $('#dormChips');
+      if(chips) chips.innerHTML = night ? sleepers.map(function(id){ return '<span class="sw-chip">' + pixelSVG(id) + esc(STATIONS[id].short) + ' 💤</span>'; }).join('') : '';
+      const dsk = night ? '밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz' : '낮엔 책상에서 zzz · 숙직실은 비움';
+      const mob = night ? ('숙직실 휴식 💤 · ' + sleepers.length + '명') : '낮엔 책상 zzz';
+      const note = $('#dormNote'); if(note) note.textContent = dsk;
+      const mnote = $('#dormMob'); if(mnote) mnote.textContent = mob;
+      dormEl.setAttribute('title', dsk);
+      dormEl.setAttribute('aria-label', '숙직실 — DORM — ' + dsk + (night && sleepers.length ? ' (' + sleepers.map(function(id){ return STATIONS[id].short; }).join(' · ') + ')' : ''));
+      STATIONS.dorm.status = night ? ('밤 숙직 · ' + sleepers.length + '명') : '낮 · 빈 침대';
+      STATIONS.dorm.tone = night ? 'drowse' : 'away';
+      STATIONS.dorm.state = night ? 'sleep' : 'rest';
+    }
+    if(drawerId && (drawerId === 'break' || drawerId === 'oncall' || drawerId === 'dorm') && drawer.classList.contains('open')) renderDrawer(drawerId);
+  }
+
+  function setRooms(rooms){
+    if(!rooms || typeof rooms !== 'object') return false;
+    const b = (rooms['break'] !== undefined) ? rooms['break'] : rooms.break;
+    if(b !== undefined){
+      let members = [];
+      if(Array.isArray(b)) members = b;
+      else if(b && typeof b === 'object' && Array.isArray(b.members)) members = b.members;
+      else if(typeof b === 'string') members = [b];
+      ROOMS.breakExtra = members.map(function(m){ return MEMBER_ALIASES[String(m == null ? '' : m).trim().toLowerCase()]; }).filter(Boolean);
+      ROOMS.breakNote = (b && typeof b === 'object' && b.note) ? String(b.note) : '';
+    }
+    const oc = (rooms['on-call'] !== undefined) ? rooms['on-call'] : rooms.oncall;
+    if(oc !== undefined){
+      if(Array.isArray(oc)){
+        ROOMS.oncall = oc.map(function(x){
+          if(typeof x === 'string'){
+            const id = MEMBER_ALIASES[x.trim().toLowerCase()];
+            return id ? { id: id, label: STATIONS[id].short, detail: STATIONS[id].short } : null;
+          }
+          if(x && typeof x === 'object'){
+            const id = MEMBER_ALIASES[String(x.id || x.who || '').trim().toLowerCase()] || '';
+            return { id: id, label: String(x.label || (id ? STATIONS[id].short : '')), detail: String(x.detail || x.label || (id ? STATIONS[id].short : '')) };
+          }
+          return null;
+        }).filter(Boolean);
+      } else if(oc === false || oc === null){
+        ROOMS.oncall = [];
+      }
+    }
+    renderSupport();
+    return true;
+  }
+  window.__aiOfficeSetRooms = setRooms;
+
+  function memberRowsHtml(ids, tail){
+    return '<ul class="dr-list meet-list">' + ids.map(function(id){
+      const ms = STATIONS[id];
+      if(!ms) return '';
+      const t = typeof tail === 'function' ? tail(id) : tail;
+      return '<li><span class="ml-av" aria-hidden="true">' + pixelSVG(id) + '</span><span class="ml-txt"><b>' + esc(ms.name) + '</b><span>' + esc(t || ms.role) + '</span></span></li>';
+    }).join('') + '</ul>';
+  }
+
   function renderDrawer(id){
     const s = STATIONS[id];
     if(!s) return;
@@ -1806,26 +2473,85 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     const av = $('#drAvatar');
     av.innerHTML = pixelSVG(id);
     const badge = $('#drBadge');
+    const body = $('#drBody');
+
+    if(id === 'meeting'){
+      const active = !!MEETING.active;
+      const n = MEETING.members.length;
+      const topic = MEETING.topic || (active ? '회의 중' : '');
+      drawer.classList.remove('tone-meet', 'tone-away');
+      drawer.classList.add(active ? 'tone-meet' : 'tone-away');
+      badge.className = 'badge dr-badge ' + (active ? 'tone-meet' : 'tone-away');
+      badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(active ? ('회의 중 · ' + n + '명') : '빈 회의실');
+      $('#drRole').textContent = s.role;
+      $('#drName').textContent = s.name;
+      body.innerHTML =
+        '<p class="dr-note">' + (active
+          ? ('지금 <b>회의 중</b> — ' + esc(topic) + ' · ' + n + '명 참석')
+          : ('지금 열린 회의는 없습니다. <b>빈 회의실 · 다음 회의 1/2 10:00 신년 회의</b>')) + '</p>' +
+        (active ? '<section class="sec"><h3>현재 회의 주제</h3><p class="meet-topic">' + esc(topic) + '</p></section>' : '') +
+        '<section class="sec"><h3>참석자' + (active ? ' (' + n + '명)' : '') + '</h3>' +
+          (n ? memberRowsHtml(MEETING.members, function(){ return '회의실 참석 중 · 자기 방은 빈 의자'; })
+             : '<p class="dr-empty">참석자 없음 — 빈 회의실</p>') + '</section>' +
+        '<section class="sec"><h3>다음 예정 회의</h3><ul class="dr-list next">' +
+          '<li><b>' + MEETING_NEXT + '</b> — 안건: 신년 회의 상정 TOP 5 심의 · 5대 기준</li>' +
+          '<li>2027-01-02 10:00 신년 회의 — 대표 주재 · 전원 참석</li>' +
+        '</ul></section>' +
+        '<section class="sec"><h3>회의실 운용 규칙</h3><ul class="dr-list quota">' +
+          '<li>회의가 열리면 참석 AI는 자기 방을 비우고(빈 의자 + <b>회의실 참석 중</b> 표시) 대회의실 테이블에 착석합니다</li>' +
+          '<li>착석한 참석자 위로 💬 말풍선이 떠오르고, 배지가 <b>회의 중 · N명</b>으로 바뀝니다</li>' +
+          '<li>status.json의 <b>meeting</b> ({active, topic, members})으로 자동 전환됩니다</li>' +
+        '</ul></section>' +
+        '<p class="dr-stamp">' + SNAPSHOT + '</p>';
+      body.scrollTop = 0;
+      return;
+    }
+
     badge.className = 'badge dr-badge tone-' + s.tone;
     badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(s.status);
     $('#drRole').textContent = s.role;
     $('#drName').textContent = s.name;
 
-    const quota = s.quota.map(q => '<li>' + q + '</li>').join('');
-    const recent = s.recent.map(r => {
+    const quota = (s.quota || []).map(q => '<li>' + q + '</li>').join('');
+    const recent = (s.recent || []).map(r => {
       const sha = r.sha
         ? '<a class="sha" href="' + LINKS.github + '/commit/' + r.sha + '" target="_blank" rel="noopener noreferrer" title="GitHub 커밋 보기">' + r.sha + '</a>'
         : '';
       return '<li>' + sha + '<span class="rt">' + r.text + '</span>' + (r.date ? '<span class="rd">' + r.date + '</span>' : '') + '</li>';
     }).join('');
-    const next = s.next.map(n => '<li>' + n + '</li>').join('');
+    const next = (s.next || []).map(n => '<li>' + n + '</li>').join('');
 
-    const body = $('#drBody');
+    let extra = '';
+    if(id === 'break'){
+      const ow = overworkedList();
+      extra = '<section class="sec"><h3>지금 휴게실</h3>' + (ow.length
+        ? memberRowsHtml(ow, function(mid){
+            return mid === 'puding' ? '푸딩 당 떨어짐 · 과자🍪 & 커피☕ 보충 중!' : '💦 과로 주의 · 80%+ 쿨다운';
+          })
+        : '<p class="dr-empty">지금 쿨다운 중인 AI 없음 — 커피☕와 쿠키🍪는 그대로</p>') + '</section>';
+    } else if(id === 'oncall'){
+      const list = ROOMS.oncall || [];
+      extra = '<section class="sec"><h3>지금 당직 중</h3>' + (list.length
+        ? '<ul class="dr-list meet-list">' + list.map(function(m){
+            return '<li><span class="ml-av" aria-hidden="true">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + '</span><span class="ml-txt"><b>' + esc(m.label) + '</b><span>' + esc(m.detail || '') + '</span></span></li>';
+          }).join('') + '</ul>'
+        : '<p class="dr-empty">당직 중인 AI 없음</p>') + '</section>';
+    } else if(id === 'dorm'){
+      const night = isNight();
+      const sleepers = sleepersList();
+      extra = '<section class="sec"><h3>지금 숙직실</h3>' + (night
+        ? (sleepers.length
+            ? memberRowsHtml(sleepers, function(){ return '숙직실 침대에서 💤 · 밤 시간엔 숙직실 휴식 · 낮엔 책상 zzz'; })
+            : '<p class="dr-empty">자는 중인 AI 없음</p>')
+        : '<p class="dr-empty">낮 시간 — 각자 방 책상에서 zzz · 숙직실은 빈 침대</p>') + '</section>';
+    }
+
     body.innerHTML =
       '<p class="dr-note">' + esc(s.note) + '</p>' +
-      '<section class="sec"><h3>' + s.quotaTitle + '</h3><ul class="dr-list quota">' + quota + '</ul></section>' +
-      '<section class="sec"><h3>최근 완료</h3><ul class="dr-list recent">' + recent + '</ul></section>' +
-      '<section class="sec"><h3>다음 예정</h3><ul class="dr-list next">' + next + '</ul></section>' +
+      extra +
+      (s.quota && s.quota.length ? '<section class="sec"><h3>' + s.quotaTitle + '</h3><ul class="dr-list quota">' + quota + '</ul></section>' : '') +
+      (s.recent && s.recent.length ? '<section class="sec"><h3>최근 완료</h3><ul class="dr-list recent">' + recent + '</ul></section>' : '') +
+      (s.next && s.next.length ? '<section class="sec"><h3>다음 예정</h3><ul class="dr-list next">' + next + '</ul></section>' : '') +
       '<p class="dr-stamp">' + SNAPSHOT + '</p>';
     body.scrollTop = 0;
   }
@@ -1860,6 +2586,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
       chip.className = 'chip tone-' + st.tone;
       chip.setAttribute('data-state', st.state);
     }
+    renderSupport();
     if(drawerId === sid && drawer.classList.contains('open')) renderDrawer(sid);
     return true;
   }
@@ -1964,6 +2691,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     btn.setAttribute('aria-label', night ? '밤 모드 켜짐 — 낮 모드로 바꾸기' : '낮 모드 켜짐 — 밤 모드로 바꾸기');
     const txt = btn.querySelector('.mode-txt');
     if(txt) txt.textContent = night ? '밤' : '낮';
+    renderSupport();
   }
 
   /* ===== init ===== */
@@ -1975,6 +2703,8 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
     buildShelf();
     buildChips();
     setMode('night');
+    renderMeeting();
+    renderSupport();
 
     /* --u = 1% of stage width, keeps all em-based pixel art proportional */
     const stage = $('#stage');
@@ -2045,6 +2775,14 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
             if(!raw){ return; }
             window.__aiOfficeSetState(id, raw, (v && typeof v === 'object') ? v : null);
           });
+        }
+        /* optional: status.json meeting { active, topic, members: [pudding|muse|anti|codex|claude|ceo] } */
+        if(s.meeting && typeof s.meeting === 'object' && typeof window.__aiOfficeSetMeeting === 'function'){
+          window.__aiOfficeSetMeeting(s.meeting);
+        }
+        /* optional: status.json rooms { break: { members, note }, oncall: [{id,label}] } */
+        if(s.rooms && typeof s.rooms === 'object' && typeof window.__aiOfficeSetRooms === 'function'){
+          window.__aiOfficeSetRooms(s.rooms);
         }
       })
       .catch(function(){});
