@@ -12,3 +12,5 @@
 - 원본이 비공개 저장소 `brain`의 main에 푸시되면 GitHub Actions(`OFFICE_TOKEN` secret 등록 후)가 이 파일을 자동으로 갱신합니다.
 
 공개 주소: https://ttl2660-del.github.io/ai-office/
+
+<!-- Pages build trigger 2026-12-31 -->
