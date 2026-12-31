@@ -1,8 +1,13 @@
 {
   "updated_at_kst": "2027-01-01 07:18 KST",
-  "latest_commit": "aec6345",
-  "latest_commit_message": "[뮤즈] 2027년 새해 인사 20270101",
+  "latest_commit": "a8c36f2",
+  "latest_commit_message": "[뮤즈] 신년 회의 사업화 아이디어 제출 20270102",
   "recent_commits": [
+    {
+      "sha": "a8c36f2",
+      "date": "2027-01-01T07:18:35+09:00",
+      "message": "[뮤즈] 신년 회의 사업화 아이디어 제출 20270102"
+    },
     {
       "sha": "aec6345",
       "date": "2027-01-01T07:18:12+09:00",
@@ -22,11 +27,6 @@
       "sha": "e51994f",
       "date": "2027-01-01T06:27:59+09:00",
       "message": "[푸딩] 뮤즈 2027년 새해 인사 요청 (GREETING-MUSE-20270101-01)"
-    },
-    {
-      "sha": "770ab3d",
-      "date": "2027-01-01T06:21:37+09:00",
-      "message": "Merge branch 'origin/main' into master"
     }
   ],
   "stations": {
