@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2026-12-31 23:58 KST",
-  "latest_commit": "7f76897",
-  "latest_commit_message": "[ChatGPT] 검수 보고서 완료 보고 4칸 확정",
+  "updated_at_kst": "2026-12-31 23:59 KST",
+  "latest_commit": "d5f7f77",
+  "latest_commit_message": "[푸딩] 3AI 릴레이 실전 테스트 최종 판정: Done(통과) 마감 (TEST-RELAY-20261231-01)",
   "recent_commits": [
+    {
+      "sha": "d5f7f77",
+      "date": "2026-12-31T23:59:30+09:00",
+      "message": "[푸딩] 3AI 릴레이 실전 테스트 최종 판정: Done(통과) 마감 (TEST-RELAY-20261231-01)"
+    },
     {
       "sha": "7f76897",
       "date": "2026-12-31T23:58:16+09:00",
@@ -22,11 +27,6 @@
       "sha": "1f353b2",
       "date": "2026-12-31T23:34:44+09:00",
       "message": "Add files via upload"
-    },
-    {
-      "sha": "998cd66",
-      "date": "2026-12-31T23:16:15+09:00",
-      "message": "[푸딩] 3AI 릴레이 실전 테스트 지시서 등록 (TEST-RELAY-20261231-01)"
     }
   ],
   "source": "ttl2660-del/brain@main"
