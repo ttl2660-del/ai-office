@@ -1759,7 +1759,7 @@ html[data-mode="day"] .sw-night{ display:none; }
         </button>
 
         <!-- SUPPORT WING 02. ON-CALL · 당직실 (자동 폴링·훅 당직) -->
-        <button class="station sw" type="button" data-station="oncall" data-state="rest" aria-label="당직실 — ON-CALL — 당직 중: 푸딩 10분 · 뮤즈 1시간">
+        <button class="station sw" type="button" data-station="oncall" data-state="rest" aria-label="당직실 — ON-CALL — 당직 중: 푸딩 10분 · 뮤즈 15분">
           <span class="room-tag" aria-hidden="true"><b>ON-CALL</b> · 당직실</span>
           <span class="badge st-badge tone-blue" id="oncallBadge"><i class="dot"></i>당직 2</span>
           <span class="sw-stage" aria-hidden="true">
@@ -1772,7 +1772,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="sw-txt">
             <span class="sw-chips" id="oncallChips"></span>
             <span class="sw-note dsk" id="oncallNote">자동 감시 당직 — 푸딩 push 감시 · 뮤즈 폴링 감지 훅</span>
-            <span class="sw-note mob" id="oncallMob">푸딩 10분 · 뮤즈 1시간</span>
+            <span class="sw-note mob" id="oncallMob">푸딩 10분 · 뮤즈 15분</span>
           </span>
         </button>
 
@@ -1895,7 +1895,7 @@ html[data-mode="day"] .sw-night{ display:none; }
   const MEETING = { active: false, topic: '', members: [] };
   const ONCALL_DEFAULT = [
     { id: 'puding', label: '푸딩 10분', detail: '푸딩 push 감시' },
-    { id: 'muse', label: '뮤즈 1시간', detail: '뮤즈 폴링 감지 훅' }
+    { id: 'muse', label: '뮤즈 15분', detail: '뮤즈 폴링 감지 훅' }
   ];
   const ROOMS = { breakExtra: [], breakNote: '', oncall: ONCALL_DEFAULT.map(function(x){ return { id: x.id, label: x.label, detail: x.detail }; }) };
   function esc(t){
@@ -1965,7 +1965,7 @@ html[data-mode="day"] .sw-night{ display:none; }
       quota: [
         'Muse Spark (단일 모델) · 작업 크기로 조절',
         '무료 플랜 — 무료 주간 한도 6% (2027-01-06 06:28 초기화)',
-        '무료 VM 유지 · 1시간 폴링 감지 훅',
+        '무료 VM 유지 · 15분 폴링 감지 훅',
         '스레드·실측 1순위 — 2순위 대체자: 대표 수동 게시·캡처'
       ],
       recent: [
@@ -2088,11 +2088,11 @@ html[data-mode="day"] .sw-night{ display:none; }
     oncall: {
       name: 'ON-CALL · 당직실', short: '당직실', role: '자동 감시 당직 · 폴링 · 훅',
       state: 'rest', status: '당직 2', tone: 'blue',
-      note: '지금 자동 감시(폴링·훅)를 돌리는 AI가 앉아 있는 당직실 — 푸딩은 10분 주기로, 뮤즈는 1시간 주기로 깨어 있습니다.',
+      note: '지금 자동 감시(폴링·훅)를 돌리는 AI가 앉아 있는 당직실 — 푸딩은 10분 주기로, 뮤즈는 15분 주기로 깨어 있습니다.',
       quotaTitle: '지금 당직 중',
       quota: [
         '푸딩 — 10분 주기 push 감시',
-        '뮤즈 — 1시간 주기 폴링 감지 훅',
+        '뮤즈 — 15분 주기 폴링 감지 훅',
         '안티그래비티 — 주간 한도 소진으로 당직 아님 (1/7 복구)'
       ],
       recent: [],
