@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0713">
+<script>
+/* 실시간 KST 낮/밤 — 첫 페인트 전에 자동 모드 적용 (낮 07:00~19:00 · 밤 19:00~07:00) */
+(function(){
+  try{
+    var h = 0;
+    try{
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit' })
+        .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+      h = parseInt(p.hour, 10);
+    }catch(e){
+      h = new Date(Date.now() + 9 * 3600 * 1000).getUTCHours(); /* KST = UTC+9 */
+    }
+    h = ((h || 0) % 24 + 24) % 24;
+    document.documentElement.setAttribute('data-mode', (h >= 7 && h < 19) ? 'day' : 'night');
+  }catch(e){}
+})();
+</script>
 <title>🏢 푸우링 1인 AI 회사 — 2D 픽셀 오피스</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23171226'/%3E%3Crect x='3' y='5' width='10' height='8' fill='%23ffd166'/%3E%3Crect x='4' y='7' width='2' height='2' fill='%23171226'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23171226'/%3E%3Crect x='10' y='7' width='2' height='2' fill='%23171226'/%3E%3Crect x='6' y='10' width='4' height='3' fill='%23171226'/%3E%3C/svg%3E">
 <style>
@@ -94,6 +112,9 @@ h1,h2,h3,p,ul,ol{ margin:0; }
 .hbtn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
 .hbtn em{ font-style: normal; font-size: 10.5px; color: var(--gold); font-weight: 800; }
 .hbtn.mode{ min-width: 62px; justify-content: center; }
+.hbtn.mode .mode-txt{ font-variant-numeric: tabular-nums; }
+.hbtn.mode.is-auto{ border-color: rgba(255,209,102,.45); }
+.hbtn.mode.is-auto::before{ content:""; width:6px; height:6px; border-radius:50%; background:#5ef0c0; box-shadow: 0 0 6px #5ef0c0; flex:none; animation: dotPulse 2.2s ease-in-out infinite; }
 html[data-mode="night"] .hbtn.mode .ico-sun{ display: none; }
 html[data-mode="day"] .hbtn.mode .ico-moon{ display: none; }
 
@@ -282,7 +303,7 @@ html[data-mode="day"] .win-inner::after{ opacity:.25; }
 .sign-title{ font-size: 1.04em; font-weight: 900; color:#ffe6ad; letter-spacing: .01em; text-shadow: 0 0.12em 0 rgba(0,0,0,.55); white-space: nowrap; }
 .sign-sub{ font-size: 0.6em; color:#d8b483; letter-spacing: .14em; }
 
-/* clock (22:10) */
+/* clock (real KST — hand rotation set by JS every second) */
 .clock{
   left: 25.1em; top: 7.55em; width: 3.6em; height: 3.6em; border-radius:50%;
   background: radial-gradient(circle at 40% 34%, #fdf6e3, #dcd0b7 68%, #b6a98d);
@@ -292,6 +313,7 @@ html[data-mode="day"] .win-inner::after{ opacity:.25; }
 .clock .hand{ position:absolute; left:50%; bottom:50%; transform-origin: 50% 100%; background:#2a2036; border-radius: 0.1em; font-style:normal; }
 .clock .hour{ width: 0.24em; height: 0.95em; margin-left:-0.12em; transform: rotate(305deg); }
 .clock .min{ width: 0.18em; height: 1.35em; margin-left:-0.09em; transform: rotate(60deg); }
+.clock .sec{ width: 0.07em; height: 1.56em; margin-left:-0.035em; background:#c0392b; opacity:.85; }
 .clock .pin{ position:absolute; left:50%; top:50%; width: 0.4em; height: 0.4em; margin:-0.2em 0 0 -0.2em; border-radius:50%; background:#c0392b; font-style:normal; }
 
 /* whiteboard mini (clickable) */
@@ -1590,7 +1612,7 @@ html[data-mode="day"] .sw-night{ display:none; }
     <div class="hud-actions">
       <button class="hbtn" id="btnWb" type="button">📋 화이트보드 <em>TOP 5</em></button>
       <button class="hbtn" id="btnApps" type="button">📊 3앱 숫자판</button>
-      <button class="hbtn mode" id="btnMode" type="button" aria-pressed="true" aria-label="밤 모드 켜짐 — 낮 모드로 바꾸기"><span class="ico ico-moon" aria-hidden="true">🌙</span><span class="ico ico-sun" aria-hidden="true">☀️</span><span class="mode-txt">밤</span></button>
+      <button class="hbtn mode is-auto" id="btnMode" type="button" aria-pressed="false" aria-label="자동 모드 — 한국 시간 기준 낮/밤 자동 전환" title="자동(실시간) → 미리보기 순환"><span class="ico ico-moon" aria-hidden="true">🌙</span><span class="ico ico-sun" aria-hidden="true">☀️</span><span class="mode-txt">자동</span></button>
     </div>
   </header>
 
@@ -1628,7 +1650,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="sign-title">푸우링 1인 AI 회사</span>
           <span class="sign-sub">EST. 2026.12.26 · 2F</span>
         </div>
-        <div class="clock" aria-hidden="true"><i class="hand hour"></i><i class="hand min"></i><i class="pin"></i></div>
+        <div class="clock" aria-hidden="true"><i class="hand hour"></i><i class="hand min"></i><i class="hand sec"></i><i class="pin"></i></div>
 
         <button class="wb" id="wbMini" type="button" aria-label="화이트보드 크게 보기 — 신년 회의 상정 TOP 5">
           <span class="wb-head"><span class="wb-ico">📋</span><span id="wbHead">신년 회의 상정 TOP 5</span></span>
@@ -1918,7 +1940,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="sw-txt">
             <span class="sw-mob" id="dormMobStage" aria-hidden="true"></span>
             <span class="sw-chips" id="dormChips"></span>
-            <span class="sw-note dsk" id="dormNote">밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz</span>
+            <span class="sw-note dsk" id="dormNote">밤(19:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz</span>
             <span class="sw-note mob" id="dormMob">숙직실 휴식 💤 · 3명</span>
           </span>
         </button>
@@ -2236,15 +2258,16 @@ html[data-mode="day"] .sw-night{ display:none; }
     dorm: {
       name: 'DORM · 숙직실', short: '숙직실', role: '야간 숙직 · 밤 시간 휴식',
       state: 'sleep', status: '밤 숙직 · 3명', tone: 'drowse',
-      note: '밤(23:00~07:00 KST)이나 밤 모드일 때 잠든 AI(뮤즈·ChatGPT·Claude)가 이곳 숙직실 침대에서 쉽니다. 낮에는 각자 책상에서 zzz — 밤 시간엔 숙직실 휴식 · 낮엔 책상 zzz.',
+      note: '밤(19:00~07:00 KST)이나 밤 미리보기일 때 잠든 AI(뮤즈·ChatGPT·Claude)가 이곳 숙직실 침대에서 쉽니다. 낮(07:00~19:00 KST)에는 각자 책상에서 zzz — 한국 시간에 맞춰 자동으로 바뀝니다.',
       quotaTitle: '숙직 규칙',
       quota: [
-        '밤 모드 — 자는 중인 AI는 숙직실 침대에서 💤 (뮤즈 · ChatGPT · Claude)',
-        '낮 모드 — 각자 방 책상에서 zzz, 숙직실은 빈 침대',
+        '자동(한국 시간) — 밤 19:00~07:00엔 자는 중인 AI가 숙직실 침대에서 💤 (뮤즈 · ChatGPT · Claude)',
+        '낮 07:00~19:00 — 각자 방 책상에서 zzz, 숙직실은 빈 침대',
         '자는 중(sleeping)인 AI만 표시 — 자리 비움(한도 소진)은 제외'
       ],
       recent: [],
       next: [
+        '19:00 — 숙직실 입실 (자는 AI)',
         '07:00 — 기상 후 각자 책상 복귀'
       ]
     }
@@ -3145,7 +3168,7 @@ html[data-mode="day"] .sw-night{ display:none; }
         }
       }
     }
-    /* ---- DORM · 숙직실: 밤 모드일 때 잠든 AI가 숙직실 휴식 ---- */
+    /* ---- DORM · 숙직실: 밤(자동 KST 19:00~07:00 또는 밤 미리보기)일 때 잠든 AI가 숙직실 휴식 ---- */
     const dormEl = document.querySelector('.station[data-station="dorm"]');
     if(dormEl){
       const sleepers = sleepersList();
@@ -3157,7 +3180,7 @@ html[data-mode="day"] .sw-night{ display:none; }
       }
       const chips = $('#dormChips');
       if(chips) chips.innerHTML = night ? sleepers.map(function(id){ return '<span class="sw-chip">' + pixelSVG(id) + esc(STATIONS[id].short) + ' 💤</span>'; }).join('') : '';
-      const dsk = night ? '밤(23:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz' : '낮엔 책상에서 zzz · 숙직실은 비움';
+      const dsk = night ? '밤(19:00~07:00)엔 숙직실 휴식 · 낮엔 책상 zzz' : '낮엔 책상에서 zzz · 숙직실은 비움';
       const names = sleepers.map(function(id){ return mname(id); }).join('·');
       const mob = night ? (sleepers.length ? (names + ' 숙직') : '밤 · 빈 침대') : '낮 · 빈 침대';
       const note = $('#dormNote'); if(note) note.textContent = dsk;
@@ -3608,16 +3631,101 @@ html[data-mode="day"] .sw-night{ display:none; }
     }
   }
 
-  /* ===== day / night ===== */
-  function setMode(mode){
-    document.documentElement.setAttribute('data-mode', mode);
+  /* ===== real-time KST clock & auto day/night ===== */
+  /* 실시간 한국 표준시(Asia/Seoul) — 시계 바늘·낮/밤·숙직실이 자동으로 따라갑니다.
+     낮: 07:00 <= KST < 19:00 · 밤: 19:00 <= KST || KST < 07:00
+     토글(3단계): 자동 → 지금과 반대 미리보기 → 나머지 미리보기 → 자동 */
+  const KST_TZ = 'Asia/Seoul';
+  const DAY_START_H = 7, NIGHT_START_H = 19;
+  let kstPartsFmt = null;
+  try{
+    kstPartsFmt = new Intl.DateTimeFormat('en-GB', { timeZone: KST_TZ, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }catch(e){ kstPartsFmt = null; }
+  let modePref = 'auto'; /* 'auto' | 'day' | 'night' */
+  function pad2(n){ n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
+  function kstNow(){
+    let h = 0, m = 0, s = 0;
+    if(kstPartsFmt){
+      try{
+        const parts = {};
+        kstPartsFmt.formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
+        h = parseInt(parts.hour, 10); m = parseInt(parts.minute, 10); s = parseInt(parts.second, 10);
+      }catch(e){ kstPartsFmt = null; }
+    }
+    if(!kstPartsFmt){
+      const d = new Date(Date.now() + 9 * 3600 * 1000); /* KST = UTC+9 (서머타임 없음) */
+      h = d.getUTCHours(); m = d.getUTCMinutes(); s = d.getUTCSeconds();
+    }
+    h = ((((h | 0) % 24) + 24) % 24); m = (((m | 0) % 60) + 60) % 60; s = (((s | 0) % 60) + 60) % 60;
+    return { h: h, m: m, s: s, text: pad2(h) + ':' + pad2(m) };
+  }
+  function naturalMode(t){ return (t.h >= DAY_START_H && t.h < NIGHT_START_H) ? 'day' : 'night'; }
+  function effectiveMode(t){ return modePref === 'auto' ? naturalMode(t) : modePref; }
+  function nextPref(t){
+    const nat = naturalMode(t);
+    const seq = nat === 'day' ? ['auto', 'night', 'day'] : ['auto', 'day', 'night'];
+    const i = seq.indexOf(modePref);
+    return seq[(i + 1) % seq.length];
+  }
+  function paintClock(t){
+    const clock = document.querySelector('.clock');
+    if(!clock) return;
+    const hd = clock.querySelector('.hour'), md = clock.querySelector('.min'), sd = clock.querySelector('.sec');
+    const hDeg = (((t.h % 12) + t.m / 60 + t.s / 3600) * 30).toFixed(2);
+    const mDeg = ((t.m + t.s / 60) * 6).toFixed(2);
+    if(hd) hd.style.transform = 'rotate(' + hDeg + 'deg)';
+    if(md) md.style.transform = 'rotate(' + mDeg + 'deg)';
+    if(sd) sd.style.transform = 'rotate(' + (t.s * 6) + 'deg)';
+    clock.setAttribute('data-kst', t.text);
+  }
+  function paintModeButton(t, eff){
     const btn = $('#btnMode');
-    const night = mode === 'night';
+    if(!btn) return;
+    const night = eff === 'night';
+    const next = nextPref(t);
+    const nextLabel = next === 'auto' ? '자동(실시간)' : (next === 'day' ? '낮 미리보기' : '밤 미리보기');
+    const label = modePref === 'auto' ? ('자동 · ' + t.text) : (modePref === 'day' ? '낮 미리보기' : '밤 미리보기');
+    const nowLabel = modePref === 'auto'
+      ? ('자동 모드 — 한국 시간 ' + t.text + ' ' + (night ? '밤' : '낮') + ' (07:00~19:00 낮)')
+      : ((modePref === 'day' ? '낮' : '밤') + ' 미리보기 중 — 실시간 자동 아님');
+    btn.classList.toggle('is-auto', modePref === 'auto');
     btn.setAttribute('aria-pressed', night ? 'true' : 'false');
-    btn.setAttribute('aria-label', night ? '밤 모드 켜짐 — 낮 모드로 바꾸기' : '낮 모드 켜짐 — 밤 모드로 바꾸기');
+    btn.setAttribute('aria-label', nowLabel + ' · 누르면 ' + nextLabel + '로 전환');
+    btn.setAttribute('title', nowLabel + ' · 누르면 ' + nextLabel + '로 전환');
     const txt = btn.querySelector('.mode-txt');
-    if(txt) txt.textContent = night ? '밤' : '낮';
-    renderSupport();
+    if(txt) txt.textContent = label;
+  }
+  function applyMode(t){
+    t = t || kstNow();
+    const eff = effectiveMode(t);
+    const html = document.documentElement;
+    const changed = html.getAttribute('data-mode') !== eff;
+    let prevLocs = null;
+    if(changed && statusBooted && walkMobile()){
+      prevLocs = {};
+      ['muse', 'codex', 'claude'].forEach(function(id){ prevLocs[id] = memberLocation(id); });
+    }
+    html.setAttribute('data-mode', eff);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', eff === 'day' ? '#120f1e' : '#0a0713');
+    paintModeButton(t, eff);
+    if(changed){
+      renderSupport();
+      if(prevLocs){
+        ['muse', 'codex', 'claude'].forEach(function(id){
+          const nl = memberLocation(id);
+          if(nl !== prevLocs[id]) planStateWalk(id, prevLocs[id], nl);
+        });
+      }
+    }
+    return eff;
+  }
+  function realtimeTick(){
+    const t = kstNow();
+    paintClock(t);
+    const eff = effectiveMode(t);
+    if(document.documentElement.getAttribute('data-mode') !== eff) applyMode(t);
+    else paintModeButton(t, eff);
   }
 
   /* ===== init ===== */
@@ -3628,9 +3736,14 @@ html[data-mode="day"] .sw-night{ display:none; }
     buildLights();
     buildShelf();
     buildChips();
-    setMode('night');
+    modePref = 'auto';
+    const firstKst = kstNow();
+    paintClock(firstKst);
+    applyMode(firstKst);
     renderMeeting();
     renderSupport();
+    window.setInterval(realtimeTick, 1000); /* 1초마다 시계 바늘 + 자동 낮/밤 재확인 */
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) realtimeTick(); });
 
     /* --u = 1% of stage width, keeps all em-based pixel art proportional */
     const stage = $('#stage');
@@ -3662,7 +3775,9 @@ html[data-mode="day"] .sw-night{ display:none; }
         return;
       }
       if(t.closest('#btnMode')){
-        setMode(document.documentElement.getAttribute('data-mode') === 'night' ? 'day' : 'night');
+        const nowKst = kstNow();
+        modePref = nextPref(nowKst);
+        applyMode(nowKst);
         return;
       }
       if(t.closest('#btnWb') || t.closest('#wbMini')){ openBoard('wb'); return; }
