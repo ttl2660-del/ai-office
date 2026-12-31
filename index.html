@@ -3035,10 +3035,11 @@ html[data-mode="day"] .sw-night{ display:none; }
     return out;
   }
   function sleepersList(){
-    /* DORM sleepers: sleeping members that are NOT hook-waiting in ON-CALL (뮤즈는 후크 대기 시 당직실) */
+    /* DORM sleepers: sleeping members that are NOT hook-waiting in ON-CALL (뮤즈는 후크 대기 시 당직실) and NOT seated in a meeting */
     const wait = oncallWaiting();
     return ['muse', 'codex', 'claude'].filter(function(id){
       if(!STATIONS[id] || STATIONS[id].state !== 'sleep') return false;
+      if(MEETING.active && MEETING.members.indexOf(id) >= 0) return false;
       return !wait.some(function(m){ return m.id === id; });
     });
   }
