@@ -753,8 +753,15 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .station[data-state="sleep"] .mug .steam{ display: none; }
 .station[data-state="sleep"] .stamp{ opacity: .5; }
 .station[data-state="sleep"] .desk{ filter: saturate(.88) brightness(.94); }
-.station[data-state="away"] .sprite-gone{ opacity: 0; visibility: hidden; animation: none; }
+.station[data-state="away"] .sprite-gone,
+.station[data-state="away"] .sprite-wrap:not(.sprite-chair){ opacity: 0; visibility: hidden; animation: none; }
 .station[data-state="away"] .sprite-chair{ display: block; }
+.station[data-state="away"] .zzz{ display: none; }
+/* live-state sprite posture: active/overworked → awake (no zzz), sleeping keeps doze */
+.station[data-state="active"] .sprite-doze{ animation: bob 3.4s ease-in-out infinite; transform: none; filter: drop-shadow(0 0.32em 0.32em rgba(0,0,0,.4)); }
+.station[data-state="active"] .zzz,
+.station[data-state="overworked"] .zzz{ display: none; }
+.station[data-state="overworked"] .sprite-doze{ transform: none; }
 .station[data-state="away"] .mon{ filter: saturate(.55) brightness(.7); }
 .station[data-state="away"] .lamp{ opacity: .5; }
 .station[data-state="away"] .lamp .glow{ animation: none; opacity: .26; }
@@ -1006,6 +1013,7 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .sw-chip svg{ width: 1.55em; height: 1.65em; display:block; }
 .sw-chip.hot{ color:#ffd08a; border-color: rgba(255,196,107,.6); }
 .sw-note{ font-size: 0.62em; line-height: 1.38; color:#e7dcef; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sw-note.mob{ display: none; }
 
 /* BREAK art: sofa + steaming coffee machine + cookie */
 .sw-sofa{ left:0.1em; bottom:0.18em; width:4.5em; height:2.2em; border-radius:0.4em 0.4em 0.25em 0.25em; background: linear-gradient(180deg,#b4576c 0%,#8d3f56 60%,#6d2c42 100%); border:0.14em solid #2b1120; box-shadow: inset 0 0.25em 0 rgba(255,215,225,.25), inset 0 -0.25em 0 rgba(0,0,0,.28); }
@@ -1559,6 +1567,7 @@ html[data-mode="day"] .sw-night{ display:none; }
             <span class="ceo-plant l" data-sprite="plant" aria-hidden="true"></span>
             <span class="ceo-plant r" data-sprite="plant" aria-hidden="true"></span>
             <span class="sprite-wrap" data-sprite="ceo" aria-hidden="true"></span>
+            <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
             <span class="sweat" aria-hidden="true"><i>💦</i><i>💦</i></span>
             <span class="desk desk-ceo" aria-hidden="true">
               <i class="lamp" style="left:.55em; top:-1.15em"><i class="glow"></i><i class="stem"></i><i class="shade"></i><i class="base"></i></i>
@@ -1609,6 +1618,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="scene">
             <span class="aura" aria-hidden="true"></span>
             <span class="sprite-wrap sprite-bob" data-sprite="puding" aria-hidden="true"></span>
+            <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
             <span class="sweat" aria-hidden="true"><i>💦</i><i>💦</i></span>
             <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i>
             <span class="desk desk-puding" aria-hidden="true">
@@ -1633,6 +1643,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="muse" aria-hidden="true"></span>
+            <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
             <span class="sweat" aria-hidden="true"><i>💦</i><i>💦</i></span>
             <span class="desk desk-muse" aria-hidden="true">
@@ -1682,6 +1693,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="codex" aria-hidden="true"></span>
+            <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
             <span class="sweat" aria-hidden="true"><i>💦</i><i>💦</i></span>
             <span class="desk desk-codex" aria-hidden="true">
@@ -1708,6 +1720,7 @@ html[data-mode="day"] .sw-night{ display:none; }
           <span class="meet-pill" aria-hidden="true"><i></i>회의실 참석 중</span>
           <span class="scene">
             <span class="sprite-wrap sprite-doze" data-sprite="claude" aria-hidden="true"></span>
+            <span class="sprite-wrap sprite-chair" data-sprite="chair" aria-hidden="true"></span>
             <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
             <span class="sweat" aria-hidden="true"><i>💦</i><i>💦</i></span>
             <span class="desk desk-claude" aria-hidden="true">
@@ -2291,7 +2304,7 @@ html[data-mode="day"] .sw-night{ display:none; }
     const scr = $('#mtScreenText');
     if(scr) scr.textContent = active ? (MEETING.topic || '회의 중') : MEETING_IDLE_SCREEN;
     const cap = $('#mtCaption');
-    if(cap) cap.textContent = active ? ((MEETING.topic ? MEETING.topic + ' · ' : '') + n + '명 참석') : MEETING_IDLE_CAPTION;
+    if(cap) cap.textContent = active ? (MEETING.topic || '회의 중') : MEETING_IDLE_CAPTION;
     st.setAttribute('aria-label', active
       ? ('대회의실 — MEETING — 회의 중 · ' + topic + ' · ' + n + '명 참석')
       : '대회의실 — MEETING — 빈 회의실 · 다음 회의 1/2 10:00 신년 회의');
