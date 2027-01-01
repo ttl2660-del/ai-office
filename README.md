@@ -19,6 +19,17 @@
 - 브라우저 콘솔에서 `window.__aiOfficeSetMeeting({active:true, topic:"…", members:["pudding","muse","codex"]})`, `window.__aiOfficeSetState(id, "overworked")`, `window.__aiOfficeSetRooms(…)`, `window.__aiOfficeSetMetrics(…)`, `window.__aiOfficeSetWhiteboard(…)` 로 미리보기 가능
 - `window.__aiOfficeWalkDemo()` (또는 대회의실 카드의 **🚶 회의 이동 데모 보기** 버튼) — 보행 애니메이션을 양방향으로 잠깐 재생한 뒤 원래 회의 상태로 되돌립니다. `__aiOfficeSetMeeting(cfg, {animate:true})` 로 첫 호출부터 애니메이션 강제 가능
 
+## 통합판 (2027-01-01 · 단일 화면 · `v2/` 정리)
+
+- 별도 `v2/` 대시보드와 중첩 iframe을 없애고 이 `index.html` 하나로 통합했습니다(같은 날 `v2/` 삭제). 기존 10방 픽셀 오피스 엔진(방 10개 · 대회의실 · 지원동 3실 · 보행 · KST 자동 낮/밤)은 그대로입니다.
+- **상단 대표 관제 KPI 4칸** — `status.json` 실데이터만 표시하고 값이 없으면 `—`: `결재 대기`(`stations.ceo.approvals_pending`) · `작업 중 AI`(`stations.*.state === 'working'` 개수) · `앱인토스 누적`(`metrics.total`, 있으면 `metrics.total_delta` 배지 `+14`) · `다음 일정`(`stations.ceo.milestones[0].short` + `label`). `지연 · 대기 · 트래커 완료`처럼 `status.json`에 없는 값은 계산해 넣지 않습니다(트래커는 노션 DB 영역).
+- **데이터 신선도 필** — `updated_at_kst` 기준 30분 이내면 초록(`실시간 연결`), 30분을 넘거나 요청이 실패하면 앰버(`지연` / `연결 실패`).
+- **5분 자동 갱신 + 수동 `↻ 새로고침`** — 주기 갱신은 텍스트·배지·상태 속성만 제자리에서 갱신하고 `#walkerLayer` · 방 SVG · 좌석은 다시 그리지 않습니다(보행·애니메이션 유지).
+- **하단 접기(`<details>`)** — 데스크톱은 열림, 모바일(≤959px, 390×844)은 기본 접힘.
+  - `👥 직원별 카드 (진행 · 최근 작업)` — `state` · `label` · `note` · `current_task` · `recent_items`(대표는 `approvals_pending`/`approval_items`/`milestones`). 상태 필터 `전체 / 작업 중 / 대기 / 자리 비움` + 카드·커밋 검색. 방 상세 드로어의 `👥 하단 직원 카드에서 보기`로 해당 카드로 이동합니다.
+  - `🕒 최근 GitHub 커밋 피드 (5건)` — `recent_commits` 5건(SHA · 시각 · 제목), `GitHub 공개 요약 기준` 라벨. `status.json`에서 온 문자열은 전부 `textContent`로만 렌더링합니다(HTML 주입 없음).
+- 외부 네트워크 요청 없음 — 같은 저장소의 `status.json`만 읽습니다. 콘솔에서 `window.__aiOfficeRefreshStatus()`(즉시 재요청), `window.__aiOfficeOpenCard(id)`(직원 카드 열기)로 확인할 수 있습니다.
+
 ## 이 저장소에 없는 것
 
 - 개인정보, 연락처, 계좌·토큰 같은 비밀값, 비공개 문서 본문은 **일절 담지 않습니다**.
