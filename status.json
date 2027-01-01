@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 09:43 KST",
-  "latest_commit": "0650486",
-  "latest_commit_message": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
+  "updated_at_kst": "2027-01-01 09:44 KST",
+  "latest_commit": "a5266be",
+  "latest_commit_message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)",
   "recent_commits": [
+    {
+      "sha": "a5266be",
+      "date": "2027-01-01T09:44:38+09:00",
+      "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
+    },
     {
       "sha": "0650486",
       "date": "2027-01-01T09:43:22+09:00",
@@ -22,11 +27,6 @@
       "sha": "69a7c0c",
       "date": "2027-01-01T08:49:15+09:00",
       "message": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가"
-    },
-    {
-      "sha": "2274dac",
-      "date": "2027-01-01T08:27:43+09:00",
-      "message": "[푸딩] 구버전 update-office-2.yml 제거 (update-office-2-2.yml 단일화)"
     }
   ],
   "stations": {
@@ -60,11 +60,16 @@
     "pudding": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 0650486 (09:43 KST)",
-      "last_commit_sha": "0650486",
-      "last_commit_msg": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
-      "last_commit_time": "01-01 09:43",
+      "note": "최근 커밋 a5266be (09:44 KST)",
+      "last_commit_sha": "a5266be",
+      "last_commit_msg": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)",
+      "last_commit_time": "01-01 09:44",
       "recent_items": [
+        {
+          "sha": "a5266be",
+          "time": "01-01 09:44",
+          "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
+        },
         {
           "sha": "0650486",
           "time": "01-01 09:43",
@@ -74,22 +79,17 @@
           "sha": "b81aaaa",
           "time": "01-01 09:37",
           "message": "[푸딩] AI 사무실 개선판 4종 비교·취합 업무지시 및 푸딩 제출안 (UI-OFFICE-MERGE-20270101-01)"
-        },
-        {
-          "sha": "69a7c0c",
-          "time": "01-01 08:49",
-          "message": "[푸딩] 미니앱 제작 도구에 HKUDS/Game-Anything 추가"
         }
       ],
-      "current_task": "AI사무실 4종비교 취합 업무지시",
-      "current_task_file": "[푸딩]_AI사무실_4종비교_취합_업무지시_20270101.md",
-      "current_task_status": "진행대기(뮤즈",
-      "current_task_time": "01-01 09:37"
+      "current_task": "AI사무실 4사합의안 교차검수요청",
+      "current_task_file": "[푸딩]_AI사무실_4사합의안_교차검수요청_20270101.md",
+      "current_task_status": "검수대기(뮤즈",
+      "current_task_time": "01-01 09:44"
     },
     "muse": {
-      "state": "sleeping",
-      "label": "자는 중",
-      "note": "15분 자동 훅 대기 중",
+      "state": "working",
+      "label": "작업 중",
+      "note": "담당: [푸딩]_AI사무실_4사합의안_교차검수요청_20270101",
       "last_commit_sha": "d663815",
       "last_commit_msg": "[뮤즈] 신년회의 리스크회피·대체후보 제출 (BIZ-RISK-20270102-01)",
       "last_commit_time": "01-01 07:35",
@@ -110,10 +110,10 @@
           "message": "[뮤즈] 2027년 새해 인사 20270101"
         }
       ],
-      "current_task": "AI사무실 4종비교 취합 업무지시",
-      "current_task_file": "[푸딩]_AI사무실_4종비교_취합_업무지시_20270101.md",
-      "current_task_status": "진행대기(뮤즈",
-      "current_task_time": "01-01 09:37"
+      "current_task": "AI사무실 4사합의안 교차검수요청",
+      "current_task_file": "[푸딩]_AI사무실_4사합의안_교차검수요청_20270101.md",
+      "current_task_status": "검수대기(뮤즈",
+      "current_task_time": "01-01 09:44"
     },
     "codex": {
       "state": "working",
@@ -194,9 +194,14 @@
     }
   },
   "meeting": {
-    "active": false,
-    "topic": "다음 회의: 1/2 10:00 신년 회의",
-    "members": []
+    "active": true,
+    "topic": "[푸딩]_AI사무실_4사합의안_교차검수요청_20270101",
+    "members": [
+      "claude",
+      "codex",
+      "muse",
+      "pudding"
+    ]
   },
   "metrics": {
     "source": "진행중/앱인토스/[푸딩]_출시현황판.md",
