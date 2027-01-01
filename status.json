@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 10:12 KST",
-  "latest_commit": "749b8ed",
-  "latest_commit_message": "[푸딩] AI 사무실 통합판 배포 완료(2d7c89d) · 먼저볼문서 AI 사무실 섹션 · 출시현황판 1/1 10:00 실측 28명 반영 (UI-OFFICE-MERGE-20270101-01)",
+  "updated_at_kst": "2027-01-01 10:34 KST",
+  "latest_commit": "4180591",
+  "latest_commit_message": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
   "recent_commits": [
+    {
+      "sha": "4180591",
+      "date": "2027-01-01T10:33:51+09:00",
+      "message": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)"
+    },
     {
       "sha": "749b8ed",
       "date": "2027-01-01T10:12:27+09:00",
@@ -22,11 +27,6 @@
       "sha": "a5266be",
       "date": "2027-01-01T09:44:38+09:00",
       "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
-    },
-    {
-      "sha": "0650486",
-      "date": "2027-01-01T09:43:22+09:00",
-      "message": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)"
     }
   ],
   "stations": {
@@ -60,11 +60,16 @@
     "pudding": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 749b8ed (10:12 KST)",
-      "last_commit_sha": "749b8ed",
-      "last_commit_msg": "[푸딩] AI 사무실 통합판 배포 완료(2d7c89d) · 먼저볼문서 AI 사무실 섹션 · 출시현황판 1/1 10:00 실측 28명 반영 (UI-OFFICE-MERGE-202701",
-      "last_commit_time": "01-01 10:12",
+      "note": "최근 커밋 4180591 (10:33 KST)",
+      "last_commit_sha": "4180591",
+      "last_commit_msg": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
+      "last_commit_time": "01-01 10:33",
       "recent_items": [
+        {
+          "sha": "4180591",
+          "time": "01-01 10:33",
+          "message": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)"
+        },
         {
           "sha": "749b8ed",
           "time": "01-01 10:12",
@@ -74,11 +79,6 @@
           "sha": "a5266be",
           "time": "01-01 09:44",
           "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
-        },
-        {
-          "sha": "0650486",
-          "time": "01-01 09:43",
-          "message": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)"
         }
       ],
       "current_task": "출시현황판",
