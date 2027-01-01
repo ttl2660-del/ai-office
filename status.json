@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 13:42 KST",
+  "updated_at_kst": "2027-01-01 13:44 KST",
   "latest_commit": "dc0a11c",
   "latest_commit_message": "Merge branch 'origin/main' into master",
   "recent_commits": [
@@ -59,8 +59,8 @@
     },
     "pudding": {
       "state": "away",
-      "label": "자리 비움 · 한도 소진",
-      "note": "한도 소진으로 멈춤 · 뮤즈가 임시 총괄 대행 중",
+      "label": "자리 비움",
+      "note": "한도 소진 · 뮤즈가 임시 총괄 대행 중",
       "last_commit_sha": "4180591",
       "last_commit_msg": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
       "last_commit_time": "01-01 10:33",
@@ -118,7 +118,7 @@
     "codex": {
       "state": "sleeping",
       "label": "자는 중",
-      "note": "독립 검수·개발 대기",
+      "note": "맡은 업무 없음 · 독립 검수·개발 대기",
       "last_commit_sha": "e93e2c1",
       "last_commit_msg": "Submit ChatGPT AI office agreement cross-review",
       "last_commit_time": "01-01 09:45",
@@ -146,8 +146,8 @@
     },
     "claude": {
       "state": "away",
-      "label": "자리 비움 · 한도 소진",
-      "note": "한도 소진으로 멈춤 · 1/5 Pro 전환 합류 예정",
+      "label": "자리 비움",
+      "note": "한도 소진 · 1/5 Pro 전환 합류 예정",
       "last_commit_sha": "0650486",
       "last_commit_msg": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
       "last_commit_time": "01-01 09:43",
