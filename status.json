@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 15:34 KST",
+  "updated_at_kst": "2027-01-01 16:47 KST",
   "latest_commit": "be127b9",
   "latest_commit_message": "vault backup: 2027-01-01 15:34:30",
   "recent_commits": [
@@ -58,9 +58,9 @@
       ]
     },
     "pudding": {
-      "state": "away",
-      "label": "자리 비움",
-      "note": "한도 소진 · 뮤즈가 임시 총괄 대행 중",
+      "state": "working",
+      "label": "작업 중 · 총괄 PM",
+      "note": "16:42 업무 복귀 · 임시 총괄 인수인계 진행",
       "last_commit_sha": "4180591",
       "last_commit_msg": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
       "last_commit_time": "01-01 10:33",
@@ -87,9 +87,9 @@
       "current_task_time": "01-01 10:12"
     },
     "muse": {
-      "state": "working",
-      "label": "작업 중 · 임시 총괄",
-      "note": "푸딩 한도 소진으로 임시 총괄 대행 중",
+      "state": "sleeping",
+      "label": "자는 중",
+      "note": "임시 총괄 종료 · 인수인계 회신 대기",
       "last_commit_sha": "daf7d8b",
       "last_commit_msg": "[뮤즈] 임시 총괄 · AI 사무실 갱신 기록 (2027-01-01)",
       "last_commit_time": "01-01 13:44",
