@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 13:36 KST",
+  "updated_at_kst": "2027-01-01 13:40 KST",
   "latest_commit": "dc0a11c",
   "latest_commit_message": "Merge branch 'origin/main' into master",
   "recent_commits": [
@@ -145,9 +145,9 @@
       "current_task_time": "12-31 22:07"
     },
     "claude": {
-      "state": "sleeping",
-      "label": "자는 중 · 1/5 대기",
-      "note": "1/5 Pro 전환 합류 예정",
+      "state": "away",
+      "label": "한도 소진 · 휴식",
+      "note": "한도 소진으로 멈춤 · 1/5 Pro 전환 합류 예정",
       "last_commit_sha": "0650486",
       "last_commit_msg": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
       "last_commit_time": "01-01 09:43",
