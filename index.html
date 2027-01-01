@@ -859,6 +859,9 @@ html[data-mode="day"] .station{ filter: brightness(1.09) saturate(1.04); }
 .tone-away{ --tf:#bcc4d6; --tb: rgba(184,194,214,.1); --tl: rgba(184,194,214,.42); }
 .tone-warn{ --tf:#ffcf5c; --tb: rgba(255,190,80,.16); --tl: rgba(255,190,80,.62); }
 .tone-meet{ --tf:#8fe9ff; --tb: rgba(111,199,255,.18); --tl: rgba(127,227,255,.68); }
+.tone-overtime{ --tf:#ffdca3; --tb: rgba(160,110,255,.22); --tl: rgba(255,196,107,.65); }
+.badge.tone-overtime{ background: linear-gradient(90deg, rgba(44,26,12,.86), rgba(34,22,66,.88)); }
+.chip .chip-ot{ font-size:10px; font-weight:800; color:#ffe1a8; background: rgba(183,148,255,.2); border:1px solid rgba(255,196,107,.55); border-radius:999px; padding:1px 5px 1.5px; white-space:nowrap; }
 
 /* ---------- meeting attendance: a member temporarily vacates their own room ---------- */
 .station[data-meet="in"] .sprite-bob,
@@ -1641,6 +1644,7 @@ html[data-mode="day"] .sw-night{ display:none; }
 .ac-badge.tone-drowse{ color:#cbb8ff; border-color: rgba(183,148,255,.45); background: rgba(183,148,255,.12); }
 .ac-badge.tone-away{ color:#b6a8c8; border-color: var(--line); background: rgba(255,255,255,.05); }
 .ac-badge.tone-warn{ color:#ffd0a1; border-color: rgba(255,196,107,.55); background: rgba(255,196,107,.14); }
+.ac-badge.tone-overtime{ color:#ffe1a8; border-color: rgba(183,148,255,.6); background: linear-gradient(90deg, rgba(255,196,107,.16), rgba(183,148,255,.18)); }
 .agent-card[open]{ border-color: rgba(255,209,102,.34); background: rgba(255,255,255,.05); }
 .ac-body{ padding: 2px 11px 11px; display:flex; flex-direction:column; gap:8px; }
 .ac-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 10px; }
@@ -2215,7 +2219,7 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     notion: 'https://app.notion.com/p/1-AI-4475d139adf48177bcc3cb7c086944a2',
     github: 'https://github.com/ttl2660-del/brain'
   };
-  const TONES = ['tone-gold', 'tone-mint', 'tone-amber', 'tone-red', 'tone-blue', 'tone-purple', 'tone-drowse', 'tone-away', 'tone-warn', 'tone-meet'];
+  const TONES = ['tone-gold', 'tone-mint', 'tone-amber', 'tone-red', 'tone-blue', 'tone-purple', 'tone-drowse', 'tone-away', 'tone-warn', 'tone-meet', 'tone-overtime'];
   /* reusable status semantics — status.json may carry stations[id].state = working | sleeping | overworked | away */
   const STATE_STYLE = {
     active: { state: 'active', tone: 'mint', label: '운영중' },
@@ -3205,7 +3209,7 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     if(MEETING.active && MEETING.members.indexOf(id) >= 0) return 'meeting';
     if(s.state === 'overworked') return 'break';
     const watcher = (ROOMS.oncall || []).some(function(m){ return m.id === id; });
-    if(watcher && (s.state === 'sleep' || s.state === 'rest')) return 'oncall';
+    if(isNight() && watcher && (s.state === 'sleep' || s.state === 'rest')) return 'oncall';
     if(isNight() && s.state === 'sleep' && ['muse', 'codex', 'claude'].indexOf(id) >= 0) return 'dorm';
     return 'room';
   }
@@ -3281,9 +3285,10 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     });
   }
   function isNight(){ return document.documentElement.getAttribute('data-mode') !== 'day'; }
-  /* ON-CALL: only hook-waiting watch members (푸딩 10분 · 뮤즈 15분).
-     working (recent hook/commit) · overworked · away · 회의실 참석 → not in ON-CALL (back at own desk = 업무 복귀). */
+  /* ON-CALL: 야간(19:00~07:00 KST 또는 밤 미리보기) 전용 — 훅 대기 중인 푸딩(10분)·뮤즈(15분)만 착석.
+     주간(07:00~19:00)엔 아무도 들어오지 않음(각자 책상에서 zzz) · working · overworked · away · 회의실 참석 → not in ON-CALL. */
   function oncallWaiting(){
+    if(!isNight()) return [];
     const list = ROOMS.oncall || [];
     return list.filter(function(m){
       const s = STATIONS[m.id];
@@ -3349,10 +3354,11 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
       STATIONS.break.status = has ? ('쿨다운 · ' + ow.length + '명') : '여유';
       STATIONS.break.tone = has ? 'warn' : 'amber';
     }
-    /* ---- ON-CALL · 당직실: 후크 대기 중인 AI만 착석, 최근 커밋으로 업무 중이면 자기 책상 복귀 ---- */
+    /* ---- ON-CALL · 당직실: 야간 전용 — 밤에만 후크 대기 AI(푸딩·뮤즈) 착석, 주간엔 비움(각자 책상 zzz) ---- */
     const onEl = document.querySelector('.station[data-station="oncall"]');
     if(onEl){
       const list = ROOMS.oncall || [];
+      const nightNow = isNight();
       const wait = oncallWaiting();
       const back = list.filter(function(m){ return wait.indexOf(m) < 0; });
       const backTxt = back.map(function(m){
@@ -3363,11 +3369,14 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
       if(chips) chips.innerHTML = wait.map(function(m){ return '<span class="sw-chip">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + esc(m.label) + '</span>'; }).join('');
       const badge = $('#oncallBadge');
       if(badge){
-        badge.className = 'badge st-badge ' + (wait.length ? 'tone-blue' : 'tone-mint');
-        badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중');
+        badge.className = 'badge st-badge ' + (!nightNow ? 'tone-away' : (wait.length ? 'tone-blue' : 'tone-mint'));
+        badge.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(!nightNow ? '주간 · 비움' : (wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중'));
       }
       let dsk, mob;
-      if(wait.length){
+      if(!nightNow){
+        dsk = '주간 · 당직 대기 없음 — 야간(19:00~07:00) 운영';
+        mob = '주간 · 비움 · 야간(19:00~07:00) 운영';
+      } else if(wait.length){
         dsk = '후크 대기 — ' + wait.map(function(m){ return m.detail || m.label; }).join(' · ') + (backTxt.length ? (' · 업무 복귀: ' + backTxt.join('·')) : '');
         mob = wait.map(function(m){ return m.label; }).join(' · ') + (backTxt.length ? (' · ' + backTxt.join('·') + ' 복귀') : '');
       } else {
@@ -3378,11 +3387,13 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
       const mnote = $('#oncallMob'); if(mnote) mnote.textContent = mob;
       onEl.setAttribute('title', dsk);
       onEl.setAttribute('aria-label', '당직실 — ON-CALL — ' + dsk);
-      STATIONS.oncall.status = wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중';
-      STATIONS.oncall.tone = wait.length ? 'blue' : 'mint';
+      STATIONS.oncall.status = !nightNow ? '주간 · 비움' : (wait.length ? ('당직 ' + wait.length) : '당직 0 · 전원 업무 중');
+      STATIONS.oncall.tone = !nightNow ? 'away' : (wait.length ? 'blue' : 'mint');
       const oStage = $('#oncallMobStage');
       if(oStage){
-        if(wait.length === 1){
+        if(!nightNow){
+          oStage.innerHTML = '<span class="swm"><i class="swm-glyph swm-beacon"></i><span class="swm-tx dim">주간 · 비움</span></span>';
+        } else if(wait.length === 1){
           const m = wait[0];
           oStage.innerHTML = '<span class="swm"><span class="swm-sp">' + (PIXELS[m.id] ? pixelSVG(m.id) : '') + '</span><span class="swm-tx">' + esc(m.label) + '</span></span>';
         } else if(wait.length > 1){
@@ -3567,6 +3578,9 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
           })
         : '<p class="dr-empty">지금 쿨다운 중인 AI 없음 — 커피☕와 쿠키🍪는 그대로</p>') + '</section>';
     } else if(id === 'oncall'){
+      if(!isNight()){
+        extra = '<section class="sec"><h3>지금 당직 중 (후크 대기)</h3><p class="dr-empty">주간 · 당직 대기 없음 — 야간(19:00~07:00)에만 후크 대기 AI가 당직실에 들어옵니다. 낮에는 푸딩·뮤즈 모두 각자 책상에서 zzz</p></section>';
+      } else {
       const list = ROOMS.oncall || [];
       const wait = oncallWaiting();
       const back = list.filter(function(m){ return wait.indexOf(m) < 0; });
@@ -3578,6 +3592,7 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
         (back.length ? '<section class="sec"><h3>업무 복귀 (자기 책상)</h3><ul class="dr-list quota">' + back.map(function(m){
             return '<li><b>' + esc(mname(m.id)) + '</b> — 최근 커밋으로 업무 중 · 당직실 비움</li>';
           }).join('') + '</ul></section>' : '');
+      }
     } else if(id === 'dorm'){
       const night = isNight();
       const sleepers = sleepersList();
@@ -3614,8 +3629,12 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     const prevState = s.state;
     const prevLoc = memberLocation(sid);
     s.state = st.state;
-    s.tone = st.tone;
-    s.status = (extra && extra.label) ? String(extra.label) : st.label;
+    s._baseTone = st.tone;
+    s._baseStatus = (extra && extra.label) ? String(extra.label) : st.label;
+    s.tone = s._baseTone;
+    s.status = s._baseStatus;
+    /* 밤(19:00~07:00 KST 또는 밤 미리보기)에 working인 AI는 '🌙 야근 중' 배지 */
+    if(s.state === 'active' && isNight()){ s.tone = 'overtime'; s.status = '🌙 야근 중'; }
     if(extra && extra.note) s.note = String(extra.note);
     /* optional live member-detail fields from status.json (zero PII: task titles + commit metadata only) */
     if(extra && typeof extra === 'object'){
@@ -3641,9 +3660,9 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
       if(el.getAttribute('data-state') !== st.state) el.setAttribute('data-state', st.state);
       const b = el.querySelector('.st-badge');
       if(b){
-        const bSig = st.tone + '|' + s.status;
+        const bSig = s.tone + '|' + s.status;
         if(b.getAttribute('data-sig') !== bSig){
-          b.className = 'badge st-badge tone-' + st.tone;
+          b.className = 'badge st-badge tone-' + s.tone;
           b.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(s.status);
           b.setAttribute('data-sig', bSig);
         }
@@ -3655,10 +3674,11 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     }
     const chip = document.querySelector('.chip[data-station="' + sid + '"]');
     if(chip){
-      const chipCls = 'chip tone-' + st.tone;
+      const chipCls = 'chip tone-' + s.tone;
       if(chip.className !== chipCls) chip.className = chipCls;
       if(chip.getAttribute('data-state') !== st.state) chip.setAttribute('data-state', st.state);
     }
+    paintChipOvertime(sid);
     renderSupport();
     if(drawerId === sid && drawer.classList.contains('open')) renderDrawer(sid);
     /* mobile: state changes animate a mini walker along the center hallway (room ↔ BREAK / DORM / ON-CALL) */
@@ -3874,6 +3894,46 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     }
   }
 
+  /* ===== 야간 야근 표시: 밤에 working인 AI는 배지·모바일 미니 칩·드로어에 '🌙 야근 중' ===== */
+  function paintChipOvertime(id){
+    const s = STATIONS[id];
+    const chip = document.querySelector('.chip[data-station="' + id + '"]');
+    if(!s || !chip) return;
+    const want = s.state === 'active' && isNight();
+    const tg = chip.querySelector('.chip-ot');
+    if(want && !tg){
+      const sp = document.createElement('span');
+      sp.className = 'chip-ot';
+      sp.textContent = '🌙 야근 중';
+      chip.appendChild(sp);
+    } else if(!want && tg){ tg.remove(); }
+  }
+  function refreshOvertimeLabels(){
+    MEMBER_IDS.forEach(function(id){
+      const s = STATIONS[id];
+      if(!s || s._baseStatus === undefined) return;
+      const ot = (s.state === 'active' && isNight());
+      const nt = ot ? 'overtime' : s._baseTone;
+      const ns = ot ? '🌙 야근 중' : s._baseStatus;
+      if(s.tone === nt && s.status === ns){ paintChipOvertime(id); return; }
+      s.tone = nt; s.status = ns;
+      const el = document.querySelector('.station[data-station="' + id + '"]');
+      if(el){
+        const b = el.querySelector('.st-badge');
+        if(b){
+          b.className = 'badge st-badge tone-' + s.tone;
+          b.innerHTML = '<i class="dot" aria-hidden="true"></i>' + esc(s.status);
+          b.setAttribute('data-sig', s.tone + '|' + s.status);
+        }
+        el.setAttribute('aria-label', s.name + ' — ' + s.role + ' — 상태 ' + s.status);
+      }
+      const chip = document.querySelector('.chip[data-station="' + id + '"]');
+      if(chip) chip.className = 'chip tone-' + s.tone;
+      paintChipOvertime(id);
+      if(drawerId === id && drawer.classList.contains('open')) renderDrawer(id);
+    });
+  }
+
   /* ===== real-time KST clock & auto day/night ===== */
   /* 실시간 한국 표준시(Asia/Seoul) — 시계 바늘·낮/밤·숙직실이 자동으로 따라갑니다.
      낮: 07:00 <= KST < 19:00 · 밤: 19:00 <= KST || KST < 07:00
@@ -3953,6 +4013,7 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     if(meta) meta.setAttribute('content', eff === 'day' ? '#120f1e' : '#0a0713');
     paintModeButton(t, eff);
     if(changed){
+      refreshOvertimeLabels();
       renderSupport();
       if(prevLocs){
         ['muse', 'codex', 'claude'].forEach(function(id){
@@ -4209,7 +4270,9 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
   /* ================= 직원별 카드 · 최근 GitHub 커밋 피드 ================= */
   function stateInfo(raw){
     switch(String(raw || '').toLowerCase()){
-      case 'working':    return { group: 'working', tone: 'mint',   label: '작업 중' };
+      case 'working':    return (document.documentElement.getAttribute('data-mode') === 'day')
+        ? { group: 'working', tone: 'mint',   label: '작업 중' }
+        : { group: 'working', tone: 'overtime', label: '🌙 야근 중' };
       case 'overworked': return { group: 'working', tone: 'warn',   label: '과로 주의 · 80%+' };
       case 'sleeping':   return { group: 'waiting', tone: 'drowse', label: '대기 · 자는 중' };
       case 'rest':       return { group: 'waiting', tone: 'gold',   label: '휴식' };
@@ -4244,6 +4307,7 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     var meta = AGENT_META[id] || { name: id, role: '', icon: '🤖' };
     var info = stateInfo(v.state);
     var label = v.label ? String(v.label) : info.label;
+    if(String(v.state || '').toLowerCase() === 'working' && document.documentElement.getAttribute('data-mode') !== 'day') label = '🌙 야근 중';
 
     var card = document.createElement('details');
     card.className = 'agent-card';
@@ -4593,6 +4657,15 @@ a.ac-sha:hover{ background: rgba(255,209,102,.24); }
     renderUnavailable('status.json을 불러오는 중…');
     paintKpi(null);
     paintFresh();
+
+    /* 낮/밤(data-mode) 전환 시 직원 카드 상태 배지도 즉시 다시 그린다 (밤 = '🌙 야근 중') */
+    if(window.MutationObserver){
+      new MutationObserver(function(){
+        if(!RAW) return;
+        deckSig = '';
+        renderDeck();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+    }
 
     var chips = document.querySelectorAll('#filterChips .fchip');
     Array.prototype.forEach.call(chips, function(b){
