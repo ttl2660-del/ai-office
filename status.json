@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-01 13:44 KST",
+  "updated_at_kst": "2027-01-01 14:14 KST",
   "latest_commit": "daf7d8b",
   "latest_commit_message": "[뮤즈] 임시 총괄 · AI 사무실 갱신 기록 (2027-01-01)",
   "recent_commits": [
@@ -59,8 +59,8 @@
     },
     "pudding": {
       "state": "away",
-      "label": "자리 비움",
-      "note": "한도 소진 · 뮤즈가 임시 총괄 대행 중",
+      "label": "자리 비움 · 1/2 04:00 복귀",
+      "note": "한도 소진 · 1/2 04:00 복귀 · 뮤즈 임시 총괄",
       "last_commit_sha": "4180591",
       "last_commit_msg": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
       "last_commit_time": "01-01 10:33",
@@ -146,8 +146,8 @@
     },
     "claude": {
       "state": "sleeping",
-      "label": "자는 중 · 무료, GitHub 접근 불가",
-      "note": "14:00 복귀 · 무료 요금제라 GitHub 접근 불가 · 1/5 Pro 전환 합류 예정",
+      "label": "자는 중 · 1/5 Pro 복귀",
+      "note": "14:00 복귀 · 무료, GitHub 접근 불가 · 맡은 업무 없음",
       "last_commit_sha": "0650486",
       "last_commit_msg": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
       "last_commit_time": "01-01 09:43",
