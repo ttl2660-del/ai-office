@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-02 10:10 KST",
-  "latest_commit": "7234054",
-  "latest_commit_message": "시장조사: 신년 트렌드 키워드 회의 취합(안건 1·2·5대 심의) 추가",
+  "updated_at_kst": "2027-01-02 10:14 KST",
+  "latest_commit": "bdcda04",
+  "latest_commit_message": "docs: add 3-party new year business cross-review",
   "recent_commits": [
+    {
+      "sha": "bdcda04",
+      "date": "2027-01-02T10:14:31+09:00",
+      "message": "docs: add 3-party new year business cross-review"
+    },
     {
       "sha": "7234054",
       "date": "2027-01-02T10:02:03+09:00",
@@ -22,17 +27,12 @@
       "sha": "7d52f9f",
       "date": "2027-01-01T15:33:26+09:00",
       "message": "vault backup: 2027-01-01 15:33:26"
-    },
-    {
-      "sha": "daf7d8b",
-      "date": "2027-01-01T13:44:17+09:00",
-      "message": "[뮤즈] 임시 총괄 · AI 사무실 갱신 기록 (2027-01-01)"
     }
   ],
   "stations": {
     "ceo": {
-      "state": "working",
-      "label": "회의 주재 중",
+      "state": "rest",
+      "label": "결재 0 · 휴식",
       "note": "1/2 신년 회의 · 1/5 결제 · 1/7 게시",
       "approvals_pending": 0,
       "approval_items": [],
@@ -139,10 +139,10 @@
           "message": "[ChatGPT] 신년회의 리스크 회피 및 대체 후보 제출 (BIZ-RISK-20270102-01)"
         }
       ],
-      "current_task": "4AI 임시역할배정표 검수",
-      "current_task_file": "[ChatGPT]_4AI_임시역할배정표_검수_20261231.md",
+      "current_task": "3사 신년회의 사업화 교차검수",
+      "current_task_file": "[ChatGPT]_3사_신년회의_사업화_교차검수_20270102.md",
       "current_task_status": "",
-      "current_task_time": "12-31 22:07"
+      "current_task_time": "01-02 10:14"
     },
     "claude": {
       "state": "sleeping",
@@ -194,15 +194,9 @@
     }
   },
   "meeting": {
-    "active": true,
-    "topic": "1/2 신년 트렌드 키워드 회의",
-    "members": [
-      "ceo",
-      "pudding",
-      "muse",
-      "codex",
-      "claude"
-    ]
+    "active": false,
+    "topic": "다음 회의: 1/2 10:00 신년 회의",
+    "members": []
   },
   "metrics": {
     "source": "진행중/앱인토스/[푸딩]_출시현황판.md",
