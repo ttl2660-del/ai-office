@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-02 16:12 KST",
-  "latest_commit": "2117bc6",
-  "latest_commit_message": "[뮤즈] 신규 사업아이템 3개 탐색 (BIZ-NEW-20270102-01)",
+  "updated_at_kst": "2027-01-02 16:19 KST",
+  "latest_commit": "c20e0ca",
+  "latest_commit_message": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-20270102-01)",
   "recent_commits": [
+    {
+      "sha": "c20e0ca",
+      "date": "2027-01-02T16:19:30+09:00",
+      "message": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-20270102-01)"
+    },
     {
       "sha": "2117bc6",
       "date": "2027-01-02T16:11:50+09:00",
@@ -22,11 +27,6 @@
       "sha": "9bf690c",
       "date": "2027-01-02T15:32:02+09:00",
       "message": "[푸딩] #2 배달 실수익 진단팩 DROP 확정·3사 실질 시장조사 취합 (MKT-REAL-20270102-01)"
-    },
-    {
-      "sha": "f6f4b26",
-      "date": "2027-01-02T15:29:42+09:00",
-      "message": "[뮤즈] 실질 시장조사 MKT-REAL-20270102-01 판정 PIVOT"
     }
   ],
   "stations": {
@@ -55,12 +55,17 @@
     },
     "pudding": {
       "state": "working",
-      "label": "운영중",
-      "note": "상시 감시(10분) · 노션/Actions 관리",
-      "last_commit_sha": "69ea649",
-      "last_commit_msg": "[푸딩] 신규 사업아이템·진행방법 탐색 지시 (BIZ-NEW-20270102-01)",
-      "last_commit_time": "01-02 15:45",
+      "label": "작업 중",
+      "note": "최근 커밋 c20e0ca (16:19 KST)",
+      "last_commit_sha": "c20e0ca",
+      "last_commit_msg": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-20270102-01)",
+      "last_commit_time": "01-02 16:19",
       "recent_items": [
+        {
+          "sha": "c20e0ca",
+          "time": "01-02 16:19",
+          "message": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-202"
+        },
         {
           "sha": "69ea649",
           "time": "01-02 15:45",
@@ -70,11 +75,6 @@
           "sha": "9bf690c",
           "time": "01-02 15:32",
           "message": "[푸딩] #2 배달 실수익 진단팩 DROP 확정·3사 실질 시장조사 취합 (MKT-REAL-20270102-01)"
-        },
-        {
-          "sha": "7162518",
-          "time": "01-02 13:06",
-          "message": "[푸딩] 실질 시장조사 업무지시 (MKT-REAL-20270102-01, #2 배달 실수익 진단)"
         }
       ],
       "current_task": "신년회의 4사교차검수 최종취합",
