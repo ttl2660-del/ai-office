@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-02 10:02 KST",
+  "updated_at_kst": "2027-01-02 10:10 KST",
   "latest_commit": "7234054",
   "latest_commit_message": "시장조사: 신년 트렌드 키워드 회의 취합(안건 1·2·5대 심의) 추가",
   "recent_commits": [
@@ -31,8 +31,8 @@
   ],
   "stations": {
     "ceo": {
-      "state": "rest",
-      "label": "결재 0 · 휴식",
+      "state": "working",
+      "label": "회의 주재 중",
       "note": "1/2 신년 회의 · 1/5 결제 · 1/7 게시",
       "approvals_pending": 0,
       "approval_items": [],
@@ -194,9 +194,15 @@
     }
   },
   "meeting": {
-    "active": false,
-    "topic": "다음 회의: 1/2 10:00 신년 회의",
-    "members": []
+    "active": true,
+    "topic": "1/2 신년 트렌드 키워드 회의",
+    "members": [
+      "ceo",
+      "pudding",
+      "muse",
+      "codex",
+      "claude"
+    ]
   },
   "metrics": {
     "source": "진행중/앱인토스/[푸딩]_출시현황판.md",
