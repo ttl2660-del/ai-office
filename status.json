@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-02 16:20 KST",
-  "latest_commit": "33d6a4f",
-  "latest_commit_message": "[ChatGPT] 크몽 엑셀 더미 포트폴리오 샘플 3종 설계",
+  "updated_at_kst": "2027-01-02 16:30 KST",
+  "latest_commit": "f131122",
+  "latest_commit_message": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)",
   "recent_commits": [
+    {
+      "sha": "f131122",
+      "date": "2027-01-02T16:30:43+09:00",
+      "message": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)"
+    },
     {
       "sha": "33d6a4f",
       "date": "2027-01-02T16:20:00+09:00",
@@ -22,11 +27,6 @@
       "sha": "052de36",
       "date": "2027-01-02T15:45:39+09:00",
       "message": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)"
-    },
-    {
-      "sha": "69ea649",
-      "date": "2027-01-02T15:45:05+09:00",
-      "message": "[푸딩] 신규 사업아이템·진행방법 탐색 지시 (BIZ-NEW-20270102-01)"
     }
   ],
   "stations": {
@@ -85,11 +85,16 @@
     "muse": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 2117bc6 (16:11 KST)",
-      "last_commit_sha": "2117bc6",
-      "last_commit_msg": "[뮤즈] 신규 사업아이템 3개 탐색 (BIZ-NEW-20270102-01)",
-      "last_commit_time": "01-02 16:11",
+      "note": "최근 커밋 f131122 (16:30 KST)",
+      "last_commit_sha": "f131122",
+      "last_commit_msg": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)",
+      "last_commit_time": "01-02 16:30",
       "recent_items": [
+        {
+          "sha": "f131122",
+          "time": "01-02 16:30",
+          "message": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)"
+        },
         {
           "sha": "2117bc6",
           "time": "01-02 16:11",
@@ -99,11 +104,6 @@
           "sha": "f6f4b26",
           "time": "01-02 15:29",
           "message": "[뮤즈] 실질 시장조사 MKT-REAL-20270102-01 판정 PIVOT"
-        },
-        {
-          "sha": "e9c6ae6",
-          "time": "01-02 12:38",
-          "message": "[뮤즈] 신년 회의 교차 검수 제출 20270102 (BIZ-XREV-20270102-01)"
         }
       ],
       "current_task": "임시총괄 AI사무실 갱신",
