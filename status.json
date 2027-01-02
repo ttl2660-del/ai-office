@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-01 16:47 KST",
-  "latest_commit": "be127b9",
-  "latest_commit_message": "vault backup: 2027-01-01 15:34:30",
+  "updated_at_kst": "2027-01-02 10:02 KST",
+  "latest_commit": "7234054",
+  "latest_commit_message": "시장조사: 신년 트렌드 키워드 회의 취합(안건 1·2·5대 심의) 추가",
   "recent_commits": [
+    {
+      "sha": "7234054",
+      "date": "2027-01-02T10:02:03+09:00",
+      "message": "시장조사: 신년 트렌드 키워드 회의 취합(안건 1·2·5대 심의) 추가"
+    },
     {
       "sha": "be127b9",
       "date": "2027-01-01T15:34:30+09:00",
@@ -22,11 +27,6 @@
       "sha": "daf7d8b",
       "date": "2027-01-01T13:44:17+09:00",
       "message": "[뮤즈] 임시 총괄 · AI 사무실 갱신 기록 (2027-01-01)"
-    },
-    {
-      "sha": "dc0a11c",
-      "date": "2027-01-01T10:38:51+09:00",
-      "message": "Merge branch 'origin/main' into master"
     }
   ],
   "stations": {
@@ -59,8 +59,8 @@
     },
     "pudding": {
       "state": "working",
-      "label": "작업 중 · 총괄 PM",
-      "note": "16:42 업무 복귀 · 임시 총괄 인수인계 진행",
+      "label": "운영중",
+      "note": "상시 감시(10분) · 노션/Actions 관리",
       "last_commit_sha": "4180591",
       "last_commit_msg": "[푸딩] brain 일회성 기록 자동 정리 (2027-01-01, 9건)",
       "last_commit_time": "01-01 10:33",
@@ -81,15 +81,15 @@
           "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
         }
       ],
-      "current_task": "출시현황판",
-      "current_task_file": "[푸딩]_출시현황판.md",
+      "current_task": "신년트렌드 회의취합",
+      "current_task_file": "[푸딩]_신년트렌드_회의취합.md",
       "current_task_status": "",
-      "current_task_time": "01-01 10:12"
+      "current_task_time": "01-02 10:02"
     },
     "muse": {
       "state": "sleeping",
       "label": "자는 중",
-      "note": "임시 총괄 종료 · 인수인계 회신 대기",
+      "note": "15분 자동 훅 대기 중",
       "last_commit_sha": "daf7d8b",
       "last_commit_msg": "[뮤즈] 임시 총괄 · AI 사무실 갱신 기록 (2027-01-01)",
       "last_commit_time": "01-01 13:44",
@@ -146,8 +146,8 @@
     },
     "claude": {
       "state": "sleeping",
-      "label": "자는 중 · 무료, GitHub 접근 불가",
-      "note": "14:00 복귀 · 무료 요금제라 GitHub 접근 불가 · 1/5 Pro 전환 합류 예정",
+      "label": "자는 중 · 1/5 대기",
+      "note": "1/5 Pro 전환 합류 예정",
       "last_commit_sha": "0650486",
       "last_commit_msg": "[Claude] AI 사무실 개선판 4종 비교·취합 제출 (푸딩 대리 업로드, UI-OFFICE-MERGE-20270101-01)",
       "last_commit_time": "01-01 09:43",
