@@ -1,8 +1,13 @@
 {
-  "updated_at_kst": "2027-01-02 12:38 KST",
-  "latest_commit": "e9c6ae6",
-  "latest_commit_message": "[뮤즈] 신년 회의 교차 검수 제출 20270102 (BIZ-XREV-20270102-01)",
+  "updated_at_kst": "2027-01-02 12:43 KST",
+  "latest_commit": "2e2f89b",
+  "latest_commit_message": "시장조사: 신년 회의 4사 교차검수 최종 취합(BIZ-XREV-20270102-01, 1/3 결재 대기)",
   "recent_commits": [
+    {
+      "sha": "2e2f89b",
+      "date": "2027-01-02T12:43:22+09:00",
+      "message": "시장조사: 신년 회의 4사 교차검수 최종 취합(BIZ-XREV-20270102-01, 1/3 결재 대기)"
+    },
     {
       "sha": "e9c6ae6",
       "date": "2027-01-02T12:38:39+09:00",
@@ -22,11 +27,6 @@
       "sha": "be127b9",
       "date": "2027-01-01T15:34:30+09:00",
       "message": "vault backup: 2027-01-01 15:34:30"
-    },
-    {
-      "sha": "c278d77",
-      "date": "2027-01-01T15:33:27+09:00",
-      "message": "Merge branch 'origin/main' into master"
     }
   ],
   "stations": {
@@ -77,10 +77,10 @@
           "message": "[푸딩] AI 사무실 4사 최종 합의안 교차검수 요청 (UI-OFFICE-MERGE-QA-20270101-01)"
         }
       ],
-      "current_task": "신년트렌드 회의취합",
-      "current_task_file": "[푸딩]_신년트렌드_회의취합.md",
-      "current_task_status": "",
-      "current_task_time": "01-02 10:02"
+      "current_task": "신년회의 4사교차검수 최종취합",
+      "current_task_file": "[푸딩]_신년회의_4사교차검수_최종취합_20270102.md",
+      "current_task_status": "Review(대표 결재 대기 — 2027-01-03까지 결정 예정)",
+      "current_task_time": "01-02 12:43"
     },
     "muse": {
       "state": "working",
