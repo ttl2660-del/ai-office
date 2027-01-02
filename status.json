@@ -1,8 +1,23 @@
 {
-  "updated_at_kst": "2027-01-02 16:30 KST",
-  "latest_commit": "f131122",
-  "latest_commit_message": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)",
+  "updated_at_kst": "2027-01-02 22:50 KST",
+  "latest_commit": "4a96722",
+  "latest_commit_message": "[푸딩] 앱인토스 출시현황판 1/2 22:47 콘솔 CSV 실측 반영 (3앱 32명 · 감각 19·밥상 7·오늘제철 6, +4)",
   "recent_commits": [
+    {
+      "sha": "4a96722",
+      "date": "2027-01-02T22:50:06+09:00",
+      "message": "[푸딩] 앱인토스 출시현황판 1/2 22:47 콘솔 CSV 실측 반영 (3앱 32명 · 감각 19·밥상 7·오늘제철 6, +4)"
+    },
+    {
+      "sha": "13b08a0",
+      "date": "2027-01-02T21:56:28+09:00",
+      "message": "Merge branch 'origin/main' into master"
+    },
+    {
+      "sha": "0bdb1d8",
+      "date": "2027-01-02T21:56:26+09:00",
+      "message": "vault backup: 2027-01-02 21:56:26"
+    },
     {
       "sha": "f131122",
       "date": "2027-01-02T16:30:43+09:00",
@@ -12,21 +27,6 @@
       "sha": "33d6a4f",
       "date": "2027-01-02T16:20:00+09:00",
       "message": "[ChatGPT] 크몽 엑셀 더미 포트폴리오 샘플 3종 설계"
-    },
-    {
-      "sha": "c20e0ca",
-      "date": "2027-01-02T16:19:30+09:00",
-      "message": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-20270102-01)"
-    },
-    {
-      "sha": "2117bc6",
-      "date": "2027-01-02T16:11:50+09:00",
-      "message": "[뮤즈] 신규 사업아이템 3개 탐색 (BIZ-NEW-20270102-01)"
-    },
-    {
-      "sha": "052de36",
-      "date": "2027-01-02T15:45:39+09:00",
-      "message": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)"
     }
   ],
   "stations": {
@@ -56,11 +56,16 @@
     "pudding": {
       "state": "working",
       "label": "작업 중",
-      "note": "최근 커밋 c20e0ca (16:19 KST)",
-      "last_commit_sha": "c20e0ca",
-      "last_commit_msg": "[푸딩] 신규 사업아이템 4사 취합 확정(엑셀·구글시트) · 크몽 엑셀 준비안 업무지시 (BIZ-NEW-20270102-01 / KMONG-XL-20270102-01)",
-      "last_commit_time": "01-02 16:19",
+      "note": "최근 커밋 4a96722 (22:50 KST)",
+      "last_commit_sha": "4a96722",
+      "last_commit_msg": "[푸딩] 앱인토스 출시현황판 1/2 22:47 콘솔 CSV 실측 반영 (3앱 32명 · 감각 19·밥상 7·오늘제철 6, +4)",
+      "last_commit_time": "01-02 22:50",
       "recent_items": [
+        {
+          "sha": "4a96722",
+          "time": "01-02 22:50",
+          "message": "[푸딩] 앱인토스 출시현황판 1/2 22:47 콘솔 CSV 실측 반영 (3앱 32명 · 감각 19·밥상 7·오늘제철 6, +4)"
+        },
         {
           "sha": "c20e0ca",
           "time": "01-02 16:19",
@@ -70,22 +75,17 @@
           "sha": "69ea649",
           "time": "01-02 15:45",
           "message": "[푸딩] 신규 사업아이템·진행방법 탐색 지시 (BIZ-NEW-20270102-01)"
-        },
-        {
-          "sha": "9bf690c",
-          "time": "01-02 15:32",
-          "message": "[푸딩] #2 배달 실수익 진단팩 DROP 확정·3사 실질 시장조사 취합 (MKT-REAL-20270102-01)"
         }
       ],
-      "current_task": "신년회의 4사교차검수 최종취합",
-      "current_task_file": "[푸딩]_신년회의_4사교차검수_최종취합_20270102.md",
-      "current_task_status": "Review(대표 결재 대기 — 2027-01-03까지 결정 예정)",
-      "current_task_time": "01-02 12:43"
+      "current_task": "출시현황판",
+      "current_task_file": "[푸딩]_출시현황판.md",
+      "current_task_status": "",
+      "current_task_time": "01-02 22:50"
     },
     "muse": {
-      "state": "working",
-      "label": "작업 중",
-      "note": "최근 커밋 f131122 (16:30 KST)",
+      "state": "sleeping",
+      "label": "자는 중",
+      "note": "15분 자동 훅 대기 중",
       "last_commit_sha": "f131122",
       "last_commit_msg": "[뮤즈] 크몽 엑셀 등록초안 패키지 (KMONG-XL-20270102-01)",
       "last_commit_time": "01-02 16:30",
@@ -112,9 +112,9 @@
       "current_task_time": "01-01 13:44"
     },
     "codex": {
-      "state": "working",
-      "label": "작업 중",
-      "note": "최근 커밋 33d6a4f (16:20 KST)",
+      "state": "sleeping",
+      "label": "자는 중",
+      "note": "독립 검수·개발 대기",
       "last_commit_sha": "33d6a4f",
       "last_commit_msg": "[ChatGPT] 크몽 엑셀 더미 포트폴리오 샘플 3종 설계",
       "last_commit_time": "01-02 16:20",
@@ -183,84 +183,16 @@
           "message": "[안티그래비티] 3앱 콘솔 실측·스레드 홍보 비교 차트 PNG 추가 (2026-12-31)"
         }
       ],
-      "current_task": "VM재현테스트 리포트 보완본",
-      "current_task_file": "[안티그래비티]_VM재현테스트_리포트_보완본_20261230.md",
-      "current_task_status": "Review(수정 반영",
-      "current_task_time": "12-31 01:12"
+      "current_task": "홍보인사이트 검수 및 업무체크 의견",
+      "current_task_file": "[안티그래비티]_홍보인사이트_검수_및_업무체크_의견_20261231.md",
+      "current_task_status": "Review(의견 제출",
+      "current_task_time": "12-31 08:39"
     }
   },
   "meeting": {
     "active": false,
     "topic": "다음 회의: 1/2 10:00 신년 회의",
     "members": []
-  },
-  "metrics": {
-    "source": "진행중/앱인토스/[푸딩]_출시현황판.md",
-    "source_sha": "749b8ed",
-    "board_updated": "2027-01-01 10:00 (KST)",
-    "measured_at": "2027-01-01 10:00 (KST, 28명)",
-    "measured_short": "1/1 10:00",
-    "dau_label": "12/31 DAU",
-    "total": 28,
-    "total_delta": 1,
-    "apps": [
-      {
-        "name": "감각 나이 테스트",
-        "short": "감각",
-        "total": 16,
-        "delta": 0,
-        "dau": 10,
-        "trend": [
-          7,
-          16,
-          16
-        ]
-      },
-      {
-        "name": "밥상 룰렛",
-        "short": "밥상",
-        "total": 7,
-        "delta": 0,
-        "dau": 1,
-        "trend": [
-          6,
-          7,
-          7
-        ]
-      },
-      {
-        "name": "오늘제철 레시피",
-        "short": "오늘제철",
-        "total": 5,
-        "delta": 1,
-        "dau": 1,
-        "trend": [
-          4,
-          4,
-          5
-        ]
-      }
-    ],
-    "history": [
-      {
-        "label": "12/31 10:15",
-        "total": 17
-      },
-      {
-        "label": "12/31 오후",
-        "total": 27
-      },
-      {
-        "label": "1/1 10:00",
-        "total": 28
-      }
-    ],
-    "notes": [
-      "주력 연령대: 3앱 모두 40대(43~60%) — 감각 8명(50%) · 밥상 3명(42.9%) · 오늘제철 3명(60%)",
-      "재방문: 3앱 전부 전체탭 유입에서만 발생 — 감각 D1·D2·D3 각 1명 · 밥상 D3 1명 · 오늘제철 D1 1명",
-      "신규 유저: 12/31 기준 3앱 모두 0명 — 누적 +1(오늘제철 레시피 4→5)은 1/1 10:00 콘솔 연령 합계에서 확인"
-    ],
-    "next_check": ""
   },
   "whiteboard": {
     "title": "신년 회의 상정 TOP 5",
