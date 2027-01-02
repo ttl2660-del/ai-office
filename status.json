@@ -1,8 +1,13 @@
 {
   "updated_at_kst": "2027-01-02 15:45 KST",
-  "latest_commit": "69ea649",
-  "latest_commit_message": "[푸딩] 신규 사업아이템·진행방법 탐색 지시 (BIZ-NEW-20270102-01)",
+  "latest_commit": "052de36",
+  "latest_commit_message": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)",
   "recent_commits": [
+    {
+      "sha": "052de36",
+      "date": "2027-01-02T15:45:39+09:00",
+      "message": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)"
+    },
     {
       "sha": "69ea649",
       "date": "2027-01-02T15:45:05+09:00",
@@ -22,11 +27,6 @@
       "sha": "6db2964",
       "date": "2027-01-02T13:09:48+09:00",
       "message": "[ChatGPT] add market validation for delivery margin diagnosis pack (MKT-REAL-20270102-01)"
-    },
-    {
-      "sha": "7162518",
-      "date": "2027-01-02T13:06:47+09:00",
-      "message": "[푸딩] 실질 시장조사 업무지시 (MKT-REAL-20270102-01, #2 배달 실수익 진단)"
     }
   ],
   "stations": {
@@ -112,13 +112,18 @@
       "current_task_time": "01-01 13:44"
     },
     "codex": {
-      "state": "sleeping",
-      "label": "자는 중",
-      "note": "독립 검수·개발 대기",
-      "last_commit_sha": "6db2964",
-      "last_commit_msg": "[ChatGPT] add market validation for delivery margin diagnosis pack (MKT-REAL-20270102-01)",
-      "last_commit_time": "01-02 13:09",
+      "state": "working",
+      "label": "작업 중",
+      "note": "최근 커밋 052de36 (15:45 KST)",
+      "last_commit_sha": "052de36",
+      "last_commit_msg": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)",
+      "last_commit_time": "01-02 15:45",
       "recent_items": [
+        {
+          "sha": "052de36",
+          "time": "01-02 15:45",
+          "message": "[ChatGPT] 실제 결제 검증형 신규 사업 아이템 3개 조사 (BIZ-NEW-20270102-01)"
+        },
         {
           "sha": "6db2964",
           "time": "01-02 13:09",
@@ -128,17 +133,12 @@
           "sha": "e93e2c1",
           "time": "01-01 09:45",
           "message": "Submit ChatGPT AI office agreement cross-review"
-        },
-        {
-          "sha": "66a35f5",
-          "time": "01-01 09:40",
-          "message": "Add ChatGPT AI office comparison submission"
         }
       ],
-      "current_task": "3사 신년회의 사업화 교차검수",
-      "current_task_file": "[ChatGPT]_3사_신년회의_사업화_교차검수_20270102.md",
-      "current_task_status": "",
-      "current_task_time": "01-02 10:14"
+      "current_task": "신규사업아이템",
+      "current_task_file": "[ChatGPT]_신규사업아이템_20270102.md",
+      "current_task_status": "[수동] 조사",
+      "current_task_time": "01-02 15:45"
     },
     "claude": {
       "state": "sleeping",
